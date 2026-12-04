@@ -166,10 +166,13 @@ export default function MenuContent({ categories }: { categories: Category[] }) 
                         {/* Items Grid */}
                         {category.menuItems.length > 0 ? (
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                {category.menuItems.map((item) => (
+                                {category.menuItems.map((item) => {
+                                    const dishSlug = item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+                                    return (
                                     <div
                                         key={item.id}
-                                        className="clay-card p-4 sm:p-5 flex flex-col sm:flex-row gap-4 group hover:scale-[1.01] transition-transform"
+                                        id={dishSlug}
+                                        className="scroll-mt-24 clay-card p-4 sm:p-5 flex flex-col sm:flex-row gap-4 group hover:scale-[1.01] transition-transform"
                                     >
                                         {/* Image placeholder / emoji */}
                                         {item.imageUrl ? (
@@ -242,7 +245,8 @@ export default function MenuContent({ categories }: { categories: Category[] }) 
                                             )}
                                         </div>
                                     </div>
-                                ))}
+                                    );
+                                })}
                             </div>
                         ) : (
                             <div

@@ -3,6 +3,7 @@
 import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
+import { findPublishingBlockers } from "@/lib/blogSeo";
 
 async function requireAdmin() {
     const session = await getSession();
@@ -45,6 +46,20 @@ export async function createBlogPost(formData: FormData) {
     let slug = slugify(title);
     const existing = await prisma.blogPost.findUnique({ where: { slug } });
     if (existing) slug = `${slug}-${Date.now().toString(36)}`;
+
+    if (published) {
+        const check = findPublishingBlockers({
+            slug,
+            title,
+            excerpt,
+            content,
+            metaTitle,
+            metaDescription,
+        });
+        if (!check.canPublish) {
+            return { error: `Publishing blocked: ${check.reasons.join("; ")}` };
+        }
+    }
 
     await prisma.blogPost.create({
         data: {
@@ -106,6 +121,20 @@ export async function updateBlogPost(id: string, formData: FormData) {
 
     const newSlug = slugInput?.trim() || slugify(title);
 
+    if (published) {
+        const check = findPublishingBlockers({
+            slug: newSlug,
+            title,
+            excerpt,
+            content,
+            metaTitle,
+            metaDescription,
+        });
+        if (!check.canPublish) {
+            return { error: `Publishing blocked: ${check.reasons.join("; ")}` };
+        }
+    }
+
     // Create redirect if published slug changes
     if (oldPost.slug !== newSlug && oldPost.published) {
         await prisma.redirect.upsert({
@@ -153,6 +182,21 @@ export async function updateBlogPost(id: string, formData: FormData) {
 
 export async function togglePublished(id: string, published: boolean) {
     await requireAdmin();
+    if (published) {
+        const post = await prisma.blogPost.findUnique({ where: { id } });
+        if (!post) return { error: "Blog post not found" };
+        const check = findPublishingBlockers({
+            slug: post.slug,
+            title: post.title,
+            excerpt: post.excerpt,
+            content: post.content,
+            metaTitle: post.metaTitle,
+            metaDescription: post.metaDescription,
+        });
+        if (!check.canPublish) {
+            return { error: `Publishing blocked for "${post.title}": ${check.reasons.join("; ")}` };
+        }
+    }
     await prisma.blogPost.update({
         where: { id },
         data: { published },

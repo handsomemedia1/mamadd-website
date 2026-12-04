@@ -212,11 +212,16 @@ function PostFormModal({
 export default function AdminBlogClient({ posts }: { posts: BlogPost[] }) {
     const [showNew, setShowNew] = useState(false);
     const [editingPost, setEditingPost] = useState<BlogPost | undefined>();
+    const [toggleError, setToggleError] = useState("");
     const [isPending, startTransition] = useTransition();
 
     const handleToggle = (post: BlogPost) => {
+        setToggleError("");
         startTransition(async () => {
-            await togglePublished(post.id, !post.published);
+            const res = await togglePublished(post.id, !post.published);
+            if (res && "error" in res && res.error) {
+                setToggleError(res.error);
+            }
         });
     };
 
@@ -255,6 +260,14 @@ export default function AdminBlogClient({ posts }: { posts: BlogPost[] }) {
             </div>
 
             {/* Posts */}
+            {toggleError && (
+                <div className="p-3 rounded-xl text-sm text-red-700 bg-red-50 border border-red-200 flex items-center justify-between gap-2">
+                    <span>{toggleError}</span>
+                    <button onClick={() => setToggleError("")} className="p-1 hover:opacity-70">
+                        <X size={14} />
+                    </button>
+                </div>
+            )}
             {posts.length === 0 ? (
                 <div className="clay-card-warm p-10 text-center">
                     <div className="text-4xl mb-3">📝</div>

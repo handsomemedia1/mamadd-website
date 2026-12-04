@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/db";
 import { MetadataRoute } from "next";
 
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Strictly use the production domain so Google Search Console doesn't reject URLs if Vercel overrides the env var
   const baseUrl = "https://mamadd.com";
@@ -67,7 +69,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let blogPages: MetadataRoute.Sitemap = [];
   try {
     const posts = await prisma.blogPost.findMany({
-      where: { published: true },
+      where: {
+        published: true,
+        slug: { not: "elitech-experience" },
+      },
       select: { slug: true, updatedAt: true },
       orderBy: { updatedAt: "desc" },
     });
