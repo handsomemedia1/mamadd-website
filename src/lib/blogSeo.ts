@@ -177,14 +177,15 @@ export const STUDENT_CLUSTER_META: Record<string, ExtendedBlogMeta> = {
         slug: "student-house-group-order-nigerian-food-enschede",
         author: "Mama DD",
         authorBio:
-            "Mama DD is the cook behind Mama DD's African Kitchen, a registered home kitchen (KVK 88468704) on Waalstraat in Enschede, cooking Nigerian dishes for customers across the city. [MAMA DD TO ADD: years cooking, where she learned, how long she has lived in the Netherlands.]",
-        plannedPublished: "2027-01-12",
-        plannedUpdated: "2027-01-12",
+            "Mama DD is the cook behind Mama DD's African Kitchen, a registered home kitchen (KVK 88468704) on Waalstraat in Enschede, cooking Nigerian dishes for customers across the city. She learned to cook in Nigeria, has 30 years of party cooking and catering experience, and has lived in the Netherlands for nearly five years.",
+        plannedPublished: "2026-12-05",
+        plannedUpdated: "2026-12-05",
         readingTime: "6 min",
         ogTitle: "Sharing a Pot: How to Order Nigerian Food for Your Student House",
         ogDescription:
             "Birthdays, end of exams, a housemate's goodbye: how much Nigerian food to order for your corridor, and how to split the bill.",
-        ogImage: "/images/blog/student-house-group-order-hero.jpg",
+        ogImage:
+            "https://res.cloudinary.com/qu7xmojs/image/upload/v1796503713/blog/student-cluster/student-house-group-order-hero.webp",
         canonical: "https://mamadd.com/blog/student-house-group-order-nigerian-food-enschede",
         schemas: ["BlogPosting", "FAQPage", "BreadcrumbList"],
         images: [
@@ -195,6 +196,7 @@ export const STUDENT_CLUSTER_META: Record<string, ExtendedBlogMeta> = {
                 caption: "The fastest way to turn housemates into friends: a shared pot.",
                 width: 1600,
                 height: 900,
+                url: "https://res.cloudinary.com/qu7xmojs/image/upload/v1796503713/blog/student-cluster/student-house-group-order-hero.webp",
             },
             {
                 file: "student-house-group-order-first-taste.jpg",
@@ -203,6 +205,7 @@ export const STUDENT_CLUSTER_META: Record<string, ExtendedBlogMeta> = {
                 caption: "Someone at the table has never tried swallow. Show them how.",
                 width: 1200,
                 height: 900,
+                url: "https://res.cloudinary.com/qu7xmojs/image/upload/v1796503715/blog/student-cluster/student-house-group-order-first-taste.webp",
             },
             {
                 file: "student-house-group-order-splitting-bill.jpg",
@@ -211,6 +214,7 @@ export const STUDENT_CLUSTER_META: Record<string, ExtendedBlogMeta> = {
                 caption: "One person orders, everyone pays their share.",
                 width: 1200,
                 height: 900,
+                url: "https://res.cloudinary.com/qu7xmojs/image/upload/v1796503717/blog/student-cluster/student-house-group-order-splitting-bill.webp",
             },
         ],
     },

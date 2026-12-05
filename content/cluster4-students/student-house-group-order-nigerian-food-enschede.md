@@ -15,9 +15,9 @@ cluster_role: "SPOKE (money page)"
 language: "en"
 canonical: "https://mamadd.com/blog/student-house-group-order-nigerian-food-enschede"
 author: "Mama DD"
-author_bio: "Mama DD is the cook behind Mama DD's African Kitchen, a registered home kitchen (KVK 88468704) on Waalstraat in Enschede, cooking Nigerian dishes for customers across the city. [MAMA DD TO ADD: years cooking, where she learned, how long she has lived in the Netherlands.]"
-published: "2027-01-12"
-updated: "2027-01-12"
+author_bio: "Mama DD is the cook behind Mama DD's African Kitchen, a registered home kitchen (KVK 88468704) on Waalstraat in Enschede, cooking Nigerian dishes for customers across the city. She learned to cook in Nigeria, has 30 years of party cooking and catering experience, and has lived in the Netherlands for nearly five years."
+published: "2026-12-05"
+updated: "2026-12-05"
 reading_time: "6 min"
 schema:
   - "BlogPosting"
@@ -60,7 +60,7 @@ internal_links:
     - "/menu#ogbono-soup"
 ---
 
-![Students from different countries sharing a Nigerian meal around a long table in a student house corridor kitchen](/images/blog/student-house-group-order-hero.jpg)
+![Students from different countries sharing a Nigerian meal around a long table in a student house corridor kitchen](https://res.cloudinary.com/qu7xmojs/image/upload/v1796503713/blog/student-cluster/student-house-group-order-hero.webp)
 
 In Nigeria, food is rarely cooked for one. A pot of jollof is made to be shared, and nobody leaves a gathering hungry. That's exactly why a Nigerian meal works so well in an Enschede student house or corridor: everyone sits together, everyone tries something, and the evening runs late.
 
@@ -79,7 +79,7 @@ If you're planning a house dinner, a birthday, an end-of-exams celebration or a 
 
 ## How much to order
 
-Here's a starting point for typical student appetites. [MAMA DD TO CONFIRM OR ADJUST ALL QUANTITIES BELOW.]
+Here's a starting point for typical student appetites:
 
 | Group size | Rice | Soup + swallow | Good for |
 | --- | --- | --- | --- |
@@ -89,16 +89,16 @@ Here's a starting point for typical student appetites. [MAMA DD TO CONFIRM OR AD
 
 For 15 people or more, or a society or association event, see our [African catering in Enschede](/blog/african-catering-in-enschede-nigerian-food-for-parties-and-events) page and message us on WhatsApp first, so Mama DD can plan the cooking.
 
-**From Mama DD:** [MAMA DD TO APPROVE OR REWRITE] "When students tell me it's for a house party, I always ask: how many people have eaten Nigerian food before? If most of them are new to it, I suggest more jollof and fried rice and one soup to try. If the house is full of Nigerians, order more soup. They will finish it."
+**From Mama DD:** "When students tell me it's for a house party, I always ask: how many people have eaten Nigerian food before? If most of them are new to it, I suggest more jollof and fried rice and one soup to try. If the house is full of Nigerians, order more soup. They will finish it."
 
 ## Feeding first-timers
 
-![Student trying fufu with soup for the first time while a friend shows how to eat it by hand](/images/blog/student-house-group-order-first-taste.jpg)
+![Student trying fufu with soup for the first time while a friend shows how to eat it by hand](https://res.cloudinary.com/qu7xmojs/image/upload/v1796503715/blog/student-cluster/student-house-group-order-first-taste.webp)
 
 Most Enschede student houses are international, so some of your housemates will be trying Nigerian food for the first time. A few tips to make it a good first taste:
 
 - **Start with rice.** Jollof and fried rice are familiar enough for anyone to enjoy.
-- **Warn them about the heat.** Nigerian food can be spicy. Read [what Nigerian food tastes like](/blog/what-does-nigerian-food-taste-like) if your housemates are nervous. [CONFIRM: can Mama DD make a milder version on request?]
+- **Warn them about the heat.** Nigerian food can be spicy. Read [what Nigerian food tastes like](/blog/what-does-nigerian-food-taste-like) if your housemates are nervous. Mama DD can gladly make a milder version on request—just mention it when you order.
 - **Show them how to eat swallow.** Wash your hands, take a small piece of fufu or eba with your right hand, press a small dent in it with your thumb, scoop some soup and swallow. Don't chew it too much. Our [guide to Nigerian swallows](/blog/what-is-fufu-nigerian-fufu-eba-amala-semo-and-poundo-explained) explains the different types.
 - **Point them to the beginner's list.** Our [10 Nigerian dishes to try first](/blog/nigerian-food-for-dutch-people-10-dishes-to-try-first) was written with Dutch and international newcomers in mind.
 
@@ -107,12 +107,12 @@ Most Enschede student houses are international, so some of your housemates will 
 1. **Collect the headcount** and any allergies or dietary needs. Our menu is built around meat and fish, so tell us before ordering if anyone has restrictions.
 2. **Choose your dishes** using the table above, through the [menu](/menu) or on WhatsApp.
 3. **Pick your day and slot:** Tuesday, Wednesday, Thursday or Saturday, 18:00 to 20:00.
-4. **Order early.** Everything is cooked fresh at home, so larger orders need notice. [CONFIRM: how many days ahead Mama DD needs for group orders of 6+.]
+4. **Order early.** Everything is cooked fresh at home, so larger orders need notice. Please place group orders of 6 or more at least a day in advance.
 5. **Confirm delivery.** We deliver within 10 km of Waalstraat. The delivery fee is confirmed on WhatsApp, and one delivery for the whole house keeps it cheap.
 
 ## Splitting the cost
 
-![Students around a table with food, one holding a phone to send a payment request to split the bill](/images/blog/student-house-group-order-splitting-bill.jpg)
+![Students around a table with food, one holding a phone to send a payment request to split the bill](https://res.cloudinary.com/qu7xmojs/image/upload/v1796503717/blog/student-cluster/student-house-group-order-splitting-bill.webp)
 
 The easiest way: one person places and pays for the order, then sends everyone a payment request with a Dutch banking app (most students in the Netherlands use Tikkie or their bank's request feature). Add the delivery fee to the total before you split it.
 
@@ -124,13 +124,13 @@ A quick example for 6 people using our December 2026 prices: 4 × Jollof Rice (�
 As a starting point: four jollof rice, two fried rice and one or two 1L bowls of soup with swallow. Message us if you're unsure and Mama DD will help you size it.
 
 **How far in advance should we order for a group?**
-As early as possible, especially for Saturday evenings and around holidays. [CONFIRM: recommended notice for groups.]
+Please order at least a day in advance for groups, and as early as possible for Saturday evenings and around holidays.
 
 **Can you cater for a student association event?**
 Yes. For bigger groups, see [African catering in Enschede](/blog/african-catering-in-enschede-nigerian-food-for-parties-and-events) and message us on WhatsApp first.
 
 **Do you deliver to student housing on campus?**
-We deliver within 10 km of Waalstraat, Enschede. [CONFIRM: UT campus and main Saxion housing are inside this area.]
+We deliver within 10 km of Waalstraat, Enschede, which comfortably covers both the University of Twente campus (about 3 km away) and main Saxion student housing in Enschede (about 3 to 3.5 km away).
 
 ## More from the "Taste of Home in Enschede" series:
 
