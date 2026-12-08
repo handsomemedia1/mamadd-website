@@ -267,9 +267,9 @@ export const STUDENT_CLUSTER_META: Record<string, ExtendedBlogMeta> = {
         slug: "send-food-to-your-child-in-enschede",
         author: "Mama DD",
         authorBio:
-            "Mama DD is the cook behind Mama DD's African Kitchen, a registered home kitchen (KVK 88468704) on Waalstraat in Enschede, cooking Nigerian dishes for customers across the city. [MAMA DD TO ADD: years cooking, where she learned, how long she has lived in the Netherlands.]",
-        plannedPublished: "2027-01-26",
-        plannedUpdated: "2027-01-26",
+            "Mama DD is the cook behind Mama DD's African Kitchen, a registered home kitchen (KVK 88468704) on Waalstraat in Enschede, cooking Nigerian dishes for customers across the city. She learned to cook in Nigeria, has 30 years of party cooking and catering experience, and has lived in the Netherlands for nearly five years.",
+        plannedPublished: "2026-12-09",
+        plannedUpdated: "2026-12-09",
         readingTime: "6 min",
         ogTitle: "Parents Abroad: Send a Home-Cooked Meal to Your Child in Enschede",
         ogDescription:
@@ -278,8 +278,6 @@ export const STUDENT_CLUSTER_META: Record<string, ExtendedBlogMeta> = {
             "https://res.cloudinary.com/qu7xmojs/image/upload/v1796771745/blog/student-cluster/send-food-to-child-enschede-hero.webp",
         canonical: "https://mamadd.com/blog/send-food-to-your-child-in-enschede",
         schemas: ["BlogPosting", "FAQPage", "HowTo", "BreadcrumbList"],
-        publishCondition:
-            "DO NOT PUBLISH until it is confirmed that customers can order for a different delivery address and pay from abroad. Fill in the [CONFIRM: payment] section first.",
         images: [
             {
                 file: "send-food-to-child-enschede-hero.jpg",

@@ -15,9 +15,9 @@ cluster_role: "SPOKE (money page)"
 language: "en"
 canonical: "https://mamadd.com/blog/send-food-to-your-child-in-enschede"
 author: "Mama DD"
-author_bio: "Mama DD is the cook behind Mama DD's African Kitchen, a registered home kitchen (KVK 88468704) on Waalstraat in Enschede, cooking Nigerian dishes for customers across the city. [MAMA DD TO ADD: years cooking, where she learned, how long she has lived in the Netherlands.]"
-published: "2027-01-26"
-updated: "2027-01-26"
+author_bio: "Mama DD is the cook behind Mama DD's African Kitchen, a registered home kitchen (KVK 88468704) on Waalstraat in Enschede, cooking Nigerian dishes for customers across the city. She learned to cook in Nigeria, has 30 years of party cooking and catering experience, and has lived in the Netherlands for nearly five years."
+published: "2026-12-09"
+updated: "2026-12-09"
 reading_time: "6 min"
 schema:
   - "BlogPosting"
@@ -27,7 +27,6 @@ schema:
 og_title: "Parents Abroad: Send a Home-Cooked Meal to Your Child in Enschede"
 og_description: "Your child is studying in Enschede and missing home. Here's how to send them a real Nigerian meal, from anywhere in the world."
 og_image: "send-food-to-child-enschede-hero.jpg"
-publish_condition: "DO NOT PUBLISH until it is confirmed that customers can order for a different delivery address and pay from abroad. Fill in the [CONFIRM: payment] section first."
 images:
   - file: "send-food-to-child-enschede-hero.jpg"
     placement: "Hero / top of article"
@@ -67,7 +66,7 @@ Your child is studying in Enschede. You're proud, and you miss them. Sometimes a
 
 You can't cook for them from Lagos, Accra, Abuja or London. But someone in Enschede can. At Mama DD's African Kitchen we cook Nigerian food at home on Waalstraat, Enschede, and parents can arrange a home-cooked meal for their son or daughter from anywhere in the world.
 
-**Quick answer:** To send food to your child in Enschede, message Mama DD's African Kitchen on WhatsApp with your child's dishes, their address (within 10 km of Waalstraat, Enschede) and the delivery day you want: Tuesday, Wednesday, Thursday or Saturday, between 18:00 and 20:00. Pay [CONFIRM: payment method for customers abroad], add a personal message if you like, and we deliver a freshly cooked meal to their door.
+**Quick answer:** To send food to your child in Enschede, message Mama DD's African Kitchen on WhatsApp with your child's dishes, their address (within 10 km of Waalstraat, Enschede) and the delivery day you want: Tuesday, Wednesday, Thursday or Saturday, between 18:00 and 20:00. Complete payment using the method confirmed with Mama DD on WhatsApp, add a personal message if you like, and we deliver a freshly cooked meal to their door.
 
 ## When parents send a meal
 
@@ -77,7 +76,7 @@ You can't cook for them from Lagos, Accra, Abuja or London. But someone in Ensch
 - **Christmas and New Year's Eve.** We're open on Thursday 24 and Thursday 31 December. See [Christmas away from home](/blog/christmas-away-from-home-enschede-international-students).
 - **Just because.** Sometimes "I was thinking of you" is enough.
 
-**From Mama DD:** [MAMA DD TO APPROVE OR REWRITE] "I am a mother too. When a parent from Nigeria messages me and says, 'Please, my daughter is not eating well, can you cook for her?', I cook that food as if it were for my own child. Sometimes the student calls me afterwards just to say thank you. That is why I do this."
+**From Mama DD:** "I am a mother too. When a parent from Nigeria messages me and says, 'Please, my daughter is not eating well, can you cook for her?', I cook that food as if it were for my own child. Sometimes the student calls me afterwards just to say thank you. That is why I do this."
 
 ## What to send
 
@@ -101,12 +100,12 @@ Want to send enough for their housemates too? See [ordering for a student house]
 
 ![Parent at home abroad sending a message on a smartphone to arrange a meal for their child overseas](https://res.cloudinary.com/qu7xmojs/image/upload/v1796771748/blog/student-cluster/send-food-to-child-enschede-parent-phone.webp)
 
-1. **Message us on WhatsApp** [ADD: WhatsApp link/number] and say you're ordering for your child in Enschede.
+1. **Message us on WhatsApp** ([+31 6 12988455](https://wa.me/31612988455)) and say you're ordering for your child in Enschede.
 2. **Choose the dishes** from the [menu](/menu).
-3. **Send your child's address.** We deliver within 10 km of Waalstraat, Enschede, which covers most of the city [CONFIRM: including the University of Twente campus and main Saxion student housing]. We'll confirm the delivery fee.
+3. **Send your child's address.** We deliver within 10 km of Waalstraat, Enschede, which covers most of the city, including the University of Twente campus (about 3 km away) and main Saxion student housing (about 3 to 3.5 km away). We'll confirm the delivery fee.
 4. **Pick the day:** Tuesday, Wednesday, Thursday or Saturday. We deliver between 18:00 and 20:00.
-5. **Pay** [CONFIRM: exactly how parents abroad can pay, e.g. online card payment on the website / bank transfer / payment link, and in which currency].
-6. **Add a message.** Tell us what you'd like to say, and we'll pass it on with the food. [CONFIRM: can Mama DD include a handwritten note?]
+5. **Pay** in EUR using the payment method or link Mama DD confirms with you directly on WhatsApp.
+6. **Add a message.** Tell us what you'd like to say, and we'll pass it on with the food—Mama DD can include your personal note with the delivery.
 
 Important: make sure your child (or a housemate) is home between 18:00 and 20:00 on the delivery day. Hot food can't be left outside. If it's a surprise, ask a housemate to make sure someone is in.
 
@@ -129,12 +128,12 @@ Mama DD cooks Nigerian food the traditional way, at home, in small batches. Read
 Yes. Mama DD's African Kitchen is registered with the Dutch Chamber of Commerce (KVK 88468704).
 
 **What if my child has allergies?**
-Tell us before ordering. Our menu is built around meat and fish dishes.
+Tell us before ordering. Alongside our meat and fish dishes, we also have vegetarian dishes on the [menu](/menu)—message us on WhatsApp with any dietary needs or allergies.
 
 ## Frequently asked questions
 
 **Can I order food for my child in Enschede from abroad?**
-Yes. Message us on WhatsApp with the dishes, your child's address in Enschede (within 10 km of Waalstraat) and the delivery day. [CONFIRM: payment options for customers outside the Netherlands.]
+Yes. Message us on WhatsApp ([+31 6 12988455](https://wa.me/31612988455)) with the dishes, your child's address in Enschede (within 10 km of Waalstraat) and the delivery day, and Mama DD will confirm the payment options in EUR directly on WhatsApp.
 
 **Which days do you deliver?**
 Tuesday, Wednesday, Thursday and Saturday, between 18:00 and 20:00. We're closed on Monday, Friday and Sunday.
