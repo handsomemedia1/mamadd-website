@@ -61,7 +61,7 @@ internal_links:
     - "/menu#fish-peppersoup"
 ---
 
-![Smiling student opening the door to receive a surprise home-cooked meal delivery in the evening](/images/blog/send-food-to-child-enschede-hero.jpg)
+![Smiling student opening the door to receive a surprise home-cooked meal delivery in the evening](https://res.cloudinary.com/qu7xmojs/image/upload/v1796771745/blog/student-cluster/send-food-to-child-enschede-hero.webp)
 
 Your child is studying in Enschede. You're proud, and you miss them. Sometimes a message on the phone tells you more than they say: they're tired, the exams are hard, the weather is grey, and they haven't eaten properly in days.
 
@@ -99,7 +99,7 @@ Want to send enough for their housemates too? See [ordering for a student house]
 
 ## How it works
 
-![Parent at home abroad sending a message on a smartphone to arrange a meal for their child overseas](/images/blog/send-food-to-child-enschede-parent-phone.jpg)
+![Parent at home abroad sending a message on a smartphone to arrange a meal for their child overseas](https://res.cloudinary.com/qu7xmojs/image/upload/v1796771748/blog/student-cluster/send-food-to-child-enschede-parent-phone.webp)
 
 1. **Message us on WhatsApp** [ADD: WhatsApp link/number] and say you're ordering for your child in Enschede.
 2. **Choose the dishes** from the [menu](/menu).
@@ -112,7 +112,7 @@ Important: make sure your child (or a housemate) is home between 18:00 and 20:00
 
 ## Make it a moment
 
-![Student on a video call with their mother, showing the meal she sent from abroad](/images/blog/send-food-to-child-enschede-video-call.jpg)
+![Student on a video call with their mother, showing the meal she sent from abroad](https://res.cloudinary.com/qu7xmojs/image/upload/v1796771750/blog/student-cluster/send-food-to-child-enschede-video-call.webp)
 
 The meal is the gift. The moment is what they'll remember. Some ideas from parents who've done this:
 

@@ -274,7 +274,8 @@ export const STUDENT_CLUSTER_META: Record<string, ExtendedBlogMeta> = {
         ogTitle: "Parents Abroad: Send a Home-Cooked Meal to Your Child in Enschede",
         ogDescription:
             "Your child is studying in Enschede and missing home. Here's how to send them a real Nigerian meal, from anywhere in the world.",
-        ogImage: "/images/blog/send-food-to-child-enschede-hero.jpg",
+        ogImage:
+            "https://res.cloudinary.com/qu7xmojs/image/upload/v1796771745/blog/student-cluster/send-food-to-child-enschede-hero.webp",
         canonical: "https://mamadd.com/blog/send-food-to-your-child-in-enschede",
         schemas: ["BlogPosting", "FAQPage", "HowTo", "BreadcrumbList"],
         publishCondition:
@@ -287,6 +288,7 @@ export const STUDENT_CLUSTER_META: Record<string, ExtendedBlogMeta> = {
                 caption: "A surprise from home, delivered to the door.",
                 width: 1600,
                 height: 900,
+                url: "https://res.cloudinary.com/qu7xmojs/image/upload/v1796771745/blog/student-cluster/send-food-to-child-enschede-hero.webp",
             },
             {
                 file: "send-food-to-child-enschede-parent-phone.jpg",
@@ -295,6 +297,7 @@ export const STUDENT_CLUSTER_META: Record<string, ExtendedBlogMeta> = {
                 caption: "Order by message from wherever you are.",
                 width: 1200,
                 height: 900,
+                url: "https://res.cloudinary.com/qu7xmojs/image/upload/v1796771748/blog/student-cluster/send-food-to-child-enschede-parent-phone.webp",
             },
             {
                 file: "send-food-to-child-enschede-video-call.jpg",
@@ -303,6 +306,7 @@ export const STUDENT_CLUSTER_META: Record<string, ExtendedBlogMeta> = {
                 caption: "The best part: eating it together on a video call.",
                 width: 1200,
                 height: 900,
+                url: "https://res.cloudinary.com/qu7xmojs/image/upload/v1796771750/blog/student-cluster/send-food-to-child-enschede-video-call.webp",
             },
         ],
     },
