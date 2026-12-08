@@ -15,10 +15,9 @@ cluster_role: "SPOKE (link-earning / shareable)"
 language: "en"
 canonical: "https://mamadd.com/blog/moving-to-enschede-from-nigeria-or-ghana"
 author: "Mama DD"
-co_author: "[OPTIONAL BUT RECOMMENDED: name + programme of a real Nigerian or Ghanaian student at UT/Saxion who reviews and adds tips, e.g. 'With tips from Ada, MSc student at the University of Twente']"
-author_bio: "Mama DD is the cook behind Mama DD's African Kitchen, a registered home kitchen (KVK 88468704) on Waalstraat in Enschede, cooking Nigerian dishes for customers across the city. [MAMA DD TO ADD: years cooking, where she learned, how long she has lived in the Netherlands.]"
-published: "2027-01-19"
-updated: "2027-01-19"
+author_bio: "Mama DD is the cook behind Mama DD's African Kitchen, a registered home kitchen (KVK 88468704) on Waalstraat in Enschede, cooking Nigerian dishes for customers across the city. She learned to cook in Nigeria, has 30 years of party cooking and catering experience, and has lived in the Netherlands for nearly five years."
+published: "2026-12-08"
+updated: "2026-12-08"
 reading_time: "9 min"
 schema:
   - "BlogPosting"
@@ -58,11 +57,11 @@ internal_links:
     - "/menu"
 ---
 
-![Young African student with a suitcase and winter coat arriving at a Dutch train station on a grey day](/images/blog/moving-to-enschede-hero.jpg)
+![Young African student with a suitcase and winter coat arriving at a Dutch train station on a grey day](https://res.cloudinary.com/qu7xmojs/image/upload/v1796733953/blog/student-cluster/moving-to-enschede-hero.webp)
 
 So you got the admission letter. University of Twente or Saxion, Enschede. Congratulations! Now come the questions nobody at home can quite answer: How cold is it really? Do I need a bike? Where will I find people like me? And where on earth will I find good food?
 
-At Mama DD's African Kitchen we cook for many Nigerian and Ghanaian students in Enschede, and we hear the same stories every intake: the first shock of the weather, the first bike crash, the first homesick evening. This guide collects the practical things we wish every new African student knew before arriving. [OPTIONAL: "With tips from __, a __ student at the University of Twente."]
+At Mama DD's African Kitchen we cook for many Nigerian and Ghanaian students in Enschede, and we hear the same stories every intake: the first shock of the weather, the first bike crash, the first homesick evening. This guide collects the practical things we wish every new African student knew before arriving.
 
 **Quick answer:** Before moving to Enschede from Nigeria or Ghana, prepare for a cold, wet climate (buy a proper winter coat once you arrive), get a bike and learn Dutch cycling rules, complete your city registration (BSN) quickly, budget carefully because non-EEA students can only work limited hours, and connect early with communities such as AFRISA at the University of Twente. For food from home, you can cook with ingredients from local markets and shops, or order home-cooked Nigerian food in Enschede.
 
@@ -76,7 +75,7 @@ Enschede has a mild but grey, wet climate. Winters are rarely extremely cold by 
 
 ## 2. Learn to cycle (properly)
 
-![International student cycling along a red bike path in Enschede in light rain wearing a rain jacket](/images/blog/moving-to-enschede-cycling.jpg)
+![International student cycling along a red bike path in Enschede in light rain wearing a rain jacket](https://res.cloudinary.com/qu7xmojs/image/upload/v1796733956/blog/student-cluster/moving-to-enschede-cycling.webp)
 
 In Enschede, your bike is your car. Most students cycle to campus, the shops and the city centre.
 
@@ -105,20 +104,20 @@ The honest version: you won't find a West African restaurant on every corner in 
 
 - **Supermarkets** have rice, tomatoes, onions, peppers, chicken and spices.
 - **The Enschede market** on Tuesdays and Saturdays is good for fresh vegetables and peppers.
-- **African ingredients** (garri, egusi, ogbono, palm oil, crayfish) take more hunting. [MAMA DD TO ADD: 2-3 shops in or near Enschede she recommends.]
+- **African ingredients** (garri, egusi, ogbono, palm oil, crayfish) take more hunting. In Enschede, you can check local African and international shops such as Mifi Afro Shop (De Heurne 24) and city-centre Asian/tropical supermarkets, or order specialty dry goods from Dutch online African grocery stores.
 - **Home-cooked Nigerian food:** Mama DD's African Kitchen on Waalstraat cooks jollof rice, fried rice, egusi, ogbono and more, and delivers within 10 km on Tuesday to Thursday and Saturday evenings. Our [complete guide to African food in Enschede for students](/blog/african-food-enschede-international-students) has all the details.
 
-**From Mama DD:** [MAMA DD TO APPROVE OR REWRITE] "Every September and February I meet students in their first weeks. They are brave, but you can see they are tired of bread and pasta. I always tell them: don't wait until you are sad to eat food from home. Eat it in your first week, so you remember you can have it here too."
+**From Mama DD:** "Every September and February I meet students in their first weeks. They are brave, but you can see they are tired of bread and pasta. I always tell them: don't wait until you are sad to eat food from home. Eat it in your first week, so you remember you can have it here too."
 
 ## 6. Find your community early
 
-![African and international students talking and laughing at a community welcome event](/images/blog/moving-to-enschede-community.jpg)
+![African and international students talking and laughing at a community welcome event](https://res.cloudinary.com/qu7xmojs/image/upload/v1796733959/blog/student-cluster/moving-to-enschede-community.webp)
 
 The students who settle in fastest are the ones who find their people in the first month.
 
 - **AFRISA**, the [African International Students Association](https://www.afrisa.utwente.nl/) at the University of Twente, welcomes African and other international students and helps newcomers find their way around Enschede. Membership is open to anyone who loves African culture.
 - **Your study association.** Nearly every UT student joins one. It's the fastest route to friends in your programme.
-- **Churches and mosques.** [MAMA DD TO ADD: 1-3 faith communities in Enschede with English-language or African-led services.]
+- **Churches and mosques.** Enschede has English-speaking and multicultural Christian fellowships popular with international students—such as ICF Enschede (Prinsestraat 10), RCCG Amazing Grace Sanctuary, and Thrive City Church—as well as local mosques in the city.
 - **Your student house.** Invite your housemates to a shared dinner in your first weeks. Here's [how to order for your student house](/blog/student-house-group-order-nigerian-food-enschede).
 
 ## 7. Time zones and calling home

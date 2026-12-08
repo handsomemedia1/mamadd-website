@@ -221,17 +221,16 @@ export const STUDENT_CLUSTER_META: Record<string, ExtendedBlogMeta> = {
     "moving-to-enschede-from-nigeria-or-ghana": {
         slug: "moving-to-enschede-from-nigeria-or-ghana",
         author: "Mama DD",
-        coAuthor:
-            "[OPTIONAL BUT RECOMMENDED: name + programme of a real Nigerian or Ghanaian student at UT/Saxion who reviews and adds tips, e.g. 'With tips from Ada, MSc student at the University of Twente']",
         authorBio:
-            "Mama DD is the cook behind Mama DD's African Kitchen, a registered home kitchen (KVK 88468704) on Waalstraat in Enschede, cooking Nigerian dishes for customers across the city. [MAMA DD TO ADD: years cooking, where she learned, how long she has lived in the Netherlands.]",
-        plannedPublished: "2027-01-19",
-        plannedUpdated: "2027-01-19",
+            "Mama DD is the cook behind Mama DD's African Kitchen, a registered home kitchen (KVK 88468704) on Waalstraat in Enschede, cooking Nigerian dishes for customers across the city. She learned to cook in Nigeria, has 30 years of party cooking and catering experience, and has lived in the Netherlands for nearly five years.",
+        plannedPublished: "2026-12-08",
+        plannedUpdated: "2026-12-08",
         readingTime: "9 min",
         ogTitle: "Moving to Enschede From Nigeria or Ghana? Read This First",
         ogDescription:
             "Weather, bikes, registration, community and food from home: the practical guide for African students starting in Enschede.",
-        ogImage: "/images/blog/moving-to-enschede-hero.jpg",
+        ogImage:
+            "https://res.cloudinary.com/qu7xmojs/image/upload/v1796733953/blog/student-cluster/moving-to-enschede-hero.webp",
         canonical: "https://mamadd.com/blog/moving-to-enschede-from-nigeria-or-ghana",
         schemas: ["BlogPosting", "FAQPage", "BreadcrumbList"],
         images: [
@@ -242,6 +241,7 @@ export const STUDENT_CLUSTER_META: Record<string, ExtendedBlogMeta> = {
                 caption: "Day one in Enschede: cold, grey, and the start of something big.",
                 width: 1600,
                 height: 900,
+                url: "https://res.cloudinary.com/qu7xmojs/image/upload/v1796733953/blog/student-cluster/moving-to-enschede-hero.webp",
             },
             {
                 file: "moving-to-enschede-cycling.jpg",
@@ -250,6 +250,7 @@ export const STUDENT_CLUSTER_META: Record<string, ExtendedBlogMeta> = {
                 caption: "Your bike is your car now. Get good lights and a good lock.",
                 width: 1200,
                 height: 900,
+                url: "https://res.cloudinary.com/qu7xmojs/image/upload/v1796733956/blog/student-cluster/moving-to-enschede-cycling.webp",
             },
             {
                 file: "moving-to-enschede-community.jpg",
@@ -258,6 +259,7 @@ export const STUDENT_CLUSTER_META: Record<string, ExtendedBlogMeta> = {
                 caption: "Find your people in the first month. It makes everything easier.",
                 width: 1200,
                 height: 900,
+                url: "https://res.cloudinary.com/qu7xmojs/image/upload/v1796733959/blog/student-cluster/moving-to-enschede-community.webp",
             },
         ],
     },
