@@ -33,7 +33,11 @@ type CartContextType = {
 
 const CartContext = createContext<CartContextType | null>(null);
 
-const STORAGE_KEY = "mamadds-cart";
+// "-v2": carts saved before 25 December 2026 hold prices without btw and must not be reused.
+const STORAGE_KEY = "mamadds-cart-v2";
+
+/** The 9% btw that is already inside a price. */
+export const includedBtw = (total: number) => (total * 9) / 109;
 
 export function CartProvider({ children }: { children: ReactNode }) {
     const [items, setItems] = useState<CartItem[]>([]);
@@ -145,12 +149,8 @@ export function generateWhatsAppMessage(
     items.forEach((item) => {
         msg += `• ${item.name} x${item.quantity} — €${(item.price * item.quantity).toFixed(2)}\n`;
     });
-    const btw = total * 0.09;
-    const totalWithBtw = total + btw;
 
-    msg += `\nSubtotal: €${total.toFixed(2)}`;
-    msg += `\nBTW (9%): €${btw.toFixed(2)}`;
-    msg += `\n💰 Total: €${totalWithBtw.toFixed(2)}`;
+    msg += `\n💰 Total: €${total.toFixed(2)} (including €${includedBtw(total).toFixed(2)} btw)`;
     if (customerEmail) {
         msg += `\n📧 Email: ${customerEmail}`;
     }
@@ -181,12 +181,8 @@ export function generateEmailBody(
     items.forEach((item) => {
         msg += `• ${item.name} x${item.quantity} — €${(item.price * item.quantity).toFixed(2)}\n`;
     });
-    const btw = total * 0.09;
-    const totalWithBtw = total + btw;
 
-    msg += `\nSubtotal: €${total.toFixed(2)}`;
-    msg += `\nBTW (9%): €${btw.toFixed(2)}`;
-    msg += `\nTotal: €${totalWithBtw.toFixed(2)}`;
+    msg += `\nTotal: €${total.toFixed(2)} (including €${includedBtw(total).toFixed(2)} btw)`;
     if (customerPhone) {
         msg += `\nPhone: ${customerPhone}`;
     }

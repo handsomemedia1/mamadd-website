@@ -1,6 +1,7 @@
 "use client";
 
 import { MapPin, Phone, Clock, MessageCircle, Mail } from "lucide-react";
+import MapEmbed from "@/components/MapEmbed";
 import { useTranslation } from "@/lib/i18n/useTranslation";
 
 export default function ContactContent() {
@@ -11,7 +12,7 @@ export default function ContactContent() {
             <div className="text-center mb-14 animate-fade-in-up">
                 <div
                     className="clay-badge inline-flex items-center gap-2 mb-4 px-4 py-2"
-                    style={{ background: "var(--color-accent-light)", color: "var(--color-secondary)" }}
+                    style={{ background: "var(--color-accent-light)", color: "#3A1D14" }}
                 >
                     {t("contact.badge")}
                 </div>
@@ -144,16 +145,7 @@ export default function ContactContent() {
 
                 {/* Map */}
                 <div className="clay-card overflow-hidden animate-fade-in-up stagger-2" style={{ minHeight: "500px" }}>
-                    <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2434.5!2d6.88!3d52.22!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTLCsDEzJzEyLjAiTiA2wrA1MicxMi4wIkU!5e0!3m2!1sen!2snl!4v1"
-                        width="100%"
-                        height="100%"
-                        style={{ border: 0, borderRadius: "var(--radius-clay)", minHeight: "500px" }}
-                        allowFullScreen
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                        title="Mama DD's Location"
-                    />
+                    <MapEmbed minHeight={500} />
                 </div>
             </div>
         </div>

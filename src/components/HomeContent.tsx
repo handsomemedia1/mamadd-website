@@ -2,17 +2,20 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import HolidayGreeting from "@/components/HolidayGreeting";
+import HolidayScene from "@/components/HolidayScene";
 import MapEmbed from "@/components/MapEmbed";
 import { MapPin, Clock, ChevronRight, Phone } from "lucide-react";
+import type { Holiday } from "@/lib/holidays";
 import { localePath } from "@/lib/routes";
 import { useTranslation } from "@/lib/i18n/useTranslation";
 
-export default function HomeContent() {
+export default function HomeContent({ holiday }: { holiday: Holiday | null }) {
     const { t, language } = useTranslation();
 
     return (
         <div>
+            <HolidayScene initial={holiday} />
+
             {/* ===== HERO SECTION ===== */}
             <section className="relative min-h-screen flex items-center overflow-hidden">
                 {/* Scrolling food background - full width */}
@@ -59,9 +62,7 @@ export default function HomeContent() {
 
                 {/* Hero content */}
                 <div className="relative z-20 max-w-6xl mx-auto px-6 text-center">
-                    <div className="animate-fade-in-up pt-32 pb-24">
-                        <HolidayGreeting />
-                        <br />
+                    <div className="animate-fade-in-up py-24">
                         <div
                             className="inline-flex items-center gap-2 mb-8 px-5 py-2.5 rounded-full border border-white/15"
                             style={{ background: "rgba(255,255,255,0.06)", backdropFilter: "blur(12px)" }}
@@ -173,20 +174,8 @@ export default function HomeContent() {
                                     {t("home.deliveryCTA")}
                                 </a>
                             </div>
-                            <div className="relative flex items-center justify-center p-10 md:p-12" style={{ background: "rgba(0,0,0,0.2)", minHeight: "320px" }}>
-                                <div className="relative flex items-center justify-center">
-                                    <div className="absolute rounded-full" style={{ width: "260px", height: "260px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)" }} />
-                                    <div className="absolute rounded-full" style={{ width: "190px", height: "190px", background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.15)" }} />
-                                    <div className="absolute rounded-full" style={{ width: "120px", height: "120px", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.2)" }} />
-                                    <div className="relative z-10 w-14 h-14 rounded-2xl flex items-center justify-center text-2xl"
-                                        style={{ background: "var(--color-primary)", boxShadow: "0 0 0 4px rgba(255,255,255,0.2), 0 8px 24px rgba(0,0,0,0.3)" }}>
-                                        🍛
-                                    </div>
-                                </div>
-                                <div className="absolute bottom-6 left-0 right-0 text-center text-xs font-semibold tracking-widest uppercase"
-                                    style={{ color: "rgba(255,255,255,0.5)" }}>
-                                    {t("home.deliveryLabel")}
-                                </div>
+                            <div className="relative" style={{ minHeight: "400px" }}>
+                                <MapEmbed area minHeight={400} />
                             </div>
                         </div>
                     </div>
@@ -227,16 +216,9 @@ export default function HomeContent() {
                 <div className="max-w-5xl mx-auto">
                     <div className="clay-card overflow-hidden" style={{ background: "var(--color-cream)", border: "1px solid rgba(213,94,23,0.1)" }}>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-0 items-stretch flex-col-reverse md:flex-row">
-                            <div className="relative flex items-center justify-center p-10 md:p-12 border-b md:border-b-0 md:border-r" style={{ borderColor: "rgba(213,94,23,0.1)", background: "linear-gradient(135deg, rgba(213,94,23,0.02), rgba(213,94,23,0.08))", minHeight: "320px" }}>
-                                <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(var(--color-primary) 1px, transparent 1px)", backgroundSize: "20px 20px" }} />
-                                <div className="relative flex items-center justify-center">
-                                    <div className="absolute rounded-full" style={{ width: "220px", height: "220px", background: "rgba(255,255,255,0.4)", border: "1px solid rgba(255,255,255,0.6)" }} />
-                                    <div className="absolute rounded-full" style={{ width: "160px", height: "160px", background: "rgba(255,255,255,0.6)", border: "1px solid rgba(255,255,255,0.8)" }} />
-                                    <div className="relative z-10 w-16 h-16 rounded-2xl flex items-center justify-center text-3xl"
-                                        style={{ background: "white", boxShadow: "0 8px 24px rgba(213,94,23,0.15)" }}>
-                                        👩‍🍳
-                                    </div>
-                                </div>
+                            <div className="flex items-center justify-center p-8 md:p-10" style={{ background: "#F0953A" }}>
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src="/art/cooking-training.svg" alt={t("home.trainingAlt")} width={400} height={430} loading="lazy" className="w-full max-w-[400px] h-auto" />
                             </div>
                             <div className="p-10 md:p-12 flex flex-col justify-center">
                                 <div className="clay-badge inline-flex mb-4 px-4 py-2 w-fit"
@@ -271,7 +253,7 @@ export default function HomeContent() {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div className="clay-card overflow-hidden" style={{ minHeight: "320px" }}>
-                            <MapEmbed src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2434.5!2d6.88!3d52.22!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTLCsDEzJzEyLjAiTiA2wrA1MicxMi4wIkU!5e0!3m2!1sen!2snl!4v1" />
+                            <MapEmbed />
                         </div>
                         <div className="flex flex-col gap-4">
                             <div className="clay-card p-6 flex items-start gap-4">

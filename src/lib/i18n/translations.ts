@@ -2,9 +2,12 @@ export type Locale = "en" | "nl";
 
 export const translations: Record<Locale, Record<string, string>> = {
     en: {
+        "map.show": "Open live Google map",
+        "map.notice": "The live map comes from Google, which may set cookies.",
+        "map.route": "Get directions",
+        "map.altArea": "Map of the 10 km delivery area around Waalstraat in Enschede",
+        "map.altAddress": "Map with a pin on Waalstraat, 7523 RM Enschede",
         "about.founderRole": "Founder & cook",
-        "map.notice": "The map comes from Google, which may set cookies. It loads only if you choose to open it.",
-        "map.show": "Show Google map",
         "menu.pickFirst": "Please add a dish from the menu first.",
         "menu.allergyLink": "See allergen information",
         "newsletter.privacyLink": "Privacy statement",
@@ -88,6 +91,7 @@ export const translations: Record<Locale, Record<string, string>> = {
         
         // ── Personalised Cooking Training ──
         "home.trainingBadge": "👩‍🍳 Cooking Classes",
+        "home.trainingAlt": "A pot of jollof rice with okra, plantain and pepper being cut beside it",
         "home.trainingTitle1": "Personalised",
         "home.trainingTitle2": "Cooking Training",
         "home.trainingDesc": "Want to learn how to cook authentic African dishes? Mama DD offers personalised cooking training! Learn the secrets behind our delicious Jollof rice, perfectly spiced soups, and more. Contact us to book your private session.",
@@ -160,7 +164,7 @@ export const translations: Record<Locale, Record<string, string>> = {
             "Send us your order via WhatsApp and we'll have it ready for pickup. It's that simple!",
         "menu.readyCTA": "💬 Order on WhatsApp",
         "menu.priceNote":
-            "Prices may vary. Pickup & delivery available in Enschede.",
+            "All prices include 9% btw. Pickup & delivery available in Enschede.",
         "menu.cateringNote":
             "For catering and large party orders, contact us via WhatsApp or email.",
         "menu.allergyWarningTitle": "Food Allergies & Intolerances",
@@ -222,9 +226,12 @@ export const translations: Record<Locale, Record<string, string>> = {
     },
 
     nl: {
+        "map.show": "Open live Google-kaart",
+        "map.notice": "De live kaart komt van Google, dat cookies kan plaatsen.",
+        "map.route": "Route plannen",
+        "map.altArea": "Kaart van het bezorggebied van 10 km rond de Waalstraat in Enschede",
+        "map.altAddress": "Kaart met een speld op de Waalstraat, 7523 RM Enschede",
         "about.founderRole": "Oprichter & kok",
-        "map.notice": "De kaart komt van Google, dat cookies kan plaatsen. Hij laadt alleen als je hem zelf opent.",
-        "map.show": "Toon Google-kaart",
         "menu.pickFirst": "Voeg eerst een gerecht van het menu toe.",
         "menu.allergyLink": "Bekijk de allergeneninformatie",
         "newsletter.privacyLink": "Privacyverklaring",
@@ -313,6 +320,7 @@ export const translations: Record<Locale, Record<string, string>> = {
 
         // ── Personalised Cooking Training ──
         "home.trainingBadge": "👩‍🍳 Kooklessen",
+        "home.trainingAlt": "Een pan jollof rijst, met okra, bakbanaan en peper op de snijplank",
         "home.trainingTitle1": "Gepersonaliseerde",
         "home.trainingTitle2": "Kooktraining",
         "home.trainingDesc": "Wil je leren hoe je authentieke Afrikaanse gerechten kookt? Mama DD biedt gepersonaliseerde kooktrainingen aan! Leer de geheimen achter onze heerlijke Jollof rijst, perfect gekruide soepen en meer. Neem contact met ons op om je privésessie te boeken.",
@@ -390,7 +398,7 @@ export const translations: Record<Locale, Record<string, string>> = {
             "Stuur ons je bestelling via WhatsApp en we maken het klaar voor afhalen. Zo simpel is het!",
         "menu.readyCTA": "💬 Bestel op WhatsApp",
         "menu.priceNote":
-            "Prijzen kunnen variëren. Afhalen & bezorgen beschikbaar in Enschede.",
+            "Alle prijzen zijn inclusief 9% btw. Afhalen & bezorgen beschikbaar in Enschede.",
         "menu.cateringNote":
             "Voor catering en grote feestbestellingen, neem contact op via WhatsApp of e-mail.",
         "menu.allergyWarningTitle": "Voedselallergieën & Intoleranties",

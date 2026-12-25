@@ -14,7 +14,7 @@ export default function AboutContent() {
             <div className="text-center mb-16 animate-fade-in-up">
                 <div
                     className="clay-badge inline-flex items-center gap-2 mb-4 px-4 py-2"
-                    style={{ background: "var(--color-accent-light)", color: "var(--color-secondary)" }}
+                    style={{ background: "var(--color-accent-light)", color: "#3A1D14" }}
                 >
                     {t("about.badge")}
                 </div>

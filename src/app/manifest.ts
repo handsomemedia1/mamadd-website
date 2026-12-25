@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Mama DD's African Kitchen",
     short_name: "Mama DD's",
-    description: "The first authentic homemade African food in Enschede, Netherlands. Order Jollof Rice, Egusi, Fufu, and more traditional African dishes.",
+    description: "Home-cooked Nigerian food in Enschede. Order jollof rice, egusi soup, fufu and more on WhatsApp.",
     start_url: '/',
     display: 'standalone',
     background_color: '#0D0D0D',

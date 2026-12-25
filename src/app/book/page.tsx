@@ -41,7 +41,7 @@ export default async function BookPage() {
                 <div className="text-center mb-10">
                     <div
                         className="clay-badge inline-flex items-center gap-2 mb-4 px-4 py-2"
-                        style={{ background: "var(--color-accent-light)", color: "var(--color-secondary)" }}
+                        style={{ background: "var(--color-accent-light)", color: "#3A1D14" }}
                     >
                         📅 Book a Table
                     </div>

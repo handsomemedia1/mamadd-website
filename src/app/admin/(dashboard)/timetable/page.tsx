@@ -272,7 +272,7 @@ export default function AdminTimetablePage() {
 
                                 {/* Note */}
                                 {dayData?.note && (
-                                    <div className="text-xs px-3 py-2 rounded-xl mb-3" style={{ background: "var(--color-accent-light)", color: "var(--color-secondary)" }}>
+                                    <div className="text-xs px-3 py-2 rounded-xl mb-3" style={{ background: "var(--color-accent-light)", color: "#3A1D14" }}>
                                         📝 {dayData.note}
                                     </div>
                                 )}

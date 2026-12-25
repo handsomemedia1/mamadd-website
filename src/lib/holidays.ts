@@ -17,3 +17,11 @@ export function holidayFor(date: string): Holiday | null {
 export function todayInNetherlands(now = new Date()): string {
     return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Amsterdam" }).format(now);
 }
+
+const names: Holiday[] = ["christmas", "boxing-day", "new-year", "lights"];
+
+/** The decoration for this visitor. Add ?holiday=new-year (or christmas, boxing-day, lights) to an address to preview one. */
+export function currentHoliday(): Holiday | null {
+    const preview = new URLSearchParams(window.location.search).get("holiday") as Holiday | null;
+    return preview && names.includes(preview) ? preview : holidayFor(todayInNetherlands());
+}

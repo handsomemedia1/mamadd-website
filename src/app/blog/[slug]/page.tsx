@@ -375,7 +375,7 @@ export default async function BlogPostPage({ params, searchParams }: Props) {
                         className="w-11 h-11 rounded-2xl flex-shrink-0 flex items-center justify-center"
                         style={{
                             background: "var(--color-accent-light)",
-                            color: "var(--color-secondary)",
+                            color: "#3A1D14",
                         }}
                     >
                         <User size={20} />

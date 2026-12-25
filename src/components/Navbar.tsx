@@ -5,12 +5,14 @@ import { useState } from "react";
 import { Menu, X, ShoppingBag } from "lucide-react";
 import Logo from "./Logo";
 import LanguageSwitcher from "./LanguageSwitcher";
+import { useCart } from "@/lib/cart";
 import { localePath } from "@/lib/routes";
 import { useTranslation } from "@/lib/i18n/useTranslation";
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const { t, language } = useTranslation();
+    const { setIsOpen: setCartOpen } = useCart();
 
     const navLinks = [
         { href: "/", label: t("nav.home") },
@@ -54,6 +56,7 @@ export default function Navbar() {
                         <LanguageSwitcher />
                         <button
                             id="nav-cart-btn"
+                            onClick={() => setCartOpen(true)}
                             className="relative p-2 rounded-full transition-all hover:bg-[var(--color-surface-warm)]"
                             aria-label="Shopping Cart"
                         >
@@ -61,7 +64,7 @@ export default function Navbar() {
                             {/* Cart count badge - will be dynamic */}
                         </button>
                         <Link
-                            href="/menu"
+                            href={localePath("/menu", language)}
                             className="clay-button clay-button-primary text-sm px-5 py-2.5"
                         >
                             {t("nav.orderNow")}
@@ -72,6 +75,7 @@ export default function Navbar() {
                     <div className="flex items-center gap-2 md:hidden">
                         <button
                             id="nav-cart-mobile"
+                            onClick={() => setCartOpen(true)}
                             className="p-2 rounded-full"
                             aria-label="Shopping Cart"
                         >
@@ -110,7 +114,7 @@ export default function Navbar() {
                                 <LanguageSwitcher />
                             </div>
                             <Link
-                                href="/menu"
+                                href={localePath("/menu", language)}
                                 onClick={() => setIsOpen(false)}
                                 className="clay-button clay-button-primary text-center mt-2"
                             >

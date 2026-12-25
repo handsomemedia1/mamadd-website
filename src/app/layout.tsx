@@ -46,6 +46,8 @@ const restaurantSchema = {
     postalCode: "7523 RM",
     addressCountry: "NL",
   },
+  geo: { "@type": "GeoCoordinates", latitude: 52.24137, longitude: 6.89747 },
+  hasMap: "https://www.google.com/maps/search/?api=1&query=Waalstraat%2C%207523%20RM%20Enschede",
   telephone: "+31612988455",
   url: "https://mamadd.com",
   priceRange: "€€",

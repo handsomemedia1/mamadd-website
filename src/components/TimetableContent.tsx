@@ -113,7 +113,7 @@ export default function TimetableContent() {
             <div className="text-center mb-10 animate-fade-in-up">
                 <div
                     className="clay-badge inline-flex items-center gap-2 mb-4 px-4 py-2"
-                    style={{ background: "var(--color-accent-light)", color: "var(--color-secondary)" }}
+                    style={{ background: "var(--color-accent-light)", color: "#3A1D14" }}
                 >
                     {t("timetable.badge")}
                 </div>
@@ -204,7 +204,7 @@ export default function TimetableContent() {
                                 {day.note && (
                                     <div
                                         className="text-xs px-3 py-2 rounded-xl mb-4"
-                                        style={{ background: "var(--color-accent-light)", color: "var(--color-secondary)" }}
+                                        style={{ background: "var(--color-accent-light)", color: "#3A1D14" }}
                                     >
                                         📝 {day.note}
                                     </div>

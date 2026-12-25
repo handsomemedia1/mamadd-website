@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { holidayFor, todayInNetherlands } from "@/lib/holidays";
 import HomeContent from "@/components/HomeContent";
 
 export const metadata: Metadata = pageMetadata(
@@ -8,6 +9,9 @@ export const metadata: Metadata = pageMetadata(
     "Huisgemaakt Nigeriaans eten in Enschede: fufu met egusi, jollof rijst, asun en bakbanaan. Bestel via WhatsApp: afhalen of bezorgen binnen 10 km."
 );
 
+// Refreshed every hour so the holiday scene starts and ends on the right day.
+export const revalidate = 3600;
+
 export default function DutchHomePage() {
-  return <HomeContent />;
+  return <HomeContent holiday={holidayFor(todayInNetherlands())} />;
 }

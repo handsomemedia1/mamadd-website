@@ -455,3 +455,54 @@ h6 {
   border-radius: 4px;
   white-space: nowrap;
 }
+/* ===== Holiday decorations (see src/lib/holidays.ts for the dates) ===== */
+@font-face {
+  font-family: "Londrina Solid";
+  src: url("/fonts/londrina-solid-900.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
+.holiday-lettering {
+  font-family: "Londrina Solid", var(--font-heading);
+  font-weight: 900;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.holiday-bulb {
+  filter: drop-shadow(0 0 6px currentColor);
+  animation: holidayTwinkle 2.2s ease-in-out infinite;
+}
+
+.holiday-fall span {
+  position: absolute;
+  top: -12px;
+  animation: holidayFall linear infinite;
+}
+
+.holiday-bob {
+  animation: float 4s ease-in-out infinite;
+}
+
+.holiday-burst {
+  transform-origin: 50% 40%;
+  animation: holidayBurst 3.2s ease-in-out infinite;
+}
+
+@keyframes holidayTwinkle {
+  50% { opacity: 0.35; }
+}
+
+@keyframes holidayFall {
+  to { transform: translate3d(36px, 104vh, 0) rotate(300deg); }
+}
+
+@keyframes holidayBurst {
+  50% { transform: scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-bulb, .holiday-bob, .holiday-burst { animation: none; }
+  .holiday-fall { display: none; }
+}

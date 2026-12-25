@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import HolidayDecor from "@/components/HolidayDecor";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CartDrawer, { FloatingCartButton } from "@/components/CartDrawer";
@@ -17,7 +18,8 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
     return (
         <>
             <Navbar />
-            <main className="min-h-screen pt-24">{children}</main>
+            <HolidayDecor />
+            <main className="min-h-screen pt-36">{children}</main>
             <Footer />
             <CartDrawer />
             <FloatingCartButton />

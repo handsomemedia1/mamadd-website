@@ -21,7 +21,7 @@ export default function DutchBlogPage() {
                     className="clay-badge inline-flex items-center gap-2 mb-4 px-4 py-2"
                     style={{
                         background: "var(--color-accent-light)",
-                        color: "var(--color-secondary)",
+                        color: "#3A1D14",
                     }}
                 >
                     📖 Ons Blog

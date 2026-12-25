@@ -1,6 +1,6 @@
 "use client";
 
-import { useCart, getWhatsAppUrl, getEmailUrl } from "@/lib/cart";
+import { useCart, getWhatsAppUrl, getEmailUrl, includedBtw } from "@/lib/cart";
 import { ShoppingBag, X, Plus, Minus, Trash2, MessageCircle, Mail } from "lucide-react";
 import type { OrderType } from "@/lib/cart";
 
@@ -170,46 +170,39 @@ export default function CartDrawer() {
                                 value={customerEmail}
                                 onChange={(e) => setCustomerEmail(e.target.value)}
                                 placeholder="Your email address"
-                                className="w-full px-3 py-2 rounded-xl text-sm"
-                                style={{ border: "2px solid var(--color-accent-light)", outline: "none", background: "white" }}
+                                className="w-full px-3 py-2 rounded-xl text-sm placeholder:text-[#6B5A4E]"
+                                style={{ border: "2px solid var(--color-accent-light)", outline: "none", background: "white", color: "#2D1B0E" }}
                             />
                             <input
                                 type="tel"
                                 value={customerPhone}
                                 onChange={(e) => setCustomerPhone(e.target.value)}
                                 placeholder="Your phone number"
-                                className="w-full px-3 py-2 rounded-xl text-sm"
-                                style={{ border: "2px solid var(--color-accent-light)", outline: "none", background: "white" }}
+                                className="w-full px-3 py-2 rounded-xl text-sm placeholder:text-[#6B5A4E]"
+                                style={{ border: "2px solid var(--color-accent-light)", outline: "none", background: "white", color: "#2D1B0E" }}
                             />
                             <textarea
                                 value={customerAllergies}
                                 onChange={(e) => setCustomerAllergies(e.target.value)}
                                 placeholder="Any allergies or special instructions?"
-                                className="w-full px-3 py-2 rounded-xl text-sm min-h-[60px] resize-none"
-                                style={{ border: "2px solid var(--color-accent-light)", outline: "none", background: "white" }}
+                                className="w-full px-3 py-2 rounded-xl text-sm placeholder:text-[#6B5A4E] min-h-[60px] resize-none"
+                                style={{ border: "2px solid var(--color-accent-light)", outline: "none", background: "white", color: "#2D1B0E" }}
                             />
                         </div>
 
-                        {/* Subtotal & BTW */}
-                        <div className="space-y-1 mb-2 border-b pb-2" style={{ borderColor: "var(--color-border)" }}>
-                            <div className="flex justify-between items-center text-sm" style={{ color: "var(--color-text-muted)" }}>
-                                <span>Subtotal</span>
-                                <span>€{totalPrice.toFixed(2)}</span>
-                            </div>
-                            <div className="flex justify-between items-center text-sm" style={{ color: "var(--color-text-muted)" }}>
-                                <span>BTW (9%)</span>
-                                <span>€{(totalPrice * 0.09).toFixed(2)}</span>
-                            </div>
-                        </div>
-
-                        {/* Total */}
+                        {/* Total: menu prices already include btw */}
                         <div className="flex justify-between items-center mb-4">
-                            <span className="font-medium">Total</span>
+                            <div>
+                                <span className="font-medium block">Total</span>
+                                <span className="text-xs" style={{ color: "var(--color-text-muted)" }}>
+                                    Includes €{includedBtw(totalPrice).toFixed(2)} btw (9%)
+                                </span>
+                            </div>
                             <span
                                 className="text-2xl font-bold"
                                 style={{ fontFamily: "var(--font-heading)", color: "var(--color-primary-dark)" }}
                             >
-                                €{(totalPrice * 1.09).toFixed(2)}
+                                €{totalPrice.toFixed(2)}
                             </span>
                         </div>
 
@@ -241,7 +234,7 @@ export default function CartDrawer() {
                                         headers: { "Content-Type": "application/json" },
                                         body: JSON.stringify({
                                             items,
-                                            total: totalPrice * 1.09,
+                                            total: totalPrice,
                                             orderType,
                                             customerEmail,
                                             customerPhone,
