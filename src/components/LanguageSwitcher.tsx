@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { ChevronDown } from "lucide-react";
+import { EN_TO_NL, NL_TO_EN, isDutchPath } from "@/lib/routes";
 import { useTranslation } from "@/lib/i18n/useTranslation";
 import type { Locale } from "@/lib/i18n/translations";
 
@@ -12,10 +14,14 @@ const languages: { code: Locale; flag: string; label: string }[] = [
 
 export default function LanguageSwitcher() {
     const { language, setLanguage } = useTranslation();
+    const pathname = usePathname();
+    const router = useRouter();
     const [open, setOpen] = useState(false);
     const ref = useRef<HTMLDivElement>(null);
 
-    const current = languages.find((l) => l.code === language) ?? languages[0];
+    const isNlRoute = isDutchPath(pathname);
+    const currentCode: Locale = isNlRoute ? "nl" : language;
+    const current = languages.find((l) => l.code === currentCode) ?? languages[0];
 
     // Close on outside click
     useEffect(() => {
@@ -27,6 +33,14 @@ export default function LanguageSwitcher() {
         document.addEventListener("mousedown", handleClick);
         return () => document.removeEventListener("mousedown", handleClick);
     }, []);
+
+    const handleSelectLanguage = (targetLang: Locale) => {
+        setOpen(false);
+        // Remember the choice first, otherwise the next page falls back to the old language.
+        setLanguage(targetLang);
+        const target = pathname && (targetLang === "nl" ? EN_TO_NL : NL_TO_EN)[pathname];
+        if (target) router.push(target);
+    };
 
     return (
         <div ref={ref} className="relative">
@@ -66,32 +80,19 @@ export default function LanguageSwitcher() {
                     {languages.map((lang) => (
                         <button
                             key={lang.code}
-                            onClick={() => {
-                                setLanguage(lang.code);
-                                setOpen(false);
-                            }}
+                            onClick={() => handleSelectLanguage(lang.code)}
                             className="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium transition-colors"
                             style={{
                                 background:
-                                    lang.code === language
+                                    lang.code === currentCode
                                         ? "var(--color-surface-warm, #FFF3E8)"
                                         : "transparent",
                                 color: "var(--color-text, #2D1B0E)",
                             }}
-                            onMouseEnter={(e) =>
-                            (e.currentTarget.style.background =
-                                "var(--color-surface-warm, #FFF3E8)")
-                            }
-                            onMouseLeave={(e) =>
-                            (e.currentTarget.style.background =
-                                lang.code === language
-                                    ? "var(--color-surface-warm, #FFF3E8)"
-                                    : "transparent")
-                            }
                         >
                             <span className="text-lg">{lang.flag}</span>
                             <span>{lang.label}</span>
-                            {lang.code === language && (
+                            {lang.code === currentCode && (
                                 <span className="ml-auto text-xs" style={{ color: "var(--color-primary)" }}>
                                     ✓
                                 </span>

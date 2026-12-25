@@ -2,10 +2,11 @@
 
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { localePath } from "@/lib/routes";
 import { useTranslation } from "@/lib/i18n/useTranslation";
 
 export default function AboutContent() {
-    const { t } = useTranslation();
+    const { t, language } = useTranslation();
 
     return (
         <div className="max-w-5xl mx-auto px-6 py-12">
@@ -121,7 +122,7 @@ export default function AboutContent() {
                     {t("about.ctaDesc")}
                 </p>
                 <div className="flex flex-wrap justify-center gap-3">
-                    <Link href="/menu" className="clay-button text-sm" style={{ background: "white", color: "var(--color-primary-dark)" }}>
+                    <Link href={localePath("/menu", language)} className="clay-button text-sm" style={{ background: "white", color: "var(--color-primary-dark)" }}>
                         {t("about.ctaMenu")} <ChevronRight size={16} className="inline ml-1" />
                     </Link>
                     <a

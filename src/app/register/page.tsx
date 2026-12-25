@@ -207,12 +207,11 @@ export default function RegisterPage() {
                         <input
                             name="isSubscribed"
                             type="checkbox"
-                            defaultChecked
                             className="mt-1 w-4 h-4 accent-orange-500"
                             id="subscribe"
                         />
                         <label htmlFor="subscribe" className="text-sm" style={{ color: "var(--color-text-muted)" }}>
-                            Notify me when food is ready, about discounts, and specials via WhatsApp/phone
+                            Yes, send me discounts and specials by WhatsApp or phone (optional). You can stop this at any time.
                         </label>
                     </div>
 

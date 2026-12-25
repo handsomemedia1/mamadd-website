@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useEffect } from "react";
 import { X, Mail, Bell, CheckCircle } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/useTranslation";
@@ -180,7 +181,8 @@ export default function NewsletterPopup() {
                                 </form>
 
                                 <p className="text-[11px] text-center mt-4" style={{ color: "var(--color-text-muted)" }}>
-                                    {t("newsletter.privacy")}
+                                    {t("newsletter.privacy")}{" "}
+                                    <Link href="/legal" className="underline">{t("newsletter.privacyLink")}</Link>
                                 </p>
                             </>
                         )}

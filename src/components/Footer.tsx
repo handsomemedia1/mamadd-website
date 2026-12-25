@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { Phone, MapPin, Clock, Instagram, Mail, Shield } from "lucide-react";
+import { BUSINESS } from "@/lib/business";
 import Logo from "./Logo";
+import { localePath } from "@/lib/routes";
 import { useTranslation } from "@/lib/i18n/useTranslation";
 
 export default function Footer() {
-    const { t } = useTranslation();
+    const { t, language } = useTranslation();
 
     return (
         <footer className="relative mt-20" style={{ background: "#111111" }}>
@@ -79,7 +81,7 @@ export default function Footer() {
                             ].map((link) => (
                                 <Link
                                     key={link.href}
-                                    href={link.href}
+                                    href={localePath(link.href, language)}
                                     className="text-sm transition-all hover:translate-x-1 hover:text-[var(--color-primary-light)]"
                                     style={{ color: "rgba(255,248,240,0.7)" }}
                                 >
@@ -150,10 +152,15 @@ export default function Footer() {
                         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/10" style={{ background: "rgba(255,255,255,0.05)" }}>
                             <Shield size={14} style={{ color: "var(--color-primary)" }} />
                             <div className="flex flex-col">
-                                <span className="text-[9px] font-bold tracking-widest text-white/50 leading-none">KVK VERIFIED</span>
-                                <span className="text-sm font-mono text-white/90 font-medium leading-tight">88468704</span>
+                                <span className="text-[9px] font-bold tracking-widest text-white/50 leading-none">KVK</span>
+                                <span className="text-sm font-mono text-white/90 font-medium leading-tight">{BUSINESS.kvk}</span>
                             </div>
                         </div>
+                        {BUSINESS.btwId && (
+                            <p className="text-xs" style={{ color: "rgba(255,248,240,0.6)" }}>
+                                Btw-id: {BUSINESS.btwId}
+                            </p>
+                        )}
                         {/* ── Elitech Hub Badge ── */}
                         <a
                             href="https://elitechub.com"

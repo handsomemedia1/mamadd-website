@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+
+const noSubscription = () => () => {};
 
 interface ShareButtonsProps {
     url: string;
@@ -10,6 +12,8 @@ interface ShareButtonsProps {
 }
 
 export default function ShareButtons({ url, title, description, compact = false }: ShareButtonsProps) {
+    // The server can't know whether this device can share, so the button appears after loading.
+    const canShare = useSyncExternalStore(noSubscription, () => "share" in navigator, () => false);
     const [copied, setCopied] = useState(false);
     const [liked, setLiked] = useState(false);
     const [likeCount, setLikeCount] = useState(0);
@@ -132,7 +136,7 @@ export default function ShareButtons({ url, title, description, compact = false 
                 </button>
 
                 {/* Native share (mobile) */}
-                {typeof navigator !== "undefined" && "share" in navigator && (
+                {canShare && (
                     <button
                         onClick={handleNativeShare}
                         className="inline-flex items-center justify-center w-8 h-8 rounded-full text-sm transition-all hover:scale-110"

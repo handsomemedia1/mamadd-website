@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowLeft, Calendar, Clock, RefreshCw, User } from "lucide-react";
+import { EN_TO_NL } from "@/lib/routes";
 import ShareButtons from "@/components/ShareButtons";
 import BlogMarkdown from "@/components/BlogMarkdown";
 import {
@@ -19,12 +20,6 @@ import {
 type Props = {
     params: Promise<{ slug: string }>;
     searchParams: Promise<{ preview?: string }>;
-};
-
-const dutchBlogMap: Record<string, string> = {
-    "nigerian-food-in-enschede-where-to-start": "nigeriaans-eten-enschede",
-    "nigerian-food-delivery-in-enschede-what-can-you-order": "afrikaans-eten-bestellen-enschede",
-    "where-to-get-jollof-rice-in-enschede": "jollof-rijst-bestellen-enschede",
 };
 
 function canPreviewInEnv(hasSession: boolean, previewParam?: string): boolean {
@@ -43,7 +38,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 
     const extMeta = getExtendedBlogMeta(slug);
     const isElitech = slug === "elitech-experience";
-    const dutchSlug = dutchBlogMap[slug];
+    const dutchSlug = EN_TO_NL[`/blog/${slug}`];
     const canonicalUrl = `https://mamadd.com/blog/${slug}`;
 
     const alternates: Metadata["alternates"] = {
@@ -53,7 +48,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     if (dutchSlug) {
         alternates.languages = {
             en: canonicalUrl,
-            nl: `https://mamadd.com/nl/blog/${dutchSlug}`,
+            nl: `https://mamadd.com${dutchSlug}`,
             "x-default": canonicalUrl,
         };
     }

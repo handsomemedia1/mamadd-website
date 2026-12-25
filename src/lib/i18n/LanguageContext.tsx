@@ -2,11 +2,13 @@
 
 import {
     createContext,
-    useState,
     useEffect,
     useCallback,
+    useSyncExternalStore,
     type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
+import { isDutchPath } from "@/lib/routes";
 import { translations, type Locale } from "./translations";
 
 interface LanguageContextValue {
@@ -23,32 +25,46 @@ export const LanguageContext = createContext<LanguageContextValue>({
 
 const STORAGE_KEY = "mama-dds-lang";
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-    const [language, setLanguageState] = useState<Locale>("en");
-    const [mounted, setMounted] = useState(false);
+// The visitor's own choice, kept in the browser. `chosen` covers browsers that block storage.
+let chosen: Locale | null = null;
+const listeners = new Set<() => void>();
 
-    // Read saved preference on mount
+function subscribe(listener: () => void) {
+    listeners.add(listener);
+    return () => { listeners.delete(listener); };
+}
+
+function readChoice(): Locale {
+    if (chosen) return chosen;
+    try {
+        return localStorage.getItem(STORAGE_KEY) === "nl" ? "nl" : "en";
+    } catch {
+        return "en";
+    }
+}
+
+export function LanguageProvider({
+    children,
+}: {
+    children: ReactNode;
+}) {
+    const pathname = usePathname();
+    const choice = useSyncExternalStore(subscribe, readChoice, () => "en" as Locale);
+    // A /nl address is always Dutch, whatever was chosen before.
+    const language: Locale = isDutchPath(pathname) ? "nl" : choice;
+
     useEffect(() => {
-        try {
-            const saved = localStorage.getItem(STORAGE_KEY) as Locale | null;
-            if (saved && (saved === "en" || saved === "nl")) {
-                setLanguageState(saved);
-            }
-        } catch {
-            // localStorage not available
-        }
-        setMounted(true);
-    }, []);
+        document.documentElement.lang = language;
+    }, [language]);
 
     const setLanguage = useCallback((lang: Locale) => {
-        setLanguageState(lang);
+        chosen = lang;
         try {
             localStorage.setItem(STORAGE_KEY, lang);
         } catch {
             // localStorage not available
         }
-        // Update the html lang attribute
-        document.documentElement.lang = lang;
+        listeners.forEach((listener) => listener());
     }, []);
 
     const t = useCallback(
@@ -57,13 +73,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         },
         [language]
     );
-
-    // Update html lang on mount
-    useEffect(() => {
-        if (mounted) {
-            document.documentElement.lang = language;
-        }
-    }, [language, mounted]);
 
     return (
         <LanguageContext.Provider value={{ language, setLanguage, t }}>

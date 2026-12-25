@@ -11,8 +11,20 @@ export const dynamic = "force-dynamic";
  */
 export async function POST(request: NextRequest) {
     try {
-        const { items, total, orderType, customerEmail, customerPhone } =
-            await request.json();
+        const body = await request.json();
+        const { total, orderType } = body;
+        // Anyone can call this address, so only accept a normal-sized order.
+        const items: { name: string; quantity: number; price: number }[] = (Array.isArray(body.items) ? body.items : [])
+            .slice(0, 40)
+            .map((item: { name?: unknown; quantity?: unknown; price?: unknown }) => ({
+                name: String(item?.name ?? "").slice(0, 80),
+                quantity: Number(item?.quantity) || 0,
+                price: Number(item?.price) || 0,
+            }))
+            .filter((item: { name: string; quantity: number }) => item.name && item.quantity > 0);
+        if (!items.length || !Number.isFinite(Number(total))) {
+            return NextResponse.json({ ok: false, message: "Invalid order" }, { status: 400 });
+        }
 
         const apiKey = process.env.CALLMEBOT_API_KEY;
         const ownerPhone = process.env.OWNER_PHONE;
@@ -28,23 +40,18 @@ export async function POST(request: NextRequest) {
         // Build notification message
         const typeLabel =
             orderType === "catering" ? "🎉 Catering Order" : "🛍️ Pickup Order";
-        const itemCount =
-            Array.isArray(items) ? items.reduce((sum: number, i: { quantity: number }) => sum + i.quantity, 0) : 0;
+        const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
 
         let message = `📧 *New Email Order Incoming!*\n\n`;
         message += `${typeLabel}\n`;
         message += `📦 ${itemCount} item${itemCount !== 1 ? "s" : ""} · €${Number(total).toFixed(2)}\n\n`;
 
         // List items
-        if (Array.isArray(items)) {
-            items.forEach((item: { name: string; quantity: number; price: number }) => {
-                message += `• ${item.name} x${item.quantity} — €${(item.price * item.quantity).toFixed(2)}\n`;
-            });
-            message += `\n`;
-        }
+        items.forEach((item) => {
+            message += `• ${item.name} x${item.quantity} — €${(item.price * item.quantity).toFixed(2)}\n`;
+        });
 
-        if (customerEmail) message += `📧 ${customerEmail}\n`;
-        if (customerPhone) message += `📞 ${customerPhone}\n`;
+        // Contact details stay in the email order; they are not sent through this outside service.
 
         message += `\n👉 Check your inbox and reply quickly!`;
 

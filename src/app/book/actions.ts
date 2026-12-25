@@ -35,7 +35,7 @@ export async function createBooking(formData: FormData) {
         // Auto-register a basic profile
         const code = `MAMA-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
         customer = await prisma.customer.create({
-            data: { name, email, phone, referralCode: code, points: 0 },
+            data: { name, email, phone, referralCode: code, points: 0, isSubscribed: false },
         });
     }
 

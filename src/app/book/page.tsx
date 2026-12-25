@@ -1,6 +1,17 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { prisma } from "@/lib/db";
 import { BookingForm } from "./BookingForm";
 import Link from "next/link";
+
+export const metadata: Metadata = pageMetadata(
+    "/book",
+    "Book a Time Slot | Mama DD's African Kitchen Enschede",
+    "Pick a time when Mama DD is cooking on Waalstraat in Enschede. No slot that suits you? Order directly on WhatsApp instead."
+);
+
+// Without this, new slots stay hidden until the next deploy.
+export const dynamic = "force-dynamic";
 
 async function getOpenSlots() {
     try {

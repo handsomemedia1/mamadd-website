@@ -2,11 +2,14 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import HolidayGreeting from "@/components/HolidayGreeting";
+import MapEmbed from "@/components/MapEmbed";
 import { MapPin, Clock, ChevronRight, Phone } from "lucide-react";
+import { localePath } from "@/lib/routes";
 import { useTranslation } from "@/lib/i18n/useTranslation";
 
 export default function HomeContent() {
-    const { t } = useTranslation();
+    const { t, language } = useTranslation();
 
     return (
         <div>
@@ -32,7 +35,7 @@ export default function HomeContent() {
                             <div className={`hero-col-${col.dir} flex flex-col gap-3`}>
                                 {[...col.imgs, ...col.imgs].map((img, i) => (
                                     <div key={`hero-${colIdx}-${i}`} className="w-full aspect-[3/4] rounded-2xl overflow-hidden">
-                                        <Image src={`/menu/${img}`} alt="Food" width={400} height={500} className="w-full h-full object-cover" />
+                                        <Image src={`/menu/${img}`} alt="" width={400} height={500} sizes="(max-width: 768px) 35vw, 30vw" className="w-full h-full object-cover" />
                                     </div>
                                 ))}
                             </div>
@@ -56,7 +59,9 @@ export default function HomeContent() {
 
                 {/* Hero content */}
                 <div className="relative z-20 max-w-6xl mx-auto px-6 text-center">
-                    <div className="animate-fade-in-up">
+                    <div className="animate-fade-in-up pt-32 pb-24">
+                        <HolidayGreeting />
+                        <br />
                         <div
                             className="inline-flex items-center gap-2 mb-8 px-5 py-2.5 rounded-full border border-white/15"
                             style={{ background: "rgba(255,255,255,0.06)", backdropFilter: "blur(12px)" }}
@@ -80,7 +85,7 @@ export default function HomeContent() {
                             {t("home.heroDesc")}
                         </p>
                         <div className="flex flex-wrap justify-center gap-4">
-                            <Link href="/menu" className="group inline-flex items-center gap-2 px-10 py-4 rounded-full text-base font-bold text-white transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(211,47,47,0.4)]"
+                            <Link href={localePath("/menu", language)} className="group inline-flex items-center gap-2 px-10 py-4 rounded-full text-base font-bold text-white transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(211,47,47,0.4)]"
                                 style={{ background: "linear-gradient(135deg, #D32F2F, #B71C1C)", boxShadow: "0 8px 24px rgba(211,47,47,0.3)" }}>
                                 {t("home.viewMenu")} <ChevronRight size={18} className="transition-transform group-hover:translate-x-1" />
                             </Link>
@@ -203,7 +208,7 @@ export default function HomeContent() {
                                     <span style={{ color: "var(--color-primary)" }}>{t("home.aboutTitle2")}</span>
                                 </h2>
                                 <p className="leading-relaxed mb-6" style={{ color: "var(--color-text-light)" }}>{t("home.aboutDesc")}</p>
-                                <Link href="/about" className="clay-button clay-button-outline text-sm">
+                                <Link href={localePath("/about", language)} className="clay-button clay-button-outline text-sm">
                                     {t("home.readStory")} <ChevronRight size={16} className="inline ml-1" />
                                 </Link>
                             </div>
@@ -266,13 +271,7 @@ export default function HomeContent() {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                         <div className="clay-card overflow-hidden" style={{ minHeight: "320px" }}>
-                            <iframe
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2434.5!2d6.88!3d52.22!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTLCsDEzJzEyLjAiTiA2wrA1MicxMi4wIkU!5e0!3m2!1sen!2snl!4v1"
-                                width="100%" height="100%"
-                                style={{ border: 0, borderRadius: "var(--radius-clay)", minHeight: "320px" }}
-                                allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade"
-                                title="Mama DD's Location"
-                            />
+                            <MapEmbed src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2434.5!2d6.88!3d52.22!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTLCsDEzJzEyLjAiTiA2wrA1MicxMi4wIkU!5e0!3m2!1sen!2snl!4v1" />
                         </div>
                         <div className="flex flex-col gap-4">
                             <div className="clay-card p-6 flex items-start gap-4">
@@ -421,7 +420,7 @@ export default function HomeContent() {
                         </h2>
                         <p className="text-white/80 mb-8 max-w-md mx-auto">{t("home.ctaDesc")}</p>
                         <div className="flex flex-wrap justify-center gap-4">
-                            <Link href="/menu" className="clay-button text-base px-8 py-3.5" style={{ background: "white", color: "var(--color-primary-dark)" }}>
+                            <Link href={localePath("/menu", language)} className="clay-button text-base px-8 py-3.5" style={{ background: "white", color: "var(--color-primary-dark)" }}>
                                 {t("home.ctaMenu")}
                             </Link>
                             <a href="https://wa.me/31612988455?text=Hi%20Mama%20DD%27s%2C%20I%20would%20like%20to%20place%20an%20order!"

@@ -5,11 +5,12 @@ import { useState } from "react";
 import { Menu, X, ShoppingBag } from "lucide-react";
 import Logo from "./Logo";
 import LanguageSwitcher from "./LanguageSwitcher";
+import { localePath } from "@/lib/routes";
 import { useTranslation } from "@/lib/i18n/useTranslation";
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
-    const { t } = useTranslation();
+    const { t, language } = useTranslation();
 
     const navLinks = [
         { href: "/", label: t("nav.home") },
@@ -30,7 +31,7 @@ export default function Navbar() {
             >
                 <div className="max-w-7xl mx-auto flex items-center justify-between">
                     {/* Logo */}
-                    <Link href="/" className="flex-shrink-0">
+                    <Link href={localePath("/", language)} className="flex-shrink-0">
                         <Logo size="sm" />
                     </Link>
 
@@ -39,7 +40,7 @@ export default function Navbar() {
                         {navLinks.map((link) => (
                             <Link
                                 key={link.href}
-                                href={link.href}
+                                href={localePath(link.href, language)}
                                 className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 hover:bg-[var(--color-surface-warm)] hover:text-[var(--color-primary)]"
                                 style={{ color: "var(--color-text-light)" }}
                             >
@@ -97,7 +98,7 @@ export default function Navbar() {
                             {navLinks.map((link) => (
                                 <Link
                                     key={link.href}
-                                    href={link.href}
+                                    href={localePath(link.href, language)}
                                     onClick={() => setIsOpen(false)}
                                     className="px-4 py-3 rounded-xl text-base font-medium transition-all hover:bg-[var(--color-surface-warm)]"
                                     style={{ color: "var(--color-text-light)" }}

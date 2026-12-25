@@ -1,15 +1,27 @@
 import type { Metadata } from "next";
+import { BUSINESS } from "@/lib/business";
+import { pageMetadata } from "@/lib/seo";
 import { prisma } from "@/lib/db";
 import Link from "next/link";
-import { Shield, ScrollText, FileText, CreditCard, Award } from "lucide-react";
+import { Shield, ScrollText, CreditCard } from "lucide-react";
 
-export const metadata: Metadata = {
-    title: "Legal & Information",
-    description:
-        "Legal information, terms & conditions, privacy policy, business certificates, and payment methods for Mama DD's African Kitchen.",
-};
+export const metadata: Metadata = pageMetadata(
+    "/legal",
+    "Legal & Business Information | Mama DD's",
+    "Business details, terms, privacy, allergy information and payment methods for Mama DD's African Kitchen in Enschede (KVK 88468704)."
+);
 
 export const dynamic = "force-dynamic";
+
+const details: [string, string][] = [
+    ["Business name", BUSINESS.name],
+    ["Address", `${BUSINESS.street}, ${BUSINESS.postalCode} ${BUSINESS.city}, the Netherlands`],
+    ["Phone and WhatsApp", BUSINESS.phoneDisplay],
+    ["Email", BUSINESS.email],
+    ["KVK number", BUSINESS.kvk],
+    ...(BUSINESS.btwId ? ([["Btw-id (VAT)", BUSINESS.btwId]] as [string, string][]) : []),
+    ["Opening hours", "Tuesday, Wednesday, Thursday and Saturday, 18:00 to 20:00"],
+];
 
 const typeIcons: Record<string, string> = {
     terms: "📜",
@@ -39,7 +51,7 @@ export default async function LegalIndexPage() {
                     className="clay-badge inline-flex items-center gap-2 mb-4 px-4 py-2"
                     style={{
                         background: "var(--color-accent-light)",
-                        color: "var(--color-secondary)",
+                        color: "#3A1D14",
                     }}
                 >
                     <Shield size={14} /> Legal & Info
@@ -58,6 +70,24 @@ export default async function LegalIndexPage() {
                     certificates, and payment information.
                 </p>
             </div>
+
+            {/* Business details: must be easy to find on a site that sells online */}
+            <section className="clay-card p-6 md:p-8 mb-12">
+                <h2 className="text-xl font-bold mb-5" style={{ fontFamily: "var(--font-heading)" }}>
+                    Business details
+                </h2>
+                <dl className="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-x-6 gap-y-3 text-sm">
+                    {details.map(([label, value]) => (
+                        <div key={label} className="contents">
+                            <dt style={{ color: "var(--color-text-muted)" }}>{label}</dt>
+                            <dd className="font-medium">{value}</dd>
+                        </div>
+                    ))}
+                </dl>
+                <Link href="/allergens" className="inline-block mt-6 underline text-sm">
+                    Allergen information
+                </Link>
+            </section>
 
             {/* Legal Pages */}
             {legalPages.length > 0 && (
@@ -166,25 +196,6 @@ export default async function LegalIndexPage() {
                         ))}
                     </div>
                 </section>
-            )}
-
-            {/* Empty state */}
-            {legalPages.length === 0 && paymentMethods.length === 0 && (
-                <div className="clay-card-warm p-12 text-center animate-fade-in-up">
-                    <Shield
-                        size={40}
-                        className="mx-auto mb-4 opacity-30"
-                    />
-                    <h2
-                        className="text-xl font-bold mb-2"
-                        style={{ fontFamily: "var(--font-heading)" }}
-                    >
-                        Information Coming Soon
-                    </h2>
-                    <p style={{ color: "var(--color-text-muted)" }}>
-                        Our legal information and payment methods will be available soon.
-                    </p>
-                </div>
             )}
         </div>
     );

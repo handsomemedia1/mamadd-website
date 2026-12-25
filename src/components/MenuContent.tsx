@@ -1,7 +1,9 @@
 "use client";
 
-import { ShoppingBag } from "lucide-react";
+import Link from "next/link";
 import AddToCartButton from "@/components/AddToCartButton";
+import AllergenList from "@/components/AllergenList";
+import SmartImage from "@/components/SmartImage";
 import ShareButtons from "@/components/ShareButtons";
 import { useTranslation } from "@/lib/i18n/useTranslation";
 import { useCart } from "@/lib/cart";
@@ -30,7 +32,7 @@ export default function MenuContent({ categories }: { categories: Category[] }) 
     const handleBottomWhatsAppClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
         if (totalItems === 0) {
             e.preventDefault();
-            alert("Please pick from the Menu first.");
+            alert(t("menu.pickFirst"));
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
     };
@@ -43,7 +45,7 @@ export default function MenuContent({ categories }: { categories: Category[] }) 
                     className="clay-badge inline-flex items-center gap-2 mb-4 px-4 py-2"
                     style={{
                         background: "var(--color-accent-light)",
-                        color: "var(--color-secondary)",
+                        color: "#3A1D14",
                     }}
                 >
                     {t("menu.badge")}
@@ -100,7 +102,7 @@ export default function MenuContent({ categories }: { categories: Category[] }) 
                         className="inline-flex items-center gap-2 text-sm px-5 py-2 rounded-2xl font-semibold transition-all hover:scale-105"
                         style={{
                             background: "linear-gradient(135deg, var(--color-accent-light), #fef3c7)",
-                            color: "var(--color-secondary)",
+                            color: "#3A1D14",
                             boxShadow: "inset 1px 1px 2px rgba(0,0,0,0.06), 3px 3px 8px rgba(0,0,0,0.06)",
                         }}
                     >
@@ -113,7 +115,8 @@ export default function MenuContent({ categories }: { categories: Category[] }) 
                     <span className="text-red-500 mt-0.5">⚠️</span>
                     <div className="text-sm">
                         <strong className="block mb-1">{t("menu.allergyWarningTitle")}</strong>
-                        {t("menu.allergyWarningDesc")}
+                        {t("menu.allergyWarningDesc")}{" "}
+                        <Link href="/allergens" className="underline font-semibold">{t("menu.allergyLink")}</Link>
                     </div>
                 </div>
             </div>
@@ -146,7 +149,7 @@ export default function MenuContent({ categories }: { categories: Category[] }) 
                         {/* Category Header */}
                         <div className="flex items-center gap-4 mb-6">
                             <h2
-                                className="text-2xl font-bold whitespace-nowrap"
+                                className="text-2xl font-bold"
                                 style={{ fontFamily: "var(--font-heading)" }}
                             >
                                 {category.name}
@@ -183,9 +186,12 @@ export default function MenuContent({ categories }: { categories: Category[] }) 
                                                         "inset 2px 2px 4px rgba(0,0,0,0.4), 3px 3px 6px rgba(0,0,0,0.5)",
                                                 }}
                                             >
-                                                <img
+                                                <SmartImage
                                                     src={item.imageUrl}
                                                     alt={item.name}
+                                                    width={320}
+                                                    height={320}
+                                                    sizes="(max-width: 640px) 90vw, 160px"
                                                     className="w-full h-full object-cover"
                                                 />
                                             </div>
@@ -216,7 +222,7 @@ export default function MenuContent({ categories }: { categories: Category[] }) 
                                                             className="ml-2 text-xs px-2 py-0.5 rounded-full align-middle inline-block mt-1 sm:mt-0"
                                                             style={{
                                                                 background: "var(--color-accent-light)",
-                                                                color: "var(--color-accent)",
+                                                                color: "#3A1D14",
                                                                 fontFamily: "var(--font-body)",
                                                                 fontWeight: 600,
                                                             }}
@@ -240,9 +246,10 @@ export default function MenuContent({ categories }: { categories: Category[] }) 
                                                     className="text-sm leading-relaxed"
                                                     style={{ color: "var(--color-text-muted)" }}
                                                 >
-                                                    {item.description}
+                                                    {item.description.replace(/\*\*/g, "")}
                                                 </p>
                                             )}
+                                            <AllergenList dish={dishSlug} />
                                         </div>
                                     </div>
                                     );

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { prisma } from "@/lib/db";
 import Link from "next/link";
+import SmartImage from "@/components/SmartImage";
 import { Calendar, ArrowRight, Clock } from "lucide-react";
 
-export const metadata: Metadata = {
-    title: "Blog",
-    description:
-        "Stories, recipes, and updates from Mama DD's African Kitchen in Enschede. Learn about African cuisine, cooking tips, and our journey.",
-};
+export const metadata: Metadata = pageMetadata(
+    "/blog",
+    "Nigerian Food Explained: Dishes, Taste & Tips | Mama DD's",
+    "New to Nigerian food? Find out what amala, egusi, ogbono and jollof taste like, how to eat them, and where to get them in Enschede."
+);
 
 export const dynamic = "force-dynamic";
 
@@ -95,9 +97,12 @@ export default async function BlogPage() {
                                             "inset 2px 2px 4px rgba(0,0,0,0.08), 3px 3px 6px rgba(0,0,0,0.08)",
                                     }}
                                 >
-                                    <img
+                                    <SmartImage
                                         src={post.coverImage}
-                                        alt={post.title}
+                                        alt=""
+                                        width={384}
+                                        height={320}
+                                        sizes="(max-width: 768px) 90vw, 192px"
                                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                     />
                                 </div>

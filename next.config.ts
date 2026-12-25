@@ -5,6 +5,24 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: ".",
   },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      { protocol: "https", hostname: "res.cloudinary.com" },
+      { protocol: "https", hostname: "images.unsplash.com" },
+    ],
+  },
+  async redirects() {
+    return [
+      {
+        // One address for Google: www always goes to mamadd.com
+        source: "/:path*",
+        has: [{ type: "host", value: "www.mamadd.com" }],
+        destination: "https://mamadd.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

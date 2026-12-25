@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { prisma } from "@/lib/db";
 import MenuContent from "@/components/MenuContent";
 
-export const metadata: Metadata = {
-    title: "Menu | Authentic African Food in Enschede",
-    description:
-        "Browse Mama DD's full menu — authentic African dishes including Jollof Rice, Egusi Soup, Asun, Fried Plantain, and more. Order via WhatsApp for pickup in Enschede.",
-};
+export const metadata: Metadata = pageMetadata(
+    "/menu",
+    "Menu & Prices: Fufu, Egusi, Jollof Rice | Mama DD's",
+    "See every dish and price: jollof rice, egusi and ogbono soup, fufu, amala, asun and vegetarian plates. Cooked in Enschede, order on WhatsApp."
+);
 
 export const dynamic = "force-dynamic";
 

@@ -1,26 +1,14 @@
-import { prisma } from "@/lib/db";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import LoyaltyLookup from "@/components/LoyaltyLookup";
 
-async function lookupCustomer(email: string | null) {
-    if (!email) return null;
-    try {
-        const customer = await prisma.customer.findUnique({
-            where: { email },
-            include: { pointHistory: { orderBy: { createdAt: "desc" }, take: 10 } },
-        });
-        return customer;
-    } catch {
-        return null;
-    }
-}
+export const metadata: Metadata = pageMetadata(
+    "/loyalty",
+    "Loyalty Points: €5 Off From 50 Points | Mama DD's",
+    "Earn 1 point for every €1 you spend at Mama DD's in Enschede. 50 points gives you €5 off. See every reward and check your balance."
+);
 
-export default async function LoyaltyPage({
-    searchParams,
-}: {
-    searchParams: Promise<{ email?: string }>;
-}) {
-    const { email } = await searchParams;
-    const customer = await lookupCustomer(email || null);
-
+export default function LoyaltyPage() {
     const tiers = [
         { pts: 50, reward: "€5 off your order", emoji: "🥉" },
         { pts: 100, reward: "€10 off your order", emoji: "🥈" },
@@ -117,118 +105,7 @@ export default async function LoyaltyPage({
                     </div>
                 </div>
 
-                {/* Balance lookup */}
-                <div className="clay-card p-8">
-                    <h2 className="text-xl font-bold mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                        Check Your Balance
-                    </h2>
-                    <form method="get" className="flex gap-3 mb-6">
-                        <input
-                            name="email"
-                            type="email"
-                            defaultValue={email || ""}
-                            placeholder="Enter your email address"
-                            className="flex-1 px-4 py-3 rounded-xl"
-                            style={{ border: "2px solid rgba(255,255,255,0.15)", outline: "none", background: "rgba(255,255,255,0.08)", color: "#F5F5F5", fontSize: "1rem" }}
-                        />
-                        <button
-                            type="submit"
-                            className="clay-button clay-button-primary px-6 py-3 font-bold"
-                        >
-                            Look Up
-                        </button>
-                    </form>
-
-                    {email && !customer && (
-                        <div
-                            className="clay-card p-4 text-sm"
-                            style={{ background: "rgba(220,38,38,0.15)", color: "#EF9A9A", border: "1px solid rgba(220,38,38,0.2)" }}
-                        >
-                            No account found for <strong>{email}</strong>.{" "}
-                            <a href="/register" style={{ textDecoration: "underline" }}>
-                                Register here →
-                            </a>
-                        </div>
-                    )}
-
-                    {customer && (
-                        <div>
-                            <div className="flex items-center justify-between mb-4">
-                                <div>
-                                    <p className="font-bold text-lg">{customer.name}</p>
-                                    <p className="text-sm" style={{ color: "var(--color-text-muted)" }}>
-                                        Referral code:{" "}
-                                        <span
-                                            className="font-bold tracking-widest"
-                                            style={{ color: "var(--color-primary)" }}
-                                        >
-                                            {customer.referralCode}
-                                        </span>
-                                    </p>
-                                </div>
-                                <div className="clay-card px-5 py-3 text-center" style={{ background: "rgba(211,47,47,0.15)", border: "1px solid rgba(211,47,47,0.2)" }}>
-                                    <p className="text-3xl font-bold" style={{ color: "var(--color-primary)" }}>
-                                        {customer.points}
-                                    </p>
-                                    <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>points</p>
-                                </div>
-                            </div>
-
-                            {/* Progress to next tier */}
-                            {(() => {
-                                const next = tiers.find((t) => t.pts > customer.points);
-                                if (!next) return null;
-                                const pct = Math.min(100, (customer.points / next.pts) * 100);
-                                return (
-                                    <div className="mb-4">
-                                        <div className="flex justify-between text-xs mb-1">
-                                            <span>{customer.points} pts</span>
-                                            <span>{next.pts} pts — {next.reward}</span>
-                                        </div>
-                                        <div className="rounded-full h-3" style={{ background: "rgba(255,255,255,0.1)" }}>
-                                            <div
-                                                className="h-3 rounded-full transition-all"
-                                                style={{ width: `${pct}%`, background: "var(--color-primary)" }}
-                                            />
-                                        </div>
-                                    </div>
-                                );
-                            })()}
-
-                            {/* Point history */}
-                            {customer.pointHistory.length > 0 && (
-                                <div>
-                                    <p className="font-semibold text-sm mb-2">Recent Activity</p>
-                                    <div className="space-y-2">
-                                        {customer.pointHistory.map((tx) => (
-                                            <div
-                                                key={tx.id}
-                                                className="flex justify-between items-center text-sm clay-card px-4 py-2"
-                                            >
-                                                <span style={{ color: "var(--color-text-muted)" }}>{tx.description}</span>
-                                                <span
-                                                    className="font-bold"
-                                                    style={{ color: tx.points > 0 ? "var(--color-primary)" : "#dc2626" }}
-                                                >
-                                                    {tx.points > 0 ? `+${tx.points}` : tx.points} pts
-                                                </span>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-                    )}
-
-                    {!email && (
-                        <p className="text-sm text-center" style={{ color: "var(--color-text-muted)" }}>
-                            Not registered yet?{" "}
-                            <a href="/register" style={{ color: "var(--color-primary)", fontWeight: 600 }}>
-                                Join for free →
-                            </a>
-                        </p>
-                    )}
-                </div>
+                <LoyaltyLookup tiers={tiers} />
 
                 {/* Contact for support */}
                 <div className="clay-card p-6 mt-8 text-center">

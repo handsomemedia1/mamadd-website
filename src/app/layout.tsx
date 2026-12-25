@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { BUSINESS, SITE_URL } from "@/lib/business";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart";
 import { LanguageProvider } from "@/lib/i18n/LanguageContext";
@@ -10,35 +11,11 @@ const poppins = {
 };
 
 export const metadata: Metadata = {
-  title: "Mama DD's African Kitchen | Authentic Food in Enschede, Netherlands",
+  metadataBase: new URL(SITE_URL),
+  title: "Mama DD's African Kitchen | Enschede",
   description:
-    "The first authentic homemade African food in Enschede, Netherlands. Order Jollof Rice, Egusi, Fufu, and more traditional African dishes. Proudly serving the local community and visitors from the UK and Europe. Order via WhatsApp!",
-  keywords: [
-    "African Food",
-    "Enschede",
-    "Netherlands",
-    "Europe",
-    "UK",
-    "Nigerian Cuisine",
-    "Jollof Rice",
-    "Fufu",
-    "Egusi",
-    "Enschede Food",
-    "African Restaurant Netherlands",
-    "Delivery",
-    "Homemade Meals",
-    "Nigerian Food Netherlands",
-    "African Food Europe",
-  ],
-  authors: [{ name: "Mama DD's African Kitchen" }],
-  openGraph: {
-    type: "website",
-    locale: "en_NL",
-    siteName: "Mama DD's African Kitchen",
-    title: "Mama DD's | Authentic African Food in Enschede, Netherlands",
-    description:
-      "The first authentic homemade African food in Enschede, Netherlands. Serving authentic Nigerian cuisine to the local community and visitors from across Europe and the UK.",
-  },
+    "Home-cooked Nigerian food in Enschede. Order jollof rice, egusi, fufu and more on WhatsApp for pickup or delivery.",
+  authors: [{ name: BUSINESS.name }],
   robots: {
     index: true,
     follow: true,
@@ -56,8 +33,12 @@ const restaurantSchema = {
   "@context": "https://schema.org",
   "@type": "Restaurant",
   name: "Mama DD's African Kitchen",
-  image: "",
-  servesCuisine: ["African", "Nigerian"],
+  "@id": `${SITE_URL}/#restaurant`,
+  image: `${SITE_URL}/og.jpg`,
+  logo: `${SITE_URL}/new-logo.png`,
+  email: BUSINESS.email,
+  areaServed: { "@type": "City", name: "Enschede" },
+  servesCuisine: ["Nigerian", "West African", "African"],
   address: {
     "@type": "PostalAddress",
     streetAddress: "Waalstraat",
@@ -85,8 +66,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Dutch pages share this layout: set their language before the page is read out or translated. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: 'if(location.pathname==="/nl"||location.pathname.startsWith("/nl/"))document.documentElement.lang="nl"',
+          }}
+        />
         <link rel="icon" href="/favicon.png" type="image/png" />
         <link rel="apple-touch-icon" href="/logo.png" />
         <script

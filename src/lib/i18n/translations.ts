@@ -2,6 +2,12 @@ export type Locale = "en" | "nl";
 
 export const translations: Record<Locale, Record<string, string>> = {
     en: {
+        "about.founderRole": "Founder & cook",
+        "map.notice": "The map comes from Google, which may set cookies. It loads only if you choose to open it.",
+        "map.show": "Show Google map",
+        "menu.pickFirst": "Please add a dish from the menu first.",
+        "menu.allergyLink": "See allergen information",
+        "newsletter.privacyLink": "Privacy statement",
         // ── Navbar ──
         "nav.home": "Home",
         "nav.menu": "Menu",
@@ -20,7 +26,7 @@ export const translations: Record<Locale, Record<string, string>> = {
         "home.heroTitle3": "Made with",
         "home.heroTitle4": "Love",
         "home.heroDesc":
-            "The first authentic homemade African food in Enschede. Experience Jollof Rice, Egusi, Fufu, and more — cooked fresh by Mama DD with traditional recipes.",
+            "Home-cooked Nigerian food in Enschede: jollof rice, egusi soup, fufu and more. Choose your dish, order on WhatsApp, then collect it or have it delivered within 10 km.",
         "home.viewMenu": "View Menu",
         "home.orderWhatsApp": "💬 Order via WhatsApp",
 
@@ -70,7 +76,7 @@ export const translations: Record<Locale, Record<string, string>> = {
         "home.chatWhatsApp": "Chat on WhatsApp →",
 
         // ── Reviews ──
-        "home.reviewsBadge": "⭐ Verified Customer Reviews",
+        "home.reviewsBadge": "⭐ Customer Reviews",
         "home.reviewsTitle": "What Our Customers Say",
         "home.leaveReview": "⭐ Leave Us a Google Review",
 
@@ -142,7 +148,7 @@ export const translations: Record<Locale, Record<string, string>> = {
         // ── Menu Page ──
         "menu.badge": "🍽️View Our Menu",
         "menu.title": "Menu",
-        "menu.subtitle": "Authentic African dishes, made fresh daily with love",
+        "menu.subtitle": "Authentic African dishes, cooked fresh on our cooking days",
         "menu.orderWA": "Order via WhatsApp",
         "menu.deliveryBadge": "🛵 Delivery available within 10 km — ask on WhatsApp",
         "menu.cateringBadge": "🎉 Catering for Parties & Events — Ask Us!",
@@ -162,9 +168,9 @@ export const translations: Record<Locale, Record<string, string>> = {
 
         // ── Footer ──
         "cart.title": "Your Order",
-        "metadata.desc": "The first authentic homemade African food in Enschede. Experience the rich flavors of African cuisine, made with love by Mama DD.",
+        "metadata.desc": "Home-cooked Nigerian food in Enschede, made with love by Mama DD.",
         "footer.brandDesc":
-            "The first authentic homemade African food in Enschede. Experience the rich flavors of African cuisine, made with love by Mama DD.",
+            "Home-cooked Nigerian food in Enschede, made with love by Mama DD.",
         "footer.quickLinks": "Quick Links",
         "footer.ourMenu": "Our Menu",
         "footer.blog": "Blog",
@@ -216,15 +222,21 @@ export const translations: Record<Locale, Record<string, string>> = {
     },
 
     nl: {
+        "about.founderRole": "Oprichter & kok",
+        "map.notice": "De kaart komt van Google, dat cookies kan plaatsen. Hij laadt alleen als je hem zelf opent.",
+        "map.show": "Toon Google-kaart",
+        "menu.pickFirst": "Voeg eerst een gerecht van het menu toe.",
+        "menu.allergyLink": "Bekijk de allergeneninformatie",
+        "newsletter.privacyLink": "Privacyverklaring",
         // ── Navbar ──
         "nav.home": "Home",
         "nav.menu": "Menu",
-        "nav.book": "Boek",
+        "nav.book": "Reserveren",
         "nav.loyalty": "Loyaliteit ⭐",
         "nav.blog": "Blog",
         "nav.about": "Over Ons",
         "nav.contact": "Contact",
-        "nav.timetable": "Eettafel",
+        "nav.timetable": "Weekmenu",
         "nav.orderNow": "Bestel Nu",
 
         // ── Homepage Hero ──
@@ -234,7 +246,7 @@ export const translations: Record<Locale, Record<string, string>> = {
         "home.heroTitle3": "Gemaakt met",
         "home.heroTitle4": "Liefde",
         "home.heroDesc":
-            "Het eerste authentieke huisgemaakte Afrikaanse eten in Enschede. Ervaar Jollof Rijst, Egusi, Fufu en meer — vers gekookt door Mama DD met traditionele recepten.",
+            "Huisgemaakt Nigeriaans eten in Enschede: jollof rijst, egusi soep, fufu en meer. Kies je gerecht, bestel via WhatsApp en haal het op of laat het bezorgen binnen 10 km.",
         "home.viewMenu": "Bekijk Menu",
         "home.orderWhatsApp": "💬 Bestel via WhatsApp",
 
@@ -288,7 +300,7 @@ export const translations: Record<Locale, Record<string, string>> = {
         "home.chatWhatsApp": "Chat op WhatsApp →",
 
         // ── Reviews ──
-        "home.reviewsBadge": "⭐ Geverifieerde Klantbeoordelingen",
+        "home.reviewsBadge": "⭐ Klantbeoordelingen",
         "home.reviewsTitle": "Wat Onze Klanten Zeggen",
         "home.leaveReview": "⭐ Laat een Google Review Achter",
 
@@ -363,9 +375,9 @@ export const translations: Record<Locale, Record<string, string>> = {
 
         // ── Menu Page ──
         "menu.badge": "🍽️ Ons Menu",
-        "menu.title": "Wat er Kookt",
+        "menu.title": "Menu",
         "menu.subtitle":
-            "Authentieke West-Afrikaanse gerechten, elke dag vers bereid met liefde",
+            "Authentieke West-Afrikaanse gerechten, vers bereid op onze kookdagen",
         "menu.orderWA": "Bestel via WhatsApp",
         "menu.deliveryBadge":
             "🛵 Bezorging beschikbaar binnen 10 km — vraag via WhatsApp",
@@ -386,7 +398,7 @@ export const translations: Record<Locale, Record<string, string>> = {
 
         // ── Footer ──
         "footer.brandDesc":
-            "Het eerste authentieke huisgemaakte Afrikaanse eten in Enschede. Ervaar de rijke smaken van de West-Afrikaanse keuken, met liefde gemaakt door Mama DD.",
+            "Huisgemaakt Nigeriaans eten in Enschede, met liefde gemaakt door Mama DD.",
         "footer.quickLinks": "Snelle Links",
         "footer.ourMenu": "Ons Menu",
         "footer.blog": "Blog",

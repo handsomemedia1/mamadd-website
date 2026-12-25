@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { EN_TO_NL } from "@/lib/routes";
 import { MetadataRoute } from "next";
 
 export const dynamic = "force-dynamic";
@@ -11,59 +12,62 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
       url: `${baseUrl}/menu`,
-      lastModified: new Date(),
       changeFrequency: "daily",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/blog`,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
       url: `${baseUrl}/legal`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.4,
     },
     {
       url: `${baseUrl}/timetable`,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/book`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
+      url: `${baseUrl}/allergens`,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
       url: `${baseUrl}/loyalty`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.6,
     },
   ];
+
+  // Dutch versions
+  const dutchPages: MetadataRoute.Sitemap = Object.values(EN_TO_NL).map((path) => ({
+    url: `${baseUrl}${path}`,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
 
   // Dynamic blog posts
   let blogPages: MetadataRoute.Sitemap = [];
@@ -105,5 +109,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // DB not available, skip dynamic pages
   }
 
-  return [...staticPages, ...blogPages, ...legalPages];
+  return [...staticPages, ...dutchPages, ...blogPages, ...legalPages];
 }
