@@ -3,6 +3,7 @@
 import Link from "next/link";
 import AddToCartButton from "@/components/AddToCartButton";
 import AllergenList from "@/components/AllergenList";
+import { dishSlug } from "@/lib/dishSlug";
 import SmartImage from "@/components/SmartImage";
 import ShareButtons from "@/components/ShareButtons";
 import { useTranslation } from "@/lib/i18n/useTranslation";
@@ -170,11 +171,11 @@ export default function MenuContent({ categories }: { categories: Category[] }) 
                         {category.menuItems.length > 0 ? (
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {category.menuItems.map((item) => {
-                                    const dishSlug = item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+                                    const slug = dishSlug(item.name);
                                     return (
                                     <div
                                         key={item.id}
-                                        id={dishSlug}
+                                        id={slug}
                                         className="scroll-mt-24 clay-card p-4 sm:p-5 flex flex-col sm:flex-row gap-4 group hover:scale-[1.01] transition-transform"
                                     >
                                         {/* Image placeholder / emoji */}
@@ -249,7 +250,7 @@ export default function MenuContent({ categories }: { categories: Category[] }) 
                                                     {item.description.replace(/\*\*/g, "")}
                                                 </p>
                                             )}
-                                            <AllergenList dish={dishSlug} />
+                                            <AllergenList dish={slug} />
                                         </div>
                                     </div>
                                     );

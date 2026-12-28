@@ -2,6 +2,7 @@
 
 import { MapPin, Phone, Clock, MessageCircle, Mail } from "lucide-react";
 import MapEmbed from "@/components/MapEmbed";
+import HolidayHours from "@/components/HolidayHours";
 import { useTranslation } from "@/lib/i18n/useTranslation";
 
 export default function ContactContent() {
@@ -125,6 +126,7 @@ export default function ContactContent() {
                         <div>
                             <h3 className="font-semibold mb-1" style={{ fontFamily: "var(--font-heading)" }}>{t("contact.hoursTitle")}</h3>
                             <div className="text-sm space-y-1" style={{ color: "var(--color-text-muted)" }}>
+                                <HolidayHours />
                                 <div className="flex justify-between gap-8">
                                     <span>{t("contact.tuesday")}</span><span className="font-medium">6:00 – 8:00 PM</span>
                                 </div>

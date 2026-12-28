@@ -7,6 +7,7 @@ import MapEmbed from "@/components/MapEmbed";
 import { MapPin, Clock, ChevronRight, Phone } from "lucide-react";
 import type { Holiday } from "@/lib/holidays";
 import { localePath } from "@/lib/routes";
+import HolidayHours from "@/components/HolidayHours";
 import { useTranslation } from "@/lib/i18n/useTranslation";
 
 export default function HomeContent({ holiday }: { holiday: Holiday | null }) {
@@ -272,6 +273,7 @@ export default function HomeContent({ holiday }: { holiday: Holiday | null }) {
                                 <div>
                                     <h3 className="font-semibold mb-1" style={{ fontFamily: "var(--font-heading)" }}>{t("home.openingHours")}</h3>
                                     <div className="text-sm" style={{ color: "var(--color-text-muted)" }}>
+                                        <HolidayHours />
                                         <p>{t("home.tueThu")}</p>
                                         <p>{t("home.sat")}</p>
                                         <p className="text-xs mt-1 opacity-60">{t("home.closed")}</p>

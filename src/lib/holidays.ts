@@ -25,3 +25,11 @@ export function currentHoliday(): Holiday | null {
     const preview = new URLSearchParams(window.location.search).get("holiday") as Holiday | null;
     return preview && names.includes(preview) ? preview : holidayFor(todayInNetherlands());
 }
+
+/** Extra opening days in the holiday period. After `until` the normal weekly hours show again on their own. */
+export const HOLIDAY_HOURS = {
+    from: "2026-12-28",
+    until: "2027-01-03",
+    en: "Holiday hours: open every day until Sunday 3 January, 6:00 PM – 8:00 PM",
+    nl: "Feestdagen: elke dag open tot en met zondag 3 januari, 18:00 – 20:00",
+};

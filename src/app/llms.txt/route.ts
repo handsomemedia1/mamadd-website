@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { HOLIDAY_HOURS, todayInNetherlands } from "@/lib/holidays";
 import { BUSINESS, SITE_URL } from "@/lib/business";
 
 export const revalidate = 3600;
@@ -34,7 +35,7 @@ export async function GET() {
 - Name: ${BUSINESS.name} (also written Mama DD or Mama DD's)
 - Address: ${BUSINESS.street}, ${BUSINESS.postalCode} ${BUSINESS.city}, the Netherlands
 - Coordinates: 52.24137, 6.89747
-- Opening hours: Tuesday, Wednesday, Thursday and Saturday, 18:00 to 20:00. Closed on other days.
+- Opening hours: Tuesday, Wednesday, Thursday and Saturday, 18:00 to 20:00. Closed on other days.${todayInNetherlands() <= HOLIDAY_HOURS.until ? `\n- ${HOLIDAY_HOURS.en}` : ""}
 - Ordering: choose dishes on the website, then send the order by WhatsApp or email
 - Delivery: within 10 km of the kitchen; the delivery cost is agreed on WhatsApp
 - Also offered: catering and personalised cooking training

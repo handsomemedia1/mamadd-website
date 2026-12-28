@@ -5,6 +5,7 @@ import { Phone, MapPin, Clock, Instagram, Mail, Shield } from "lucide-react";
 import { BUSINESS } from "@/lib/business";
 import Logo from "./Logo";
 import { localePath } from "@/lib/routes";
+import HolidayHours from "@/components/HolidayHours";
 import { useTranslation } from "@/lib/i18n/useTranslation";
 
 export default function Footer() {
@@ -129,6 +130,7 @@ export default function Footer() {
                             <div className="flex items-start gap-3">
                                 <Clock size={18} className="flex-shrink-0 mt-0.5" style={{ color: "var(--color-primary-light)" }} />
                                 <div className="text-sm" style={{ color: "rgba(255,248,240,0.7)" }}>
+                                    <HolidayHours />
                                     <p>{t("home.tueThu")}</p>
                                     <p>{t("home.sat")}</p>
                                     <p className="mt-1 text-xs" style={{ color: "rgba(255,248,240,0.4)" }}>
