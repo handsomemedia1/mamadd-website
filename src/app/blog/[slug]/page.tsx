@@ -293,7 +293,7 @@ export default async function BlogPostPage({ params, searchParams }: Props) {
                             className="w-full rounded-2xl overflow-hidden"
                             style={{
                                 boxShadow:
-                                    "8px 8px 16px rgba(45,27,14,0.08), -4px -4px 12px rgba(255,255,255,0.9)",
+                                    "0 8px 24px rgba(0,0,0,0.4)",
                             }}
                         >
                             <img
@@ -301,7 +301,7 @@ export default async function BlogPostPage({ params, searchParams }: Props) {
                                 alt={heroAlt}
                                 width={heroMeta?.width ?? 1600}
                                 height={heroMeta?.height ?? 900}
-                                className="w-full h-64 md:h-80 object-cover"
+                                className="w-full aspect-video object-cover"
                             />
                         </div>
                         {heroCaption && (
