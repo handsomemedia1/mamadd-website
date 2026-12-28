@@ -20,7 +20,7 @@ const details: [string, string][] = [
     ["Email", BUSINESS.email],
     ["KVK number", BUSINESS.kvk],
     ...(BUSINESS.btwId ? ([["Btw-id (VAT)", BUSINESS.btwId]] as [string, string][]) : []),
-    ["Opening hours", "Tuesday, Wednesday, Thursday and Saturday, 18:00 to 20:00"],
+    ["Opening hours", "Monday to Saturday, 18:00 to 20:00. Closed on Sunday"],
 ];
 
 const typeIcons: Record<string, string> = {

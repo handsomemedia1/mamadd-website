@@ -72,9 +72,8 @@ export const translations: Record<Locale, Record<string, string>> = {
         "home.address": "Address",
         "home.addressValue": "Waalstraat, 7523 RM Enschede, Netherlands",
         "home.openingHours": "Opening Hours",
-        "home.tueThu": "Tue – Thu: 6:00 PM – 8:00 PM",
-        "home.sat": "Saturday: 6:00 PM – 8:00 PM",
-        "home.closed": "Closed: Mon, Fri, Sun",
+        "home.hours": "Monday – Saturday: 6:00 PM – 8:00 PM",
+        "home.closed": "Closed on Sunday",
         "home.contactLabel": "Contact",
         "home.chatWhatsApp": "Chat on WhatsApp →",
 
@@ -143,11 +142,7 @@ export const translations: Record<Locale, Record<string, string>> = {
         "contact.phoneDesc": "Call us directly for urgent orders or questions",
         "contact.addressTitle": "Address",
         "contact.hoursTitle": "Opening Hours",
-        "contact.tuesday": "Tuesday",
-        "contact.wednesday": "Wednesday",
-        "contact.thursday": "Thursday",
-        "contact.saturday": "Saturday",
-        "contact.closedDays": "Closed: Monday, Friday, Sunday",
+        "contact.closedDays": "Closed on Sunday",
 
         // ── Menu Page ──
         "menu.badge": "🍽️View Our Menu",
@@ -300,9 +295,8 @@ export const translations: Record<Locale, Record<string, string>> = {
         "home.address": "Adres",
         "home.addressValue": "Waalstraat, 7523 RM Enschede, Nederland",
         "home.openingHours": "Openingstijden",
-        "home.tueThu": "Di – Do: 18:00 – 20:00",
-        "home.sat": "Zaterdag: 18:00 – 20:00",
-        "home.closed": "Gesloten: Ma, Vr, Zo",
+        "home.hours": "Maandag – zaterdag: 18:00 – 20:00",
+        "home.closed": "Zondag gesloten",
         "home.contactLabel": "Contact",
         "home.chatWhatsApp": "Chat op WhatsApp →",
 
@@ -375,11 +369,7 @@ export const translations: Record<Locale, Record<string, string>> = {
             "Bel ons direct voor dringende bestellingen of vragen",
         "contact.addressTitle": "Adres",
         "contact.hoursTitle": "Openingstijden",
-        "contact.tuesday": "Dinsdag",
-        "contact.wednesday": "Woensdag",
-        "contact.thursday": "Donderdag",
-        "contact.saturday": "Zaterdag",
-        "contact.closedDays": "Gesloten: Maandag, Vrijdag, Zondag",
+        "contact.closedDays": "Zondag gesloten",
 
         // ── Menu Page ──
         "menu.badge": "🍽️ Ons Menu",

@@ -1,4 +1,3 @@
-import { HOLIDAY_HOURS } from "@/lib/holidays";
 import type { Metadata } from "next";
 
 import { BUSINESS, SITE_URL } from "@/lib/business";
@@ -55,18 +54,9 @@ const restaurantSchema = {
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Saturday"],
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
       opens: "18:00",
       closes: "20:00",
-    },
-  ],
-  specialOpeningHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      opens: "18:00",
-      closes: "20:00",
-      validFrom: HOLIDAY_HOURS.from,
-      validThrough: HOLIDAY_HOURS.until,
     },
   ],
   menu: "https://mamadd.com/menu",

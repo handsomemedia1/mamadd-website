@@ -66,7 +66,7 @@ export const STUDENT_CLUSTER_META: Record<string, ExtendedBlogMeta> = {
                 file: "african-food-enschede-students-delivery.jpg",
                 placement: "Section: Option 1 - Order home-cooked Nigerian food",
                 alt: "Home-cooked Nigerian meal in takeaway containers being handed over at a student housing door in the evening",
-                caption: "Delivery within 10 km of Waalstraat, Tuesday to Thursday and Saturday evenings.",
+                caption: "Delivery within 10 km of Waalstraat, Monday to Saturday evenings.",
                 width: 1200,
                 height: 900,
                 url: "https://res.cloudinary.com/qu7xmojs/image/upload/v1796350076/blog/student-cluster/african-food-enschede-students-delivery.webp",

@@ -75,7 +75,7 @@ Op het menu staan onder andere:
 
 ## Openingstijden en Locatie
 
-Wij koken op dinsdag, woensdag, donderdag en zaterdag van 18:00 tot 20:00 uur. Bestel op tijd, dan kunnen we je portie vers bereiden.
+Wij koken van maandag tot en met zaterdag, van 18:00 tot 20:00 uur. Bestel op tijd, dan kunnen we je portie vers bereiden.
 
 Bezoek ons menu en stuur ons vandaag nog een bericht via WhatsApp!`
     },
@@ -106,7 +106,7 @@ Je kunt onze jollof rijst combineren met deze bijgerechten:
 
 ## Jollof rijst bestellen
 
-Wij koken aan de Waalstraat in Enschede op dinsdag, woensdag, donderdag en zaterdag. Stuur ons een bericht via WhatsApp om je portie te reserveren.
+Wij koken aan de Waalstraat in Enschede van maandag tot en met zaterdag. Stuur ons een bericht via WhatsApp om je portie te reserveren.
 
 Bekijk ons menu en geef je bestelling door.`
     }

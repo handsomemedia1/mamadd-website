@@ -2,7 +2,7 @@ import { prisma } from "@/lib/db";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import BlogMarkdown from "@/components/BlogMarkdown";
-import { pageAlternates } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { ArrowLeft, Calendar, Shield } from "lucide-react";
 
@@ -13,11 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const page = await prisma.legalPage.findUnique({ where: { slug } });
     if (!page || !page.isActive) return {};
 
-    return {
-        title: `${page.title} | Mama DD's`,
-        alternates: pageAlternates(`/legal/${slug}`),
-        description: `${page.title} — Legal information for Mama DD's African Kitchen.`,
-    };
+    return pageMetadata(`/legal/${slug}`, `${page.title} | Mama DD's`, `${page.title}: legal information for Mama DD's African Kitchen in Enschede.`);
 }
 
 export default async function LegalDetailPage({ params }: Props) {
