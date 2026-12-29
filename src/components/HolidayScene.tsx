@@ -63,7 +63,7 @@ export default function HolidayScene({ initial }: { initial: Holiday | null }) {
     const scene = scenes[holiday];
     const [first, second, message] = scene[language];
     return (
-        <section className="relative overflow-hidden -mt-36 pt-48 md:pt-52" style={{ background: scene.background, color: scene.text }}>
+        <section className="relative overflow-hidden -mt-44 pt-48 md:pt-52" style={{ background: scene.background, color: scene.text }}>
             <div className="relative z-10 max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-6 md:gap-10 items-center">
                 <div className="text-center md:text-left md:pb-24">
                     <p className="holiday-lettering text-7xl sm:text-8xl lg:text-9xl">

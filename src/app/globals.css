@@ -207,14 +207,13 @@ h6 {
    ANIMATIONS
    =================================== */
 
+/* Slides only: text is readable from the first moment, which also counts for Google's loading score. */
 @keyframes fadeInUp {
   from {
-    opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(12px);
   }
 
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }

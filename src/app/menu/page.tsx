@@ -9,44 +9,24 @@ export const metadata: Metadata = pageMetadata(
     "See every dish and price: jollof rice, egusi and ogbono soup, fufu, amala, asun and vegetarian plates. Cooked in Enschede, order on WhatsApp."
 );
 
-export const dynamic = "force-dynamic";
+// Kept ready near the visitor and refreshed every hour, or at once after a change in the admin.
+export const revalidate = 3600;
 
 export default async function MenuPage() {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    let categories: any[] = [];
-    try {
-        categories = await prisma.category.findMany({
+    const load = () =>
+        prisma.category.findMany({
             orderBy: { order: "asc" },
-            include: {
-                menuItems: {
-                    where: { isAvailable: true },
-                    orderBy: { name: "asc" },
-                },
-            },
+            include: { menuItems: { where: { isAvailable: true }, orderBy: { name: "asc" } } },
         });
-    } catch {
-        // Retry once on cold-start / connection drop
-        try {
-            categories = await prisma.category.findMany({
-                orderBy: { order: "asc" },
-                include: {
-                    menuItems: {
-                        where: { isAvailable: true },
-                        orderBy: { name: "asc" },
-                    },
-                },
-            });
-        } catch {
-            categories = [];
-        }
-    }
+    // The database can be asleep, so try twice. If that fails, visitors keep seeing the last good menu.
+    const categories = await load().catch(load);
 
     // Serialize for client component (Prisma Decimal → number)
     const serialized = categories.map((cat) => ({
         id: cat.id,
         name: cat.name,
         order: cat.order,
-        menuItems: cat.menuItems.map((item: any) => ({
+        menuItems: cat.menuItems.map((item) => ({
             id: item.id,
             name: item.name,
             description: item.description,

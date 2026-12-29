@@ -46,7 +46,7 @@ export default async function BookPage() {
                         📅 Book a Table
                     </div>
                     <h1 className="text-4xl font-bold mb-3" style={{ fontFamily: "var(--font-heading)" }}>
-                        Reserve Your <span style={{ color: "var(--color-primary)" }}>Spot</span>
+                        Reserve Your <span style={{ color: "var(--color-primary-light)" }}>Spot</span>
                     </h1>
                     <p style={{ color: "var(--color-text-muted)" }}>
                         Pick a time when Mama DD is cooking. Or just order on WhatsApp anytime!

@@ -1,8 +1,11 @@
 import { prisma } from "@/lib/db";
+import { toAbsoluteUrl } from "@/lib/blogSeo";
+import { shareImage } from "@/lib/images";
 import { EN_TO_NL } from "@/lib/routes";
 import { MetadataRoute } from "next";
 
-export const dynamic = "force-dynamic";
+// Kept ready near the visitor and refreshed every hour, or at once after a change in the admin.
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Strictly use the production domain so Google Search Console doesn't reject URLs if Vercel overrides the env var
@@ -69,45 +72,36 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  // Dynamic blog posts
-  let blogPages: MetadataRoute.Sitemap = [];
-  try {
-    const posts = await prisma.blogPost.findMany({
-      where: {
-        published: true,
-        slug: { not: "elitech-experience" },
-      },
-      select: { slug: true, updatedAt: true },
-      orderBy: { updatedAt: "desc" },
-    });
+  // Published articles. If the database fails, Google keeps getting the last complete list.
+  const posts = await prisma.blogPost.findMany({
+    where: {
+      published: true,
+      slug: { not: "elitech-experience" },
+    },
+    select: { slug: true, updatedAt: true, coverImage: true },
+    orderBy: { updatedAt: "desc" },
+  });
 
-    blogPages = posts.map((post) => ({
-      url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: post.updatedAt,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    }));
-  } catch {
-    // DB not available, skip dynamic pages
-  }
+  const blogPages: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: post.updatedAt,
+    images: post.coverImage ? [toAbsoluteUrl(shareImage(post.coverImage)).replace(/&/g, "&amp;")] : undefined,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
 
   // Dynamic legal pages
-  let legalPages: MetadataRoute.Sitemap = [];
-  try {
-    const pages = await prisma.legalPage.findMany({
-      where: { isActive: true },
-      select: { slug: true, updatedAt: true },
-    });
+  const pages = await prisma.legalPage.findMany({
+    where: { isActive: true },
+    select: { slug: true, updatedAt: true },
+  });
 
-    legalPages = pages.map((page) => ({
-      url: `${baseUrl}/legal/${page.slug}`,
-      lastModified: page.updatedAt,
-      changeFrequency: "yearly" as const,
-      priority: 0.3,
-    }));
-  } catch {
-    // DB not available, skip dynamic pages
-  }
+  const legalPages: MetadataRoute.Sitemap = pages.map((page) => ({
+    url: `${baseUrl}/legal/${page.slug}`,
+    lastModified: page.updatedAt,
+    changeFrequency: "yearly" as const,
+    priority: 0.3,
+  }));
 
   return [...staticPages, ...dutchPages, ...blogPages, ...legalPages];
 }

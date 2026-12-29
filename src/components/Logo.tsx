@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import SmartImage from "@/components/SmartImage";
 
 interface LogoProps {
     className?: string;
@@ -14,17 +14,16 @@ export default function Logo({ className = "", size = "md", showText = false }: 
         lg: { width: 200, height: 200 },
     };
 
-    const { width, height } = sizes[size];
+    const { width } = sizes[size];
 
     return (
         <div className={`flex items-center ${className}`}>
-            <Image
-                src="/new-logo.png"
+            <SmartImage
+                src="/new-logo.webp"
                 alt="Mama DD's African Kitchen"
-                width={width}
-                height={height}
                 priority
-                className="object-contain"
+                sizes={`${width}px`}
+                className={`object-contain ${size === "sm" ? "w-[100px]" : size === "md" ? "w-[140px]" : "w-[200px]"} h-auto`}
             />
         </div>
     );

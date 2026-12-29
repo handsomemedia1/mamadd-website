@@ -131,7 +131,7 @@ export default function MenuContent({ categories }: { categories: Category[] }) 
                         className="clay-badge px-4 py-2 text-sm font-medium transition-all hover:scale-105"
                         style={{
                             background: "var(--color-cream)",
-                            color: "var(--color-primary-dark)",
+                            color: "var(--color-primary-light)",
                         }}
                     >
                         {cat.name}
@@ -235,7 +235,7 @@ export default function MenuContent({ categories }: { categories: Category[] }) 
                                                 <div className="flex flex-col sm:flex-row items-end sm:items-center gap-2">
                                                     <span
                                                         className="text-lg font-bold whitespace-nowrap"
-                                                        style={{ color: "var(--color-primary)" }}
+                                                        style={{ color: "var(--color-primary-light)" }}
                                                     >
                                                         €{item.price.toFixed(2)}
                                                     </span>
@@ -309,7 +309,7 @@ export default function MenuContent({ categories }: { categories: Category[] }) 
                     <br />
                     {t("menu.cateringNote")}
                     <br />
-                    <a href="mailto:ddoptimistic@gmail.com" style={{ color: "var(--color-primary)" }}>ddoptimistic@gmail.com</a>
+                    <a href="mailto:ddoptimistic@gmail.com" style={{ color: "var(--color-primary-light)" }}>ddoptimistic@gmail.com</a>
                 </p>
             </div>
         </div>

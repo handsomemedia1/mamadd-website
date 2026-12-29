@@ -2,6 +2,14 @@ import type { Metadata } from "next";
 import { SITE_URL } from "./business";
 import { EN_TO_NL, NL_TO_EN, isDutchPath } from "./routes";
 
+/** Lets Google show large pictures, which Google Discover needs. */
+export const INDEX: Metadata["robots"] = {
+    index: true,
+    follow: true,
+    "max-image-preview": "large",
+    "max-snippet": -1,
+};
+
 const abs = (path: string) => (path === "/" ? SITE_URL : `${SITE_URL}${path}`);
 
 /** Canonical plus hreflang, only pointing at a translation that exists. */

@@ -1,5 +1,6 @@
 "use client";
 
+import SmartImage from "@/components/SmartImage";
 import { useEffect, useState, useCallback } from "react";
 import { ChevronLeft, ChevronRight, ShoppingBag } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/useTranslation";
@@ -219,11 +220,11 @@ export default function TimetableContent() {
                                             style={{ background: "var(--color-surface-warm)" }}
                                         >
                                             {item.menuItem.imageUrl ? (
-                                                <img
+                                                <SmartImage
                                                     src={item.menuItem.imageUrl}
                                                     alt={item.menuItem.name}
+                                                    sizes="56px"
                                                     className="w-14 h-14 rounded-xl object-cover flex-shrink-0"
-                                                    style={{ boxShadow: "2px 2px 6px rgba(0,0,0,0.1)" }}
                                                 />
                                             ) : (
                                                 <div
@@ -246,7 +247,7 @@ export default function TimetableContent() {
                                                     </p>
                                                 )}
                                             </div>
-                                            <span className="text-sm font-bold whitespace-nowrap" style={{ color: "var(--color-primary)" }}>
+                                            <span className="text-sm font-bold whitespace-nowrap" style={{ color: "var(--color-primary-light)" }}>
                                                 €{(item.specialPrice ?? item.menuItem.price).toFixed(2)}
                                             </span>
                                         </div>

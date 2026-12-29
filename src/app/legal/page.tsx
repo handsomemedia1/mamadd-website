@@ -11,7 +11,8 @@ export const metadata: Metadata = pageMetadata(
     "Business details, terms, privacy, allergy information and payment methods for Mama DD's African Kitchen in Enschede (KVK 88468704)."
 );
 
-export const dynamic = "force-dynamic";
+// Kept ready near the visitor and refreshed every hour, or at once after a change in the admin.
+export const revalidate = 3600;
 
 const details: [string, string][] = [
     ["Business name", BUSINESS.name],
@@ -96,7 +97,7 @@ export default async function LegalIndexPage() {
                         className="text-xl font-bold mb-5 flex items-center gap-2"
                         style={{ fontFamily: "var(--font-heading)" }}
                     >
-                        <ScrollText size={20} style={{ color: "var(--color-primary)" }} />
+                        <ScrollText size={20} style={{ color: "var(--color-primary-light)" }} />
                         Documents & Policies
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -141,7 +142,7 @@ export default async function LegalIndexPage() {
                                 </div>
                                 <span
                                     className="text-sm opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all"
-                                    style={{ color: "var(--color-primary)" }}
+                                    style={{ color: "var(--color-primary-light)" }}
                                 >
                                     →
                                 </span>
@@ -158,7 +159,7 @@ export default async function LegalIndexPage() {
                         className="text-xl font-bold mb-5 flex items-center gap-2"
                         style={{ fontFamily: "var(--font-heading)" }}
                     >
-                        <CreditCard size={20} style={{ color: "var(--color-primary)" }} />
+                        <CreditCard size={20} style={{ color: "var(--color-primary-light)" }} />
                         Payment Methods
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

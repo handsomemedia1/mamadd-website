@@ -38,7 +38,7 @@ export default function AboutContent() {
                             style={{ fontFamily: "var(--font-heading)" }}
                         >
                             {t("about.storyTitle1")}{" "}
-                            <span style={{ color: "var(--color-primary)" }}>{t("about.storyTitle2")}</span>
+                            <span style={{ color: "var(--color-primary-light)" }}>{t("about.storyTitle2")}</span>
                         </h2>
                         <div className="space-y-4 text-sm leading-relaxed" style={{ color: "var(--color-text-light)" }}>
                             <p>{t("about.storyP1")}</p>
@@ -61,7 +61,7 @@ export default function AboutContent() {
                             <div className="text-7xl mb-4">👩🏾‍🍳</div>
                             <p
                                 className="text-xl font-bold"
-                                style={{ fontFamily: "var(--font-heading)", color: "var(--color-primary-dark)" }}
+                                style={{ fontFamily: "var(--font-heading)", color: "var(--color-primary-light)" }}
                             >
                                 Mama DD
                             </p>
@@ -80,7 +80,7 @@ export default function AboutContent() {
                     style={{ fontFamily: "var(--font-heading)" }}
                 >
                     {t("about.setsApartTitle1")}{" "}
-                    <span style={{ color: "var(--color-primary)" }}>{t("about.setsApartTitle2")}</span>
+                    <span style={{ color: "var(--color-primary-light)" }}>{t("about.setsApartTitle2")}</span>
                 </h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">

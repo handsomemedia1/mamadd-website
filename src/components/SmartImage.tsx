@@ -1,29 +1,33 @@
-import Image from "next/image";
-
-const OPTIMISED_HOSTS = ["res.cloudinary.com", "images.unsplash.com"];
+import { imageSource } from "@/lib/images";
 
 interface Props {
     src: string;
     alt: string;
-    width: number;
-    height: number;
+    /** Only used when the real size isn't known; keeps the space free while loading. */
+    width?: number;
+    height?: number;
     sizes: string;
     className?: string;
+    /** For the picture at the top of a page: load it first instead of when it scrolls into view. */
+    priority?: boolean;
 }
 
-/** Serves resized, compressed images; falls back to a plain <img> for hosts Next.js may not fetch from. */
-export default function SmartImage({ src, alt, width, height, sizes, className }: Props) {
-    let optimise = src.startsWith("/") && !src.startsWith("/uploads/");
-    if (/^https?:\/\//.test(src)) {
-        try {
-            optimise = OPTIMISED_HOSTS.includes(new URL(src).hostname);
-        } catch {
-            optimise = false;
-        }
-    }
-    if (!optimise) {
+/** Sends each screen the smallest WebP that still looks sharp. */
+export default function SmartImage({ src, alt, width = 1200, height = 675, sizes, className, priority = false }: Props) {
+    const image = imageSource(src);
+    return (
         // eslint-disable-next-line @next/next/no-img-element
-        return <img src={src} alt={alt} width={width} height={height} loading="lazy" className={className} />;
-    }
-    return <Image src={src} alt={alt} width={width} height={height} sizes={sizes} className={className} />;
+        <img
+            src={image.src}
+            srcSet={image.srcSet}
+            sizes={image.srcSet ? sizes : undefined}
+            alt={alt}
+            width={image.width ?? width}
+            height={image.height ?? height}
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : undefined}
+            decoding="async"
+            className={className}
+        />
+    );
 }

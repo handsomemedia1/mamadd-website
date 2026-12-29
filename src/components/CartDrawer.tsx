@@ -30,7 +30,7 @@ export default function CartDrawer() {
                 {/* Header */}
                 <div className="p-5 flex items-center justify-between border-b" style={{ borderColor: "var(--color-border)" }}>
                     <div className="flex items-center gap-3">
-                        <ShoppingBag size={20} style={{ color: "var(--color-primary)" }} />
+                        <ShoppingBag size={20} style={{ color: "var(--color-primary-light)" }} />
                         <h2 className="text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
                             Your Order
                         </h2>
@@ -69,7 +69,7 @@ export default function CartDrawer() {
                                 {/* Info */}
                                 <div className="flex-1 min-w-0">
                                     <h4 className="font-semibold text-sm truncate">{item.name}</h4>
-                                    <p className="text-sm" style={{ color: "var(--color-primary)" }}>
+                                    <p className="text-sm" style={{ color: "var(--color-primary-light)" }}>
                                         €{item.price.toFixed(2)}
                                     </p>
                                 </div>
@@ -104,7 +104,7 @@ export default function CartDrawer() {
 
                                 {/* Subtotal + Remove */}
                                 <div className="text-right">
-                                    <p className="font-bold text-sm" style={{ color: "var(--color-primary-dark)" }}>
+                                    <p className="font-bold text-sm" style={{ color: "var(--color-primary-light)" }}>
                                         €{(item.price * item.quantity).toFixed(2)}
                                     </p>
                                     <button
@@ -200,7 +200,7 @@ export default function CartDrawer() {
                             </div>
                             <span
                                 className="text-2xl font-bold"
-                                style={{ fontFamily: "var(--font-heading)", color: "var(--color-primary-dark)" }}
+                                style={{ fontFamily: "var(--font-heading)", color: "var(--color-primary-light)" }}
                             >
                                 €{totalPrice.toFixed(2)}
                             </span>

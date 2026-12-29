@@ -51,7 +51,7 @@ export function BookingForm({ slots }: { slots: Slot[] }) {
         return (
             <div className="clay-card p-10 text-center">
                 <div className="text-6xl mb-4">✅</div>
-                <h2 className="text-2xl font-bold mb-2" style={{ fontFamily: "var(--font-heading)", color: "var(--color-primary-dark)" }}>
+                <h2 className="text-2xl font-bold mb-2" style={{ fontFamily: "var(--font-heading)", color: "var(--color-primary-light)" }}>
                     Booking Received!
                 </h2>
                 <p className="mb-1" style={{ color: "var(--color-text-muted)" }}>Thank you, <strong>{result.name}</strong>!</p>
@@ -116,7 +116,7 @@ export function BookingForm({ slots }: { slots: Slot[] }) {
                                                 background: selectedSlot === slot.id ? "var(--color-accent-light)" : "white",
                                             }}
                                         >
-                                            <p className="font-bold" style={{ color: "var(--color-primary)" }}>
+                                            <p className="font-bold" style={{ color: "var(--color-primary-light)" }}>
                                                 {slot.startTime} – {slot.endTime}
                                             </p>
                                             <p style={{ color: "var(--color-text-muted)", fontSize: "0.75rem" }}>

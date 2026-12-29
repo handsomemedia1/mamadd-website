@@ -6,6 +6,12 @@ import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { ArrowLeft, Calendar, Shield } from "lucide-react";
 
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+    return prisma.legalPage.findMany({ where: { isActive: true }, select: { slug: true } });
+}
+
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -36,7 +42,7 @@ export default async function LegalDetailPage({ params }: Props) {
             <Link
                 href="/legal"
                 className="inline-flex items-center gap-2 text-sm mb-8 hover:gap-3 transition-all"
-                style={{ color: "var(--color-primary)" }}
+                style={{ color: "var(--color-primary-light)" }}
             >
                 <ArrowLeft size={16} />
                 All Legal Documents
@@ -77,7 +83,7 @@ export default async function LegalDetailPage({ params }: Props) {
             <div className="clay-card-warm p-6 mt-12 text-center" style={{ background: "var(--color-surface-warm)" }}>
                 <p className="text-sm" style={{ color: "var(--color-text-muted)" }}>
                     Questions about this document? Contact us at{" "}
-                    <a href="mailto:ddoptimistic@gmail.com" className="underline" style={{ color: "var(--color-primary)" }}>
+                    <a href="mailto:ddoptimistic@gmail.com" className="underline" style={{ color: "var(--color-primary-light)" }}>
                         ddoptimistic@gmail.com
                     </a>
                 </p>

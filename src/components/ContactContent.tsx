@@ -81,7 +81,7 @@ export default function ContactContent() {
                             className="w-12 h-12 rounded-2xl flex-shrink-0 flex items-center justify-center"
                             style={{ background: "var(--color-primary)15" }}
                         >
-                            <Phone size={22} style={{ color: "var(--color-primary)" }} />
+                            <Phone size={22} style={{ color: "var(--color-primary-light)" }} />
                         </div>
                         <div>
                             <h3 className="font-semibold mb-1" style={{ fontFamily: "var(--font-heading)" }}>{t("contact.phoneTitle")}</h3>
@@ -91,7 +91,7 @@ export default function ContactContent() {
                             <a
                                 href="tel:+31612988455"
                                 className="text-sm font-bold hover:underline"
-                                style={{ color: "var(--color-primary)" }}
+                                style={{ color: "var(--color-primary-light)" }}
                             >
                                 📞 +31 6 12988455
                             </a>
@@ -126,7 +126,7 @@ export default function ContactContent() {
                             <h3 className="font-semibold mb-1" style={{ fontFamily: "var(--font-heading)" }}>{t("contact.hoursTitle")}</h3>
                             <div className="text-sm space-y-1" style={{ color: "var(--color-text-muted)" }}>
                                 <p className="font-medium">{t("home.hours")}</p>
-                                <p className="text-xs pt-1 opacity-60">{t("contact.closedDays")}</p>
+                                <p className="text-xs pt-1">{t("contact.closedDays")}</p>
                             </div>
                         </div>
                     </div>

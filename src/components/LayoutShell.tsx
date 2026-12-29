@@ -19,7 +19,7 @@ export default function LayoutShell({ children }: { children: React.ReactNode })
         <>
             <Navbar />
             <HolidayDecor />
-            <main className="min-h-screen pt-36">{children}</main>
+            <main className="min-h-screen pt-44">{children}</main>
             <Footer />
             <CartDrawer />
             <FloatingCartButton />

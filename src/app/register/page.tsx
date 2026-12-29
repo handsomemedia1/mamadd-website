@@ -32,7 +32,7 @@ export default function RegisterPage() {
                         <div className="text-6xl mb-4">🎉</div>
                         <h1
                             className="text-2xl font-bold mb-2"
-                            style={{ fontFamily: "var(--font-heading)", color: "var(--color-primary-dark)" }}
+                            style={{ fontFamily: "var(--font-heading)", color: "var(--color-primary-light)" }}
                         >
                             Welcome, {result.name}!
                         </h1>
@@ -50,7 +50,7 @@ export default function RegisterPage() {
                             </p>
                             <p
                                 className="text-3xl font-bold tracking-widest"
-                                style={{ fontFamily: "var(--font-heading)", color: "var(--color-primary)" }}
+                                style={{ fontFamily: "var(--font-heading)", color: "var(--color-primary-light)" }}
                             >
                                 {result.referralCode}
                             </p>
@@ -62,7 +62,7 @@ export default function RegisterPage() {
                         {/* Starting points */}
                         <div className="clay-card p-4 mb-6">
                             <p className="text-sm" style={{ color: "var(--color-text-muted)" }}>Your current points</p>
-                            <p className="text-4xl font-bold" style={{ color: "var(--color-primary)" }}>
+                            <p className="text-4xl font-bold" style={{ color: "var(--color-primary-light)" }}>
                                 {result.points ?? 0} pts
                             </p>
                             {(result.points ?? 0) > 0 && (
@@ -79,7 +79,7 @@ export default function RegisterPage() {
                             <a href="/book" className="clay-button clay-button-outline block text-center w-full py-3">
                                 Book a Table 📅
                             </a>
-                            <a href="/loyalty" className="block text-sm text-center mt-2" style={{ color: "var(--color-primary)" }}>
+                            <a href="/loyalty" className="block text-sm text-center mt-2" style={{ color: "var(--color-primary-light)" }}>
                                 Learn how points work →
                             </a>
                         </div>
@@ -104,7 +104,7 @@ export default function RegisterPage() {
                         className="text-4xl font-bold mb-3"
                         style={{ fontFamily: "var(--font-heading)" }}
                     >
-                        Join the <span style={{ color: "var(--color-primary)" }}>Mama DD's</span> Family
+                        Join the <span style={{ color: "var(--color-primary-light)" }}>Mama DD's</span> Family
                     </h1>
                     <p style={{ color: "var(--color-text-muted)" }}>
                         Earn points, get discounts, and be the first to know about specials!
@@ -120,7 +120,7 @@ export default function RegisterPage() {
                     ].map((b) => (
                         <div key={b.label} className="clay-card p-4 text-center">
                             <div className="text-2xl mb-1">{b.emoji}</div>
-                            <div className="font-bold text-sm" style={{ color: "var(--color-primary)" }}>{b.label}</div>
+                            <div className="font-bold text-sm" style={{ color: "var(--color-primary-light)" }}>{b.label}</div>
                             <div className="text-xs" style={{ color: "var(--color-text-muted)" }}>{b.sub}</div>
                         </div>
                     ))}
@@ -225,7 +225,7 @@ export default function RegisterPage() {
 
                     <p className="text-xs text-center" style={{ color: "var(--color-text-muted)" }}>
                         Already registered?{" "}
-                        <a href="/loyalty" style={{ color: "var(--color-primary)" }}>
+                        <a href="/loyalty" style={{ color: "var(--color-primary-light)" }}>
                             Check your points →
                         </a>
                     </p>

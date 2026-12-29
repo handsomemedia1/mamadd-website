@@ -3,10 +3,17 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowLeft, Calendar, Clock } from "lucide-react";
 import BlogMarkdown from "@/components/BlogMarkdown";
+import { ArticleOffer, ReadNext } from "@/components/ArticleEnding";
+import SmartImage from "@/components/SmartImage";
+import { shareImage } from "@/lib/images";
 import ShareButtons from "@/components/ShareButtons";
-import { dutchBlogPosts } from "@/lib/dutchBlogPosts";
+import { dutchBlogCards, dutchBlogPosts } from "@/lib/dutchBlogPosts";
 
 type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+    return dutchBlogCards.map(({ slug }) => ({ slug }));
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { slug } = await params;
@@ -29,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             description: post.metaDescription,
             type: "article",
             locale: "nl_NL",
-            images: ["/og.jpg"],
+            images: [shareImage(post.coverImage)],
             publishedTime: post.publishedAt,
             modifiedTime: post.updatedAt,
         },
@@ -57,7 +64,7 @@ export default async function DutchBlogPostPage({ params }: Props) {
         },
         description: post.excerpt,
         inLanguage: "nl",
-        image: "https://mamadd.com/og.jpg",
+        image: `https://mamadd.com${shareImage(post.coverImage)}`,
     };
 
     const postUrl = `https://mamadd.com/nl/blog/${slug}`;
@@ -68,16 +75,18 @@ export default async function DutchBlogPostPage({ params }: Props) {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
             />
-            <article className="max-w-3xl mx-auto px-6 py-12">
+            <article className="max-w-3xl mx-auto px-6 pt-4 pb-12">
                 {/* Back link */}
                 <Link
                     href="/nl/blog"
                     className="inline-flex items-center gap-2 text-sm mb-8 hover:gap-3 transition-all"
-                    style={{ color: "var(--color-primary)" }}
+                    style={{ color: "var(--color-primary-light)" }}
                 >
                     <ArrowLeft size={16} />
                     Terug naar Blog
                 </Link>
+
+                <SmartImage src={post.coverImage} alt={post.title} sizes="(max-width: 768px) 95vw, 720px" className="w-full aspect-video object-cover rounded-2xl mb-8" priority />
 
                 {/* Title & Meta */}
                 <header className="mb-8">
@@ -124,30 +133,8 @@ export default async function DutchBlogPostPage({ params }: Props) {
                     />
                 </div>
 
-                {/* Footer CTA */}
-                <div
-                    className="clay-card-warm p-8 text-center mt-12"
-                    style={{ background: "var(--color-surface-warm)" }}
-                >
-                    <h3
-                        className="text-xl font-bold mb-2"
-                        style={{ fontFamily: "var(--font-heading)" }}
-                    >
-                        Zin in een heerlijke maaltijd? 🍲
-                    </h3>
-                    <p
-                        className="text-sm mb-4"
-                        style={{ color: "var(--color-text-muted)" }}
-                    >
-                        Kies een gerecht van het menu en bestel via WhatsApp
-                    </p>
-                    <Link
-                        href="/nl/menu"
-                        className="clay-button clay-button-primary inline-flex items-center gap-2 text-sm"
-                    >
-                        Bekijk het menu
-                    </Link>
-                </div>
+                <ArticleOffer goal="order" language="nl" />
+                <ReadNext posts={dutchBlogCards.filter((card) => card.slug !== slug)} language="nl" />
             </article>
         </>
     );

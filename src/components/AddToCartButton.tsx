@@ -33,14 +33,14 @@ export default function AddToCartButton({ id, name, price }: { id: string; name:
             <div className="flex items-center rounded-xl bg-[var(--color-cream)] shadow-sm" onClick={(e) => e.stopPropagation()}>
                 <button
                     onClick={handleDecrement}
-                    className="w-8 h-9 flex items-center justify-center text-gray-700 hover:bg-[var(--color-accent-light)] rounded-l-xl transition-colors"
+                    className="w-8 h-9 flex items-center justify-center text-white hover:bg-white/10 rounded-l-xl transition-colors"
                 >
                     <Minus size={14} />
                 </button>
-                <span className="w-6 text-center font-bold text-sm text-[var(--color-primary-dark)]">{quantity}</span>
+                <span className="w-6 text-center font-bold text-sm text-[var(--color-primary-light)]">{quantity}</span>
                 <button
                     onClick={handleIncrement}
-                    className="w-8 h-9 flex items-center justify-center text-gray-700 hover:bg-[var(--color-accent-light)] rounded-r-xl transition-colors"
+                    className="w-8 h-9 flex items-center justify-center text-white hover:bg-white/10 rounded-r-xl transition-colors"
                 >
                     <Plus size={14} />
                 </button>

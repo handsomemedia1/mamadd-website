@@ -1,14 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Phone, MapPin, Clock, Instagram, Mail, Shield } from "lucide-react";
 import { BUSINESS } from "@/lib/business";
 import Logo from "./Logo";
-import { localePath } from "@/lib/routes";
+import { EN_TO_NL, NL_TO_EN, isDutchPath, localePath } from "@/lib/routes";
 import { useTranslation } from "@/lib/i18n/useTranslation";
 
 export default function Footer() {
-    const { t, language } = useTranslation();
+    const { t, language, setLanguage } = useTranslation();
+    const pathname = usePathname() ?? "/";
+    const onDutchPage = isDutchPath(pathname);
+    // A real link, so visitors and search engines can reach the other language.
+    const otherLanguage = onDutchPage
+        ? { code: "en" as const, label: "English", href: NL_TO_EN[pathname] ?? "/" }
+        : { code: "nl" as const, label: "Nederlands", href: EN_TO_NL[pathname] ?? "/nl" };
 
     return (
         <footer className="relative mt-20" style={{ background: "#111111" }}>
@@ -64,12 +71,12 @@ export default function Footer() {
 
                     {/* Quick Links */}
                     <div>
-                        <h4
+                        <h2
                             className="text-base font-semibold mb-5 tracking-wide"
                             style={{ color: "var(--color-accent)", fontFamily: "var(--font-heading)" }}
                         >
                             {t("footer.quickLinks")}
-                        </h4>
+                        </h2>
                         <div className="flex flex-col gap-3">
                             {[
                                 { href: "/menu", label: t("footer.ourMenu") },
@@ -88,17 +95,27 @@ export default function Footer() {
                                     {link.label}
                                 </Link>
                             ))}
+                            <Link
+                                href={otherLanguage.href}
+                                hrefLang={otherLanguage.code}
+                                lang={otherLanguage.code}
+                                onClick={() => setLanguage(otherLanguage.code)}
+                                className="text-sm transition-all hover:translate-x-1 hover:text-[var(--color-primary-light)]"
+                                style={{ color: "rgba(255,248,240,0.7)" }}
+                            >
+                                {otherLanguage.label}
+                            </Link>
                         </div>
                     </div>
 
                     {/* Contact Info */}
                     <div>
-                        <h4
+                        <h2
                             className="text-base font-semibold mb-5 tracking-wide"
                             style={{ color: "var(--color-accent)", fontFamily: "var(--font-heading)" }}
                         >
                             {t("footer.findUs")}
-                        </h4>
+                        </h2>
                         <div className="flex flex-col gap-4">
                             <div className="flex items-start gap-3">
                                 <MapPin size={18} className="flex-shrink-0 mt-0.5" style={{ color: "var(--color-primary-light)" }} />
@@ -149,7 +166,7 @@ export default function Footer() {
                             © {new Date().getFullYear()} {t("footer.copyright")}
                         </p>
                         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/10" style={{ background: "rgba(255,255,255,0.05)" }}>
-                            <Shield size={14} style={{ color: "var(--color-primary)" }} />
+                            <Shield size={14} style={{ color: "var(--color-primary-light)" }} />
                             <div className="flex flex-col">
                                 <span className="text-[9px] font-bold tracking-widest text-white/50 leading-none">KVK</span>
                                 <span className="text-sm font-mono text-white/90 font-medium leading-tight">{BUSINESS.kvk}</span>

@@ -1,6 +1,12 @@
 import React from "react";
 import Link from "next/link";
-import type { BlogImageMeta } from "@/lib/blogSeo";
+import SmartImage from "@/components/SmartImage";
+import { stripMarkdownFormatting, type BlogImageMeta } from "@/lib/blogSeo";
+
+/** Address of a heading inside the article, for the "In this article" list. */
+export function headingId(text: string): string {
+    return stripMarkdownFormatting(text).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+}
 
 interface BlogMarkdownProps {
     content: string;
@@ -40,7 +46,7 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="underline font-medium hover:opacity-80"
-                            style={{ color: "var(--color-primary)" }}
+                            style={{ color: "var(--color-primary-light)" }}
                         >
                             {label}
                         </a>
@@ -52,7 +58,7 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
                             key={key}
                             href={localHref}
                             className="underline font-medium hover:opacity-80"
-                            style={{ color: "var(--color-primary)" }}
+                            style={{ color: "var(--color-primary-light)" }}
                         >
                             {label}
                         </Link>
@@ -118,7 +124,8 @@ function splitTableRow(line: string): string[] {
 }
 
 export default function BlogMarkdown({ content, coverImage, imageMetas }: BlogMarkdownProps) {
-    const blocks = content.split(/\r?\n\r?\n+/);
+    // A heading always stands alone, also when the text starts on the very next line.
+    const blocks = content.replace(/^(#{1,3} .+)\r?\n(?!\r?\n)/gm, "$1\n\n").split(/\r?\n\r?\n+/);
     let hasSkippedLeadingTitleH1 = false;
     let hasSkippedLeadingHeroImage = false;
 
@@ -161,15 +168,15 @@ export default function BlogMarkdown({ content, coverImage, imageMetas }: BlogMa
                                 className="rounded-2xl overflow-hidden"
                                 style={{
                                     boxShadow:
-                                        "8px 8px 16px rgba(45,27,14,0.08), -4px -4px 12px rgba(255,255,255,0.9)",
+                                        "0 8px 24px rgba(0,0,0,0.4)",
                                 }}
                             >
-                                <img
+                                <SmartImage
                                     src={src}
                                     alt={alt}
                                     width={width}
                                     height={height}
-                                    loading="lazy"
+                                    sizes="(max-width: 768px) 95vw, 720px"
                                     className="w-full h-auto object-cover"
                                 />
                             </div>
@@ -190,7 +197,7 @@ export default function BlogMarkdown({ content, coverImage, imageMetas }: BlogMa
                     return (
                         <h2
                             key={i}
-                            className="text-2xl font-bold mt-10 mb-4"
+                            className="text-2xl font-bold mt-10 mb-4 scroll-mt-44"
                             style={{ fontFamily: "var(--font-heading)" }}
                         >
                             {renderInline(trimmed.slice(2), `h2-${i}`)}
@@ -212,7 +219,8 @@ export default function BlogMarkdown({ content, coverImage, imageMetas }: BlogMa
                     return (
                         <h2
                             key={i}
-                            className="text-2xl font-bold mt-10 mb-4"
+                            id={headingId(trimmed.slice(3))}
+                            className="text-2xl font-bold mt-10 mb-4 scroll-mt-44"
                             style={{ fontFamily: "var(--font-heading)" }}
                         >
                             {renderInline(trimmed.slice(3), `h2-${i}`)}

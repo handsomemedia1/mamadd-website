@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import SmartImage from "@/components/SmartImage";
 import { BUSINESS } from "@/lib/business";
 import { useTranslation } from "@/lib/i18n/useTranslation";
 
@@ -30,12 +30,11 @@ export default function MapEmbed({ area = false, minHeight = 320 }: { area?: boo
     }
     return (
         <div className="relative w-full h-full overflow-hidden" style={{ minHeight }}>
-            <Image
+            <SmartImage
                 src={area ? "/map-delivery.webp" : "/map-address.webp"}
                 alt={t(area ? "map.altArea" : "map.altAddress")}
-                fill
                 sizes="(max-width: 768px) 100vw, 560px"
-                className="object-cover"
+                className="absolute inset-0 w-full h-full object-cover"
             />
             <a
                 href="https://www.openstreetmap.org/copyright"

@@ -93,7 +93,7 @@ export default function LanguageSwitcher() {
                             <span className="text-lg">{lang.flag}</span>
                             <span>{lang.label}</span>
                             {lang.code === currentCode && (
-                                <span className="ml-auto text-xs" style={{ color: "var(--color-primary)" }}>
+                                <span className="ml-auto text-xs" style={{ color: "var(--color-primary-light)" }}>
                                     ✓
                                 </span>
                             )}

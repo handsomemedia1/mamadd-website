@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { BUSINESS, SITE_URL } from "@/lib/business";
+import { INDEX } from "@/lib/seo";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart";
 import { LanguageProvider } from "@/lib/i18n/LanguageContext";
@@ -16,10 +17,7 @@ export const metadata: Metadata = {
   description:
     "Home-cooked Nigerian food in Enschede. Order jollof rice, egusi, fufu and more on WhatsApp for pickup or delivery.",
   authors: [{ name: BUSINESS.name }],
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: INDEX,
   verification: {
     google: "lXterEFBi6yAp0XXr9epiRbjMkNVq5mFLcDo5ImNPVg",
     other: {

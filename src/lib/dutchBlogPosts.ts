@@ -1,3 +1,5 @@
+import type { BlogCardData } from "@/lib/blogPosts";
+
 export interface DutchBlogPost {
     slug: string;
     englishSlug: string;
@@ -5,7 +7,7 @@ export interface DutchBlogPost {
     metaTitle: string;
     metaDescription: string;
     excerpt: string;
-    coverImage?: string;
+    coverImage: string;
     publishedAt: string;
     updatedAt: string;
     content: string;
@@ -14,6 +16,7 @@ export interface DutchBlogPost {
 export const dutchBlogPosts: Record<string, DutchBlogPost> = {
     "nigeriaans-eten-enschede": {
         slug: "nigeriaans-eten-enschede",
+        coverImage: "/images/blog/nigerian_food_feast_1789155947282.jpg",
         englishSlug: "nigerian-food-in-enschede-where-to-start",
         title: "Nigeriaans Eten in Enschede: Waar te Beginnen",
         metaTitle: "Nigeriaans eten in Enschede: waar begin je?",
@@ -46,10 +49,11 @@ Neem een kijkje op onze menukaart en ervaar vandaag nog een warm stukje West-Afr
     },
     "afrikaans-eten-bestellen-enschede": {
         slug: "afrikaans-eten-bestellen-enschede",
+        coverImage: "/menu/plantain-asun-combo.png",
         englishSlug: "nigerian-food-delivery-in-enschede-what-can-you-order",
         title: "Afrikaans Eten Bestellen in Enschede: Mama DD",
         metaTitle: "Afrikaans eten bestellen in Enschede: zo werkt het",
-        metaDescription: "Afrikaans eten bestellen in Enschede in 4 stappen via WhatsApp. Afhalen aan de Waalstraat of bezorgen binnen 10 km, vier avonden per week.",
+        metaDescription: "Afrikaans eten bestellen in Enschede in 4 stappen via WhatsApp. Afhalen aan de Waalstraat of bezorgen binnen 10 km, maandag tot en met zaterdag.",
         excerpt: "Vers bereid Afrikaans eten bestellen in Enschede? Ontdek ons menu, afhaalopties aan de Waalstraat en lokale bezorging bij Mama DD's African Kitchen.",
         publishedAt: "2026-02-18T10:00:00.000Z",
         updatedAt: "2026-11-20T12:00:00.000Z",
@@ -81,6 +85,7 @@ Bezoek ons menu en stuur ons vandaag nog een bericht via WhatsApp!`
     },
     "jollof-rijst-bestellen-enschede": {
         slug: "jollof-rijst-bestellen-enschede",
+        coverImage: "/images/blog/jollof_rice_chicken_1789154745566.jpg",
         englishSlug: "where-to-get-jollof-rice-in-enschede",
         title: "Jollof Rijst Bestellen in Enschede: Authentiek",
         metaTitle: "Jollof rijst bestellen in Enschede: met kip of vis",
@@ -111,3 +116,15 @@ Wij koken aan de Waalstraat in Enschede van maandag tot en met zaterdag. Stuur o
 Bekijk ons menu en geef je bestelling door.`
     }
 };
+
+/** The Dutch articles as cards, for the overview and the "Lees verder" list. */
+export const dutchBlogCards: BlogCardData[] = Object.values(dutchBlogPosts).map((post) => ({
+    href: `/nl/blog/${post.slug}`,
+    slug: post.slug,
+    title: post.title,
+    excerpt: post.excerpt,
+    image: post.coverImage,
+    topic: "enschede",
+    date: post.publishedAt,
+    minutes: Math.max(1, Math.ceil(post.content.split(/\s+/).length / 200)),
+}));

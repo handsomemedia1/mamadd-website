@@ -86,7 +86,7 @@ export async function createBlogPost(formData: FormData) {
     });
 
     revalidatePath("/admin/blog");
-    revalidatePath("/blog");
+    revalidatePath("/", "layout"); // menu, articles, lists and sitemap
     return { success: true };
 }
 
@@ -174,9 +174,7 @@ export async function updateBlogPost(id: string, formData: FormData) {
     });
 
     revalidatePath("/admin/blog");
-    revalidatePath("/blog");
-    revalidatePath(`/blog/${oldPost.slug}`);
-    revalidatePath(`/blog/${newSlug}`);
+    revalidatePath("/", "layout"); // menu, articles, lists and sitemap
     return { success: true };
 }
 
@@ -202,7 +200,7 @@ export async function togglePublished(id: string, published: boolean) {
         data: { published },
     });
     revalidatePath("/admin/blog");
-    revalidatePath("/blog");
+    revalidatePath("/", "layout"); // menu, articles, lists and sitemap
     return { success: true };
 }
 
@@ -210,6 +208,6 @@ export async function deleteBlogPost(id: string) {
     await requireAdmin();
     await prisma.blogPost.delete({ where: { id } });
     revalidatePath("/admin/blog");
-    revalidatePath("/blog");
+    revalidatePath("/", "layout"); // menu, articles, lists and sitemap
     return { success: true };
 }

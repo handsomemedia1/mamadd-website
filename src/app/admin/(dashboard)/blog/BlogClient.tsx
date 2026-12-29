@@ -8,6 +8,7 @@ import {
     deleteBlogPost,
 } from "./actions";
 import type { BlogPost } from "@/generated/prisma/client";
+import Link from "next/link";
 import ImageUploader from "@/components/ImageUploader";
 import {
     Plus,
@@ -351,6 +352,14 @@ export default function AdminBlogClient({ posts }: { posts: BlogPost[] }) {
                                         <Eye size={15} />
                                     )}
                                 </button>
+                                <Link
+                                    href={`/admin/blog/preview/${post.slug}`}
+                                    target="_blank"
+                                    className="p-2 rounded-xl hover:bg-white/10 transition-colors"
+                                    title="Preview"
+                                >
+                                    <FileText size={15} />
+                                </Link>
                                 <button
                                     onClick={() => setEditingPost(post)}
                                     className="p-2 rounded-xl hover:bg-white/10 transition-colors"

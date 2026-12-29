@@ -9,7 +9,8 @@ export const metadata: Metadata = pageMetadata(
     "Bekijk alle gerechten en prijzen: fufu met egusi of ogbono, jollof rijst, amala, asun en vegetarisch. Bestel via WhatsApp in Enschede."
 );
 
-export const dynamic = "force-dynamic";
+// Kept ready near the visitor and refreshed every hour, or at once after a change in the admin.
+export const revalidate = 3600;
 
 export default async function DutchMenuPage() {
     const load = () =>
@@ -17,8 +18,8 @@ export default async function DutchMenuPage() {
             orderBy: { order: "asc" },
             include: { menuItems: { where: { isAvailable: true }, orderBy: { name: "asc" } } },
         });
-    // The database can be asleep, so try a second time before showing an empty menu.
-    const categories = await load().catch(load).catch(() => []);
+    // The database can be asleep, so try twice. If that fails, visitors keep seeing the last good menu.
+    const categories = await load().catch(load);
 
     const serialized = categories.map((cat) => ({
         id: cat.id,

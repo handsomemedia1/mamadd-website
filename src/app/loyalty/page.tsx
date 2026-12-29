@@ -31,7 +31,7 @@ export default function LoyaltyPage() {
                         className="text-4xl font-bold mb-3"
                         style={{ fontFamily: "var(--font-heading)" }}
                     >
-                        Points = <span style={{ color: "var(--color-primary)" }}>Free Food</span>
+                        Points = <span style={{ color: "var(--color-primary-light)" }}>Free Food</span>
                     </h1>
                     <p style={{ color: "var(--color-text-muted)" }}>
                         Every euro you spend earns you points. Refer friends and earn even more!
@@ -88,7 +88,7 @@ export default function LoyaltyPage() {
                             >
                                 <span className="text-4xl">{tier.emoji}</span>
                                 <div>
-                                    <p className="font-bold text-lg" style={{ color: "var(--color-primary)" }}>
+                                    <p className="font-bold text-lg" style={{ color: "var(--color-primary-light)" }}>
                                         {tier.pts.toLocaleString()} pts
                                     </p>
                                     <p className="font-semibold">{tier.reward}</p>

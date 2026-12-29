@@ -8,8 +8,8 @@ export const metadata: Metadata = pageMetadata(
     "See which Nigerian dishes Mama DD is cooking each day this week in Enschede, and order ahead on WhatsApp."
 );
 
-// Without this, the week shown is frozen at the moment of the last deploy.
-export const dynamic = "force-dynamic";
+// Kept ready near the visitor and refreshed every hour, or at once after a change in the admin.
+export const revalidate = 3600;
 
 export default function TimetablePage() {
     return <TimetableContent />;

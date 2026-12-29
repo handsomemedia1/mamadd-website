@@ -23,7 +23,7 @@ export async function createCategory(formData: FormData) {
     });
 
     revalidatePath("/admin/menu");
-    revalidatePath("/menu");
+    revalidatePath("/", "layout"); // menu, articles, lists and sitemap
     return { success: true };
 }
 
@@ -34,7 +34,7 @@ export async function updateCategory(id: string, formData: FormData) {
 
     await prisma.category.update({ where: { id }, data: { name: name.trim() } });
     revalidatePath("/admin/menu");
-    revalidatePath("/menu");
+    revalidatePath("/", "layout"); // menu, articles, lists and sitemap
     return { success: true };
 }
 
@@ -42,7 +42,7 @@ export async function deleteCategory(id: string) {
     await requireAdmin();
     await prisma.category.delete({ where: { id } });
     revalidatePath("/admin/menu");
-    revalidatePath("/menu");
+    revalidatePath("/", "layout"); // menu, articles, lists and sitemap
     return { success: true };
 }
 
@@ -74,7 +74,7 @@ export async function createMenuItem(formData: FormData) {
     });
 
     revalidatePath("/admin/menu");
-    revalidatePath("/menu");
+    revalidatePath("/", "layout"); // menu, articles, lists and sitemap
     return { success: true };
 }
 
@@ -103,7 +103,7 @@ export async function updateMenuItem(id: string, formData: FormData) {
     });
 
     revalidatePath("/admin/menu");
-    revalidatePath("/menu");
+    revalidatePath("/", "layout"); // menu, articles, lists and sitemap
     return { success: true };
 }
 
@@ -115,7 +115,7 @@ export async function toggleItemAvailability(id: string, isAvailable: boolean) {
     });
 
     revalidatePath("/admin/menu");
-    revalidatePath("/menu");
+    revalidatePath("/", "layout"); // menu, articles, lists and sitemap
     return { success: true };
 }
 
@@ -123,6 +123,6 @@ export async function deleteMenuItem(id: string) {
     await requireAdmin();
     await prisma.menuItem.delete({ where: { id } });
     revalidatePath("/admin/menu");
-    revalidatePath("/menu");
+    revalidatePath("/", "layout"); // menu, articles, lists and sitemap
     return { success: true };
 }

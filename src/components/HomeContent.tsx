@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import SmartImage from "@/components/SmartImage";
 import HolidayScene from "@/components/HolidayScene";
 import MapEmbed from "@/components/MapEmbed";
 import { MapPin, Clock, ChevronRight, Phone } from "lucide-react";
@@ -17,28 +17,29 @@ export default function HomeContent({ holiday }: { holiday: Holiday | null }) {
             <HolidayScene initial={holiday} />
 
             {/* ===== HERO SECTION ===== */}
-            <section className="relative min-h-screen flex items-center overflow-hidden">
+            <section className="relative -mt-9 min-h-screen flex items-center overflow-hidden">
                 {/* Scrolling food background - full width */}
                 <style>{`
                     @keyframes hero-scroll-up { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
                     @keyframes hero-scroll-down { 0% { transform: translateY(-50%); } 100% { transform: translateY(0); } }
                     .hero-col-up { animation: hero-scroll-up 25s linear infinite; }
                     .hero-col-down { animation: hero-scroll-down 30s linear infinite; }
+                    @media (prefers-reduced-motion: reduce) { .hero-col-up, .hero-col-down { animation: none; } }
                 `}</style>
 
                 {/* Food image columns as background */}
                 <div className="absolute inset-0 flex gap-3 p-3 opacity-50" style={{ transform: "rotate(-8deg) scale(1.4)", transformOrigin: "center center" }}>
                     {[
-                        { imgs: ['egusi-soup.png', 'jollof-combo.png', 'pounded-yam.png', 'grilled-chicken.png', 'pepper-soup.png'], dir: 'up' },
-                        { imgs: ['fried-rice.png', 'asun-peppered-goat.png', 'fufu.png', 'plantain-asun-combo.png', 'amala.png'], dir: 'down' },
-                        { imgs: ['ogbono-soup.png', 'fried-plantain.png', 'boli-roasted-plantain.png', 'peppered-meat.png', 'semolina-semo.png'], dir: 'up' },
-                        { imgs: ['jollof-rice.png', 'eba-garri.png', 'grilled-chicken.png', 'egusi-soup.png', 'fried-rice.png'], dir: 'down' },
+                        { imgs: ['egusi-soup.webp', 'jollof-combo.webp', 'pounded-yam.webp', 'grilled-chicken.webp', 'pepper-soup.webp'], dir: 'up' },
+                        { imgs: ['fried-rice.webp', 'asun-peppered-goat.webp', 'fufu.webp', 'plantain-asun-combo.webp', 'amala.webp'], dir: 'down' },
+                        { imgs: ['ogbono-soup.webp', 'fried-plantain.webp', 'boli-roasted-plantain.webp', 'peppered-meat.webp', 'semolina-semo.webp'], dir: 'up' },
+                        { imgs: ['jollof-rice.webp', 'eba-garri.webp', 'grilled-chicken.webp', 'egusi-soup.webp', 'fried-rice.webp'], dir: 'down' },
                     ].map((col, colIdx) => (
                         <div key={`hero-col-${colIdx}`} className="flex-1 overflow-hidden">
                             <div className={`hero-col-${col.dir} flex flex-col gap-3`}>
                                 {[...col.imgs, ...col.imgs].map((img, i) => (
                                     <div key={`hero-${colIdx}-${i}`} className="w-full aspect-[3/4] rounded-2xl overflow-hidden">
-                                        <Image src={`/menu/${img}`} alt="" width={400} height={500} sizes="(max-width: 768px) 35vw, 30vw" className="w-full h-full object-cover" />
+                                        <SmartImage src={`/menu/${img}`} alt="" sizes="(max-width: 768px) 35vw, 30vw" className="w-full h-full object-cover" />
                                     </div>
                                 ))}
                             </div>
@@ -51,13 +52,13 @@ export default function HomeContent({ holiday }: { holiday: Holiday | null }) {
 
                 {/* Colored ambient glows */}
                 <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] rounded-full opacity-20 z-10"
-                    style={{ background: "radial-gradient(circle, #D32F2F, transparent 60%)", filter: "blur(100px)" }}
+                    style={{ background: "radial-gradient(circle, #D32F2F, transparent 60%)" }}
                 />
                 <div className="absolute bottom-1/4 left-1/4 w-[400px] h-[400px] rounded-full opacity-15 z-10"
-                    style={{ background: "radial-gradient(circle, #2E7D32, transparent 60%)", filter: "blur(80px)" }}
+                    style={{ background: "radial-gradient(circle, #2E7D32, transparent 60%)" }}
                 />
                 <div className="absolute top-1/2 left-1/2 w-[300px] h-[300px] rounded-full opacity-10 z-10"
-                    style={{ background: "radial-gradient(circle, #F57C00, transparent 60%)", filter: "blur(60px)", transform: "translate(-50%, -50%)" }}
+                    style={{ background: "radial-gradient(circle, #F57C00, transparent 60%)", transform: "translate(-50%, -50%)" }}
                 />
 
                 {/* Hero content */}
@@ -122,7 +123,7 @@ export default function HomeContent({ holiday }: { holiday: Holiday | null }) {
                                     style={{ background: "var(--color-accent-light)" }}>
                                     {item.emoji}
                                 </div>
-                                <div className="text-xs font-bold mb-2 uppercase tracking-widest" style={{ color: "var(--color-primary)" }}>
+                                <div className="text-xs font-bold mb-2 uppercase tracking-widest" style={{ color: "var(--color-primary-light)" }}>
                                     {t("home.step")} {item.step}
                                 </div>
                                 <h3 className="text-xl font-bold mb-2" style={{ fontFamily: "var(--font-heading)" }}>{item.title}</h3>
@@ -194,7 +195,7 @@ export default function HomeContent({ holiday }: { holiday: Holiday | null }) {
                                 </div>
                                 <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ fontFamily: "var(--font-heading)" }}>
                                     {t("home.aboutTitle1")}{" "}
-                                    <span style={{ color: "var(--color-primary)" }}>{t("home.aboutTitle2")}</span>
+                                    <span style={{ color: "var(--color-primary-light)" }}>{t("home.aboutTitle2")}</span>
                                 </h2>
                                 <p className="leading-relaxed mb-6" style={{ color: "var(--color-text-light)" }}>{t("home.aboutDesc")}</p>
                                 <Link href={localePath("/about", language)} className="clay-button clay-button-outline text-sm">
@@ -203,7 +204,7 @@ export default function HomeContent({ holiday }: { holiday: Holiday | null }) {
                             </div>
                             <div className="flex justify-center">
                                 <div className="clay-card p-4 text-center overflow-hidden">
-                                    <Image src="/mama-cooking.png" alt="Mama DD cooking authentic African food" width={260} height={260} className="mx-auto rounded-2xl" />
+                                    <SmartImage src="/mama-cooking.png" alt="Mama DD cooking authentic African food" sizes="260px" className="w-[260px] h-auto mx-auto rounded-2xl" />
                                 </div>
                             </div>
                         </div>
@@ -222,11 +223,11 @@ export default function HomeContent({ holiday }: { holiday: Holiday | null }) {
                             </div>
                             <div className="p-10 md:p-12 flex flex-col justify-center">
                                 <div className="clay-badge inline-flex mb-4 px-4 py-2 w-fit"
-                                    style={{ background: "rgba(213,94,23,0.1)", color: "var(--color-primary)" }}>
+                                    style={{ background: "rgba(213,94,23,0.1)", color: "var(--color-primary-light)" }}>
                                     {t("home.trainingBadge")}
                                 </div>
                                 <h2 className="text-3xl md:text-4xl font-bold mb-4 leading-tight" style={{ fontFamily: "var(--font-heading)" }}>
-                                    {t("home.trainingTitle1")} <span style={{ color: "var(--color-primary)" }}>{t("home.trainingTitle2")}</span>
+                                    {t("home.trainingTitle1")} <span style={{ color: "var(--color-primary-light)" }}>{t("home.trainingTitle2")}</span>
                                 </h2>
                                 <p className="leading-relaxed mb-8" style={{ color: "var(--color-text-muted)" }}>
                                     {t("home.trainingDesc")}
@@ -258,7 +259,7 @@ export default function HomeContent({ holiday }: { holiday: Holiday | null }) {
                         <div className="flex flex-col gap-4">
                             <div className="clay-card p-6 flex items-start gap-4">
                                 <div className="w-11 h-11 rounded-xl flex-shrink-0 flex items-center justify-center" style={{ background: "var(--color-primary)15" }}>
-                                    <MapPin size={20} style={{ color: "var(--color-primary)" }} />
+                                    <MapPin size={20} style={{ color: "var(--color-primary-light)" }} />
                                 </div>
                                 <div>
                                     <h3 className="font-semibold mb-1" style={{ fontFamily: "var(--font-heading)" }}>{t("home.address")}</h3>
@@ -273,7 +274,7 @@ export default function HomeContent({ holiday }: { holiday: Holiday | null }) {
                                     <h3 className="font-semibold mb-1" style={{ fontFamily: "var(--font-heading)" }}>{t("home.openingHours")}</h3>
                                     <div className="text-sm" style={{ color: "var(--color-text-muted)" }}>
                                         <p>{t("home.hours")}</p>
-                                        <p className="text-xs mt-1 opacity-60">{t("home.closed")}</p>
+                                        <p className="text-xs mt-1">{t("home.closed")}</p>
                                     </div>
                                 </div>
                             </div>
@@ -305,7 +306,7 @@ export default function HomeContent({ holiday }: { holiday: Holiday | null }) {
                         <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ fontFamily: "var(--font-heading)" }}>{t("home.reviewsTitle")}</h2>
                         <div className="flex items-center justify-center gap-4">
                             <div className="text-center">
-                                <div className="text-5xl font-bold" style={{ color: "var(--color-primary)" }}>4.9</div>
+                                <div className="text-5xl font-bold" style={{ color: "var(--color-primary-light)" }}>4.9</div>
                                 <div className="text-xl mt-1">⭐⭐⭐⭐⭐</div>
                                 <p className="text-xs mt-1" style={{ color: "var(--color-text-muted)" }}>Google · 19 reviews</p>
                             </div>

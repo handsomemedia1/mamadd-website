@@ -48,7 +48,7 @@ export async function createLegalPage(formData: FormData) {
     });
 
     revalidatePath("/admin/legal");
-    revalidatePath("/legal");
+    revalidatePath("/", "layout"); // menu, articles, lists and sitemap
     return { success: true };
 }
 
@@ -75,8 +75,7 @@ export async function updateLegalPage(id: string, formData: FormData) {
     });
 
     revalidatePath("/admin/legal");
-    revalidatePath("/legal");
-    revalidatePath(`/legal/${slug}`);
+    revalidatePath("/", "layout"); // menu, articles, lists and sitemap
     return { success: true };
 }
 
@@ -84,7 +83,7 @@ export async function deleteLegalPage(id: string) {
     await requireAdmin();
     await prisma.legalPage.delete({ where: { id } });
     revalidatePath("/admin/legal");
-    revalidatePath("/legal");
+    revalidatePath("/", "layout"); // menu, articles, lists and sitemap
     return { success: true };
 }
 
@@ -114,7 +113,7 @@ export async function createPaymentMethod(formData: FormData) {
     });
 
     revalidatePath("/admin/legal");
-    revalidatePath("/legal");
+    revalidatePath("/", "layout"); // menu, articles, lists and sitemap
     return { success: true };
 }
 
@@ -140,7 +139,7 @@ export async function updatePaymentMethod(id: string, formData: FormData) {
     });
 
     revalidatePath("/admin/legal");
-    revalidatePath("/legal");
+    revalidatePath("/", "layout"); // menu, articles, lists and sitemap
     return { success: true };
 }
 
@@ -148,6 +147,6 @@ export async function deletePaymentMethod(id: string) {
     await requireAdmin();
     await prisma.paymentMethod.delete({ where: { id } });
     revalidatePath("/admin/legal");
-    revalidatePath("/legal");
+    revalidatePath("/", "layout"); // menu, articles, lists and sitemap
     return { success: true };
 }

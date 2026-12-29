@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     root: ".",
   },
   images: {
-    formats: ["image/avif", "image/webp"],
+    formats: ["image/webp"],
     remotePatterns: [
       { protocol: "https", hostname: "res.cloudinary.com" },
       { protocol: "https", hostname: "images.unsplash.com" },
@@ -25,6 +25,11 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        // Pictures, drawings and fonts: visitors keep their copy for 30 days
+        source: "/:file*.(webp|svg|png|jpg|woff2)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
+      },
       {
         source: "/(.*)",
         headers: [

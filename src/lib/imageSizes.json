@@ -1,0 +1,170 @@
+{
+ "/food-bowls": [
+  640,
+  640
+ ],
+ "/food-hero": [
+  640,
+  640
+ ],
+ "/food-spread": [
+  640,
+  640
+ ],
+ "/food-spread2": [
+  640,
+  640
+ ],
+ "/food-spread3": [
+  640,
+  640
+ ],
+ "/mama-cooking": [
+  640,
+  640
+ ],
+ "/new-logo": [
+  300,
+  300
+ ],
+ "/map-address": [
+  1000,
+  1000
+ ],
+ "/map-delivery": [
+  1000,
+  1000
+ ],
+ "/menu/amala": [
+  640,
+  640
+ ],
+ "/menu/asun-peppered-goat": [
+  640,
+  640
+ ],
+ "/menu/banku-soup": [
+  1024,
+  1024
+ ],
+ "/menu/boli-roasted-plantain": [
+  640,
+  640
+ ],
+ "/menu/eba-garri": [
+  640,
+  640
+ ],
+ "/menu/egusi-soup": [
+  640,
+  640
+ ],
+ "/menu/fried-plantain": [
+  640,
+  640
+ ],
+ "/menu/fried-rice": [
+  640,
+  640
+ ],
+ "/menu/fufu": [
+  640,
+  640
+ ],
+ "/menu/grilled-chicken": [
+  640,
+  640
+ ],
+ "/menu/jollof-combo": [
+  640,
+  640
+ ],
+ "/menu/jollof-rice": [
+  640,
+  640
+ ],
+ "/menu/ogbono-soup": [
+  640,
+  640
+ ],
+ "/menu/pepper-soup": [
+  640,
+  640
+ ],
+ "/menu/peppered-meat": [
+  640,
+  640
+ ],
+ "/menu/plantain-asun-combo": [
+  640,
+  640
+ ],
+ "/menu/pounded-yam": [
+  640,
+  640
+ ],
+ "/menu/poundo-yam-soup": [
+  1024,
+  1024
+ ],
+ "/menu/rice-and-beans": [
+  1024,
+  1024
+ ],
+ "/menu/semolina-semo": [
+  640,
+  640
+ ],
+ "/blog/amala-and-eba": [
+  1344,
+  756
+ ],
+ "/blog/amala-with-ewedu-gbegiri-stew": [
+  1344,
+  756
+ ],
+ "/blog/eba": [
+  1344,
+  756
+ ],
+ "/blog/okra-sliced-and-grated": [
+  1344,
+  756
+ ],
+ "/blog/okra-soup": [
+  1344,
+  756
+ ],
+ "/blog/pounded-yam-iyan": [
+  1344,
+  756
+ ],
+ "/images/blog/egusi_soup_fufu_1789154766158": [
+  1024,
+  1024
+ ],
+ "/images/blog/jollof_rice_chicken_1789154745566": [
+  1024,
+  1024
+ ],
+ "/images/blog/nigerian_food_feast_1789155947282": [
+  1024,
+  1024
+ ],
+ "/images/blog/elitech-case-study/dashboard": [
+  1024,
+  576
+ ],
+ "/images/blog/elitech-case-study/featured": [
+  1024,
+  770
+ ],
+ "/images/blog/elitech-case-study/food": [
+  770,
+  1024
+ ],
+ "/images/blog/elitech-case-study/search-console": [
+  1024,
+  576
+ ]
+}
