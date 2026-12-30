@@ -1,10 +1,12 @@
 "use client";
 
 import { useCart } from "@/lib/cart";
+import { useTranslation } from "@/lib/i18n/useTranslation";
 import { Plus, Minus } from "lucide-react";
 
 export default function AddToCartButton({ id, name, price }: { id: string; name: string; price: number }) {
     const { items, addItem, updateQuantity, removeItem } = useCart();
+    const dutch = useTranslation().language === "nl";
     
     // Check if the item is already in the cart
     const cartItem = items.find((item) => item.id === id);
@@ -33,6 +35,7 @@ export default function AddToCartButton({ id, name, price }: { id: string; name:
             <div className="flex items-center rounded-xl bg-[var(--color-cream)] shadow-sm" onClick={(e) => e.stopPropagation()}>
                 <button
                     onClick={handleDecrement}
+                    aria-label={`${dutch ? "Eén minder" : "One less"}: ${name}`}
                     className="w-8 h-9 flex items-center justify-center text-white hover:bg-white/10 rounded-l-xl transition-colors"
                 >
                     <Minus size={14} />
@@ -40,6 +43,7 @@ export default function AddToCartButton({ id, name, price }: { id: string; name:
                 <span className="w-6 text-center font-bold text-sm text-[var(--color-primary-light)]">{quantity}</span>
                 <button
                     onClick={handleIncrement}
+                    aria-label={`${dutch ? "Eén meer" : "One more"}: ${name}`}
                     className="w-8 h-9 flex items-center justify-center text-white hover:bg-white/10 rounded-r-xl transition-colors"
                 >
                     <Plus size={14} />
@@ -57,10 +61,10 @@ export default function AddToCartButton({ id, name, price }: { id: string; name:
                 color: "white",
                 boxShadow: "2px 2px 6px rgba(0,0,0,0.12), inset 1px 1px 2px rgba(255,255,255,0.2)",
             }}
-            title={`Add ${name} to cart`}
+            title={dutch ? `${name} toevoegen` : `Add ${name} to cart`}
         >
             <Plus size={14} />
-            <span className="text-sm font-semibold">Add</span>
+            <span className="text-sm font-semibold">{dutch ? "Voeg toe" : "Add"}</span>
         </button>
     );
 }

@@ -23,7 +23,8 @@ export const translations: Record<Locale, Record<string, string>> = {
         "nav.orderNow": "Order Now",
 
         // ── Homepage Hero ──
-        "home.badge": "🍲 Authentic African Cuisine",
+        "home.badge": "🍲 Nigerian food in Enschede",
+        "home.heroRating": "4.9 on Google, 19 reviews",
         "home.heroTitle1": "Taste the True",
         "home.heroTitle2": "Africa",
         "home.heroTitle3": "Made with",
@@ -68,7 +69,7 @@ export const translations: Record<Locale, Record<string, string>> = {
 
         // ── Find Us ──
         "home.findTitle": "Find Us",
-        "home.findSubtitle": "Visit us in the heart of Enschede",
+        "home.findSubtitle": "You'll find us on Waalstraat in Enschede",
         "home.address": "Address",
         "home.addressValue": "Waalstraat, 7523 RM Enschede, Netherlands",
         "home.openingHours": "Opening Hours",
@@ -242,7 +243,8 @@ export const translations: Record<Locale, Record<string, string>> = {
         "nav.orderNow": "Bestel Nu",
 
         // ── Homepage Hero ──
-        "home.badge": "🍲 Authentieke West-Afrikaanse Keuken",
+        "home.badge": "🍲 Nigeriaans eten in Enschede",
+        "home.heroRating": "4,9 op Google, 19 reviews",
         "home.heroTitle1": "Smaak van",
         "home.heroTitle2": "Afrika",
         "home.heroTitle3": "Gemaakt met",
@@ -291,7 +293,7 @@ export const translations: Record<Locale, Record<string, string>> = {
 
         // ── Find Us ──
         "home.findTitle": "Vind Ons",
-        "home.findSubtitle": "Bezoek ons in het hart van Enschede",
+        "home.findSubtitle": "Je vindt ons aan de Waalstraat in Enschede",
         "home.address": "Adres",
         "home.addressValue": "Waalstraat, 7523 RM Enschede, Nederland",
         "home.openingHours": "Openingstijden",

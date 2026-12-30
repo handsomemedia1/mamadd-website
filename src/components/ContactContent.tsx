@@ -5,7 +5,7 @@ import MapEmbed from "@/components/MapEmbed";
 import { useTranslation } from "@/lib/i18n/useTranslation";
 
 export default function ContactContent() {
-    const { t } = useTranslation();
+    const { t, language } = useTranslation();
 
     return (
         <div className="max-w-5xl mx-auto px-6 py-12">
@@ -38,9 +38,9 @@ export default function ContactContent() {
                             <MessageCircle size={22} style={{ color: "var(--color-whatsapp-dark)" }} />
                         </div>
                         <div>
-                            <h3 className="font-semibold mb-1" style={{ fontFamily: "var(--font-heading)" }}>
+                            <h2 className="font-semibold mb-1" style={{ fontFamily: "var(--font-heading)" }}>
                                 {t("contact.waTitle")}
-                            </h3>
+                            </h2>
                             <p className="text-sm mb-3" style={{ color: "var(--color-text-muted)" }}>
                                 {t("contact.waDesc")}
                             </p>
@@ -63,7 +63,7 @@ export default function ContactContent() {
                             <Mail size={22} style={{ color: "#EA4335" }} />
                         </div>
                         <div>
-                            <h3 className="font-semibold mb-1" style={{ fontFamily: "var(--font-heading)" }}>{t("contact.emailTitle")}</h3>
+                            <h2 className="font-semibold mb-1" style={{ fontFamily: "var(--font-heading)" }}>{t("contact.emailTitle")}</h2>
                             <p className="text-sm mb-3" style={{ color: "var(--color-text-muted)" }}>
                                 {t("contact.emailDesc")}
                             </p>
@@ -84,7 +84,7 @@ export default function ContactContent() {
                             <Phone size={22} style={{ color: "var(--color-primary-light)" }} />
                         </div>
                         <div>
-                            <h3 className="font-semibold mb-1" style={{ fontFamily: "var(--font-heading)" }}>{t("contact.phoneTitle")}</h3>
+                            <h2 className="font-semibold mb-1" style={{ fontFamily: "var(--font-heading)" }}>{t("contact.phoneTitle")}</h2>
                             <p className="text-sm mb-1" style={{ color: "var(--color-text-muted)" }}>
                                 {t("contact.phoneDesc")}
                             </p>
@@ -106,11 +106,11 @@ export default function ContactContent() {
                             <MapPin size={22} style={{ color: "var(--color-accent)" }} />
                         </div>
                         <div>
-                            <h3 className="font-semibold mb-1" style={{ fontFamily: "var(--font-heading)" }}>{t("contact.addressTitle")}</h3>
+                            <h2 className="font-semibold mb-1" style={{ fontFamily: "var(--font-heading)" }}>{t("contact.addressTitle")}</h2>
                             <p className="text-sm" style={{ color: "var(--color-text-muted)" }}>
                                 Waalstraat<br />
                                 7523 RM Enschede<br />
-                                Netherlands
+                                {language === "nl" ? "Nederland" : "Netherlands"}
                             </p>
                         </div>
                     </div>
@@ -123,7 +123,7 @@ export default function ContactContent() {
                             <Clock size={22} style={{ color: "var(--color-secondary)" }} />
                         </div>
                         <div>
-                            <h3 className="font-semibold mb-1" style={{ fontFamily: "var(--font-heading)" }}>{t("contact.hoursTitle")}</h3>
+                            <h2 className="font-semibold mb-1" style={{ fontFamily: "var(--font-heading)" }}>{t("contact.hoursTitle")}</h2>
                             <div className="text-sm space-y-1" style={{ color: "var(--color-text-muted)" }}>
                                 <p className="font-medium">{t("home.hours")}</p>
                                 <p className="text-xs pt-1">{t("contact.closedDays")}</p>

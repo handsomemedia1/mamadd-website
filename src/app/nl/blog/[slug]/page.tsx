@@ -25,11 +25,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         description: post.metaDescription,
         alternates: {
             canonical: `https://mamadd.com/nl/blog/${slug}`,
-            languages: {
+            languages: post.englishSlug ? {
                 en: `https://mamadd.com/blog/${post.englishSlug}`,
                 nl: `https://mamadd.com/nl/blog/${slug}`,
                 "x-default": `https://mamadd.com/blog/${post.englishSlug}`,
-            },
+            } : undefined,
         },
         openGraph: {
             title: post.metaTitle,
@@ -68,12 +68,21 @@ export default async function DutchBlogPostPage({ params }: Props) {
     };
 
     const postUrl = `https://mamadd.com/nl/blog/${slug}`;
+    const breadcrumbSchema = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://mamadd.com/nl" },
+            { "@type": "ListItem", position: 2, name: "Blog", item: "https://mamadd.com/nl/blog" },
+            { "@type": "ListItem", position: 3, name: post.title, item: postUrl },
+        ],
+    };
 
     return (
         <>
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+                dangerouslySetInnerHTML={{ __html: JSON.stringify([articleSchema, breadcrumbSchema]) }}
             />
             <article className="max-w-3xl mx-auto px-6 pt-4 pb-12">
                 {/* Back link */}

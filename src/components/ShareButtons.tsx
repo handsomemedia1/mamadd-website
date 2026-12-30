@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import { useTranslation } from "@/lib/i18n/useTranslation";
 
 const noSubscription = () => () => {};
 
@@ -14,6 +15,7 @@ interface ShareButtonsProps {
 export default function ShareButtons({ url, title, description, compact = false }: ShareButtonsProps) {
     // The server can't know whether this device can share, so the button appears after loading.
     const canShare = useSyncExternalStore(noSubscription, () => "share" in navigator, () => false);
+    const dutch = useTranslation().language === "nl";
     const [copied, setCopied] = useState(false);
     const [liked, setLiked] = useState(false);
     const [likeCount, setLikeCount] = useState(0);
@@ -157,7 +159,7 @@ export default function ShareButtons({ url, title, description, compact = false 
         <div className="clay-card p-6">
             <div className="flex items-center justify-between mb-4">
                 <h3 className="font-bold text-sm" style={{ fontFamily: "var(--font-heading)" }}>
-                    Share this
+                    {dutch ? "Deel dit" : "Share this"}
                 </h3>
                 {/* Like button */}
                 <button
@@ -200,7 +202,7 @@ export default function ShareButtons({ url, title, description, compact = false 
                         boxShadow: "inset 1px 1px 2px rgba(0,0,0,0.06), 2px 2px 4px rgba(0,0,0,0.06)",
                     }}
                 >
-                    {copied ? "✅ Copied!" : "🔗 Copy Link"}
+                    {copied ? (dutch ? "✅ Gekopieerd!" : "✅ Copied!") : dutch ? "🔗 Kopieer link" : "🔗 Copy Link"}
                 </button>
             </div>
         </div>

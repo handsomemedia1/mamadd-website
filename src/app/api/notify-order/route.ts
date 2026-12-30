@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
 
         // Build notification message
         const typeLabel =
-            orderType === "catering" ? "🎉 Catering Order" : "🛍️ Pickup Order";
+            orderType === "catering" ? "🎉 Catering Order" : orderType === "delivery" ? "🛵 Delivery Order" : "🛍️ Pickup Order";
         const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
 
         let message = `📧 *New Email Order Incoming!*\n\n`;

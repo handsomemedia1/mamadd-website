@@ -12,6 +12,9 @@ export async function generateStaticParams() {
     return prisma.legalPage.findMany({ where: { isActive: true }, select: { slug: true } });
 }
 
+/** The Dutch legal texts live next to the English ones. */
+const isDutchLegal = (slug: string) => ["algemene-voorwaarden", "privacyverklaring"].includes(slug);
+
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -19,7 +22,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const page = await prisma.legalPage.findUnique({ where: { slug } });
     if (!page || !page.isActive) return {};
 
-    return pageMetadata(`/legal/${slug}`, `${page.title} | Mama DD's`, `${page.title}: legal information for Mama DD's African Kitchen in Enschede.`);
+    const dutch = isDutchLegal(slug);
+    return pageMetadata(
+        `/legal/${slug}`,
+        `${page.title} | Mama DD's African Kitchen`,
+        dutch
+            ? `${page.title} van Mama DD's African Kitchen, thuiskeuken aan de Waalstraat in Enschede. Lees welke afspraken en regels er gelden als je bij ons bestelt.`
+            : `${page.title} of Mama DD's African Kitchen, a home kitchen on Waalstraat in Enschede. Read which rules and agreements apply when you order from us.`
+    );
 }
 
 export default async function LegalDetailPage({ params }: Props) {
@@ -37,7 +47,7 @@ export default async function LegalDetailPage({ params }: Props) {
     };
 
     return (
-        <article className="max-w-3xl mx-auto px-6 py-12">
+        <article lang={isDutchLegal(slug) ? "nl" : "en"} className="max-w-3xl mx-auto px-6 py-12">
             {/* Back link */}
             <Link
                 href="/legal"

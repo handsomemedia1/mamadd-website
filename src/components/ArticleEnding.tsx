@@ -19,10 +19,17 @@ const text = {
         more: "Lees verder",
         all: "Alle artikelen",
     },
+    de: {
+        order: ["Probier es in Enschede", "Mama DD's kocht von Montag bis Samstag, 18:00 bis 20:00 Uhr. Abholung an der Waalstraat oder Lieferung im Umkreis von 10 km.", "Speisekarte und Preise", "Hallo Mama DD! Ich möchte gerne bestellen:"],
+        catering: ["Eine Feier oder ein Event?", "Nenn Mama DD das Datum, die Zahl der Gäste und deine Wunschgerichte. Du bekommst einen Preis für deine Gruppe.", "Gerichte ansehen", "Hallo Mama DD! Ich plane eine Feier und habe eine Frage zum Catering. Datum und Gäste:"],
+        ask: "Per WhatsApp fragen",
+        more: "Weiterlesen",
+        all: "Alle Artikel",
+    },
 };
 
 /** The next step that belongs to the article: order a meal, or ask about catering. */
-export function ArticleOffer({ goal, language = "en" }: { goal: Goal; language?: "en" | "nl" }) {
+export function ArticleOffer({ goal, language = "en" }: { goal: Goal; language?: "en" | "nl" | "de" }) {
     const t = text[language];
     const [title, body, button, message] = t[goal];
     const menu = language === "nl" ? "/nl/menu" : "/menu";

@@ -2,7 +2,8 @@ import type { BlogCardData } from "@/lib/blogPosts";
 
 export interface DutchBlogPost {
     slug: string;
-    englishSlug: string;
+    /** Leave out when the article exists in Dutch only. */
+    englishSlug?: string;
     title: string;
     metaTitle: string;
     metaDescription: string;
@@ -114,6 +115,62 @@ Je kunt onze jollof rijst combineren met deze bijgerechten:
 Wij koken aan de Waalstraat in Enschede van maandag tot en met zaterdag. Stuur ons een bericht via WhatsApp om je portie te reserveren.
 
 Bekijk ons menu en geef je bestelling door.`
+    },
+    "fufu-egusi-bestellen-enschede": {
+        slug: "fufu-egusi-bestellen-enschede",
+        coverImage: "/menu/egusi-soup.png",
+        title: "Fufu en Egusi Bestellen in Enschede",
+        metaTitle: "Fufu en egusi bestellen in Enschede | Mama DD's",
+        metaDescription: "Fufu met egusi bestellen in Enschede? Kies je fufu, soep en vlees of vis, en bestel via WhatsApp. Afhalen, of bezorgen binnen 10 km.",
+        excerpt: "Eba, poundo yam, semo of amala? Zo kies je je fufu, en zo bestel je hem met egusi soep bij Mama DD's.",
+        publishedAt: "2026-12-30T10:00:00.000Z",
+        updatedAt: "2026-12-30T10:00:00.000Z",
+        content: `**Bij Mama DD's African Kitchen in Enschede bestel je fufu met egusi soep via WhatsApp. Je kiest een soort fufu, een soep en rundvlees, kip of vis. Afhalen doe je aan de Waalstraat. Bezorgen kan binnen 10 km.**
+
+## Welke fufu kies je?
+
+Fufu is een zachte bal deeg die je in soep doopt. Op ons menu staan verschillende soorten:
+
+| Soort | Gemaakt van | Zo is het |
+|---|---|---|
+| Eba | Garri (geroosterde cassave) | Stevig, licht zuur |
+| Poundo yam | Yammeel | Glad en elastisch |
+| Semo | Tarwegriesmeel | Zacht en mild |
+| Amala | Gedroogd yammeel | Donker, zacht, aards |
+| Banku | Gefermenteerde mais en cassave | Zurig, uit Ghana |
+
+Nog nooit fufu gegeten? Semo en poundo yam zijn mild en daarom een makkelijk begin.
+
+## Wat is egusi soep?
+
+Egusi is een dikke Nigeriaanse soep van gemalen meloenzaden, met bladgroente, peper en palmolie. De smaak is hartig en een beetje nootachtig. Je eet hem niet met een lepel, maar met stukjes fufu.
+
+Liever een andere soep? Ogbono is gemaakt van gemalen pitten van de wilde mango. Die soep trekt draden, en juist dat vinden veel mensen lekker.
+
+## Zo bestel je
+
+1. Bekijk het [menu met prijzen](/nl/menu).
+2. Zet je fufu in de winkelwagen, of stuur een bericht via WhatsApp naar +31 6 12988455.
+3. Schrijf erbij welke soep je wilt, en of je rundvlees, kip of vis kiest.
+4. Wacht op de bevestiging met de tijd.
+5. Haal je eten warm op, of laat het bezorgen.
+
+We koken van maandag tot en met zaterdag, van 18:00 tot 20:00 uur. Op zondag zijn we dicht.
+
+## Zo eet je fufu
+
+Was je handen en eet met je rechterhand. Pak een klein stukje fufu, rol er een balletje van en druk er met je duim een kuiltje in. Schep daarmee wat soep op en slik het door zonder veel te kauwen. Met een lepel of vork mag ook.
+
+## Veelgestelde vragen
+
+**Is fufu met egusi pittig?**
+Fufu zelf is niet pittig. De soep kan wel pittig zijn. Laat het bij je bestelling weten als je het liever mild hebt.
+
+**Wat kost bezorgen?**
+Dat hangt af van je adres. Mama DD laat het je via WhatsApp weten voordat je bestelling vaststaat.
+
+**Ik heb een allergie. Kan ik fufu met egusi eten?**
+Meld je allergie altijd voordat je bestelt. Semo is gemaakt van tarwe, en in Nigeriaanse soepen zit vaak vis of gedroogde garnaal. Lees ook onze [pagina over allergenen](/allergens).`
     }
 };
 

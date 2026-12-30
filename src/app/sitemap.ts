@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/db";
 import { toAbsoluteUrl } from "@/lib/blogSeo";
 import { shareImage } from "@/lib/images";
-import { EN_TO_NL } from "@/lib/routes";
+import { EN_TO_NL, ONE_LANGUAGE_PAGES } from "@/lib/routes";
 import { MetadataRoute } from "next";
 
 // Kept ready near the visitor and refreshed every hour, or at once after a change in the admin.
@@ -65,8 +65,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // Dutch versions
-  const dutchPages: MetadataRoute.Sitemap = Object.values(EN_TO_NL).map((path) => ({
+  // Dutch versions, and pages that exist in Dutch or German only
+  const dutchPages: MetadataRoute.Sitemap = [...Object.values(EN_TO_NL), ...ONE_LANGUAGE_PAGES].map((path) => ({
     url: `${baseUrl}${path}`,
     changeFrequency: "weekly",
     priority: 0.8,

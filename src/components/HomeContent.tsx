@@ -63,27 +63,26 @@ export default function HomeContent({ holiday }: { holiday: Holiday | null }) {
 
                 {/* Hero content */}
                 <div className="relative z-20 max-w-6xl mx-auto px-6 text-center">
-                    <div className="animate-fade-in-up py-24">
-                        <div
-                            className="inline-flex items-center gap-2 mb-8 px-5 py-2.5 rounded-full border border-white/15"
-                            style={{ background: "rgba(255,255,255,0.06)", backdropFilter: "blur(12px)" }}
+                    <div className="animate-fade-in-up py-10 md:py-24">
+                        <h1 style={{ fontFamily: "var(--font-heading)" }}>
+                        <span
+                            className="inline-flex items-center gap-2 mb-6 md:mb-8 px-5 py-2.5 rounded-full border border-white/15"
+                            style={{ background: "rgba(255,255,255,0.06)", backdropFilter: "blur(12px)", fontFamily: "var(--font-body)" }}
                         >
                             <span className="text-lg">🍲</span>
                             <span className="text-sm font-semibold tracking-widest uppercase" style={{ color: "var(--color-accent-light)" }}>
                                 {t("home.badge").replace('🍲 ', '')}
                             </span>
-                        </div>
-                        <h1
-                            className="text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.05] mb-8"
-                            style={{ fontFamily: "var(--font-heading)" }}
-                        >
+                        </span>{" "}
+                        <span className="block text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.05] mb-6 md:mb-8">
                             {t("home.heroTitle1")}{" "}
                             <span className="bg-gradient-to-r from-[#EF5350] to-[#D32F2F] bg-clip-text text-transparent">{t("home.heroTitle2")}</span>,{" "}
                             <br className="hidden md:block" />
                             {t("home.heroTitle3")}{" "}
                             <span className="bg-gradient-to-r from-[#4CAF50] to-[#2E7D32] bg-clip-text text-transparent">{t("home.heroTitle4")}</span>
+                        </span>
                         </h1>
-                        <p className="text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed text-white/60">
+                        <p className="text-lg md:text-xl mb-8 md:mb-12 max-w-2xl mx-auto leading-relaxed text-white/75">
                             {t("home.heroDesc")}
                         </p>
                         <div className="flex flex-wrap justify-center gap-4">
@@ -92,10 +91,13 @@ export default function HomeContent({ holiday }: { holiday: Holiday | null }) {
                                 {t("home.viewMenu")} <ChevronRight size={18} className="transition-transform group-hover:translate-x-1" />
                             </Link>
                         </div>
+                        <a href="#reviews" className="inline-block mt-5 text-sm text-white/75 hover:text-white">
+                            <span aria-hidden="true">⭐</span> {t("home.heroRating")}
+                        </a>
                     </div>
 
                     {/* Scroll indicator */}
-                    <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-float">
+                    <div className="hidden md:block absolute bottom-10 left-1/2 -translate-x-1/2 animate-float">
                         <div className="w-6 h-10 rounded-full border-2 border-white/20 flex justify-center pt-2">
                             <div className="w-1 h-2 bg-white/40 rounded-full animate-bounce" />
                         </div>
@@ -297,7 +299,7 @@ export default function HomeContent({ holiday }: { holiday: Holiday | null }) {
             </section>
 
             {/* ===== REVIEWS ===== */}
-            <section className="py-20 overflow-hidden">
+            <section id="reviews" className="py-20 overflow-hidden scroll-mt-32">
                 <div className="max-w-7xl mx-auto px-6 mb-12">
                     <div className="text-center">
                         <div className="clay-badge inline-flex items-center gap-2 mb-4 px-4 py-2" style={{ background: "rgba(245,124,0,0.15)", color: "#FFB74D", border: "1px solid rgba(245,124,0,0.2)" }}>
@@ -353,8 +355,8 @@ export default function HomeContent({ holiday }: { holiday: Holiday | null }) {
                         { name: "Nelson", text: "Heerlijke Jollof rijst! Asked for extra spicy — no problem. Definitely a recommendation :)", src: "Delivery" },
                         { name: "Nagi", text: "First time trying Jollof rice, amazing. And outstanding customer support.", src: "Google" },
                     ];
-                    const ReviewCard = ({ name, text, src }: { name: string; text: string; src: string }) => (
-                        <div className="clay-card p-5 flex-shrink-0 flex flex-col gap-3 w-[240px] md:w-[280px]">
+                    const ReviewCard = ({ name, text, src, copy }: { name: string; text: string; src: string; copy: boolean }) => (
+                        <div aria-hidden={copy || undefined} className="clay-card p-5 flex-shrink-0 flex flex-col gap-3 w-[240px] md:w-[280px]">
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-2">
                                     <div className="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0"
@@ -373,12 +375,12 @@ export default function HomeContent({ holiday }: { holiday: Holiday | null }) {
                         <div className="marquee-wrap space-y-4">
                             <div className="overflow-hidden">
                                 <div className="marquee-left flex gap-4" style={{ width: "max-content" }}>
-                                    {[...row1, ...row1].map((r, i) => (<ReviewCard key={`r1-${i}`} {...r} />))}
+                                    {[...row1, ...row1].map((r, i) => (<ReviewCard key={`r1-${i}`} {...r} copy={i >= row1.length} />))}
                                 </div>
                             </div>
                             <div className="overflow-hidden">
                                 <div className="marquee-right flex gap-4" style={{ width: "max-content" }}>
-                                    {[...row2, ...row2].map((r, i) => (<ReviewCard key={`r2-${i}`} {...r} />))}
+                                    {[...row2, ...row2].map((r, i) => (<ReviewCard key={`r2-${i}`} {...r} copy={i >= row2.length} />))}
                                 </div>
                             </div>
                         </div>

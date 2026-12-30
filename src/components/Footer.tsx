@@ -105,6 +105,15 @@ export default function Footer() {
                             >
                                 {otherLanguage.label}
                             </Link>
+                            <Link
+                                href="/de/fufu-essen"
+                                hrefLang="de"
+                                lang="de"
+                                className="text-sm transition-all hover:translate-x-1 hover:text-[var(--color-primary-light)]"
+                                style={{ color: "rgba(255,248,240,0.7)" }}
+                            >
+                                Fufu essen (Deutsch)
+                            </Link>
                         </div>
                     </div>
 
@@ -120,7 +129,7 @@ export default function Footer() {
                             <div className="flex items-start gap-3">
                                 <MapPin size={18} className="flex-shrink-0 mt-0.5" style={{ color: "var(--color-primary-light)" }} />
                                 <span className="text-sm" style={{ color: "rgba(255,248,240,0.7)" }}>
-                                    Waalstraat, 7523 RM<br />Enschede, Netherlands
+                                    Waalstraat, 7523 RM<br />Enschede, {language === "nl" ? "Nederland" : "Netherlands"}
                                 </span>
                             </div>
                             <div className="flex items-start gap-3">
@@ -147,7 +156,7 @@ export default function Footer() {
                                 <Clock size={18} className="flex-shrink-0 mt-0.5" style={{ color: "var(--color-primary-light)" }} />
                                 <div className="text-sm" style={{ color: "rgba(255,248,240,0.7)" }}>
                                     <p>{t("home.hours")}</p>
-                                    <p className="mt-1 text-xs" style={{ color: "rgba(255,248,240,0.4)" }}>
+                                    <p className="mt-1 text-xs" style={{ color: "rgba(255,248,240,0.65)" }}>
                                         {t("home.closed")}
                                     </p>
                                 </div>
@@ -162,7 +171,7 @@ export default function Footer() {
                     style={{ borderColor: "rgba(255,255,255,0.1)" }}
                 >
                     <div className="flex flex-col items-center md:items-start gap-3">
-                        <p className="text-xs" style={{ color: "rgba(255,248,240,0.4)" }}>
+                        <p className="text-xs" style={{ color: "rgba(255,248,240,0.65)" }}>
                             © {new Date().getFullYear()} {t("footer.copyright")}
                         </p>
                         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/10" style={{ background: "rgba(255,255,255,0.05)" }}>

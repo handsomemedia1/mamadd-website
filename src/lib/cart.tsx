@@ -9,7 +9,7 @@ export type CartItem = {
     quantity: number;
 };
 
-export type OrderType = "pickup" | "catering";
+export type OrderType = "pickup" | "delivery" | "catering";
 
 type CartContextType = {
     items: CartItem[];
@@ -144,7 +144,7 @@ export function generateWhatsAppMessage(
     customerPhone?: string,
     customerAllergies?: string
 ): string {
-    const typeLabel = orderType === "catering" ? "🎉 CATERING / BIG ORDER" : "🛍️ PICKUP ORDER";
+    const typeLabel = orderType === "catering" ? "🎉 CATERING / BIG ORDER" : orderType === "delivery" ? "🛵 DELIVERY ORDER" : "🛍️ PICKUP ORDER";
     let msg = `Hi Mama DD's! 🍲\n\n${typeLabel}\nI'd like to place an order:\n\n`;
     items.forEach((item) => {
         msg += `• ${item.name} x${item.quantity} — €${(item.price * item.quantity).toFixed(2)}\n`;
@@ -163,6 +163,8 @@ export function generateWhatsAppMessage(
 
     if (orderType === "catering") {
         msg += `\n\nThis is a catering / party order. Please let me know about availability and pricing for large orders. Thank you! 🙏`;
+    } else if (orderType === "delivery") {
+        msg += `\n\n📍 Delivery address: \n\nThe total is without delivery. Please let me know the delivery cost and time. Thank you! 🙏`;
     } else {
         msg += `\n\nPlease let me know when it will be ready for pickup. Thank you! 🙏`;
     }
@@ -176,7 +178,7 @@ export function generateEmailBody(
     customerPhone?: string,
     customerAllergies?: string
 ): string {
-    const typeLabel = orderType === "catering" ? "CATERING / BIG ORDER" : "PICKUP ORDER";
+    const typeLabel = orderType === "catering" ? "CATERING / BIG ORDER" : orderType === "delivery" ? "DELIVERY ORDER" : "PICKUP ORDER";
     let msg = `${typeLabel}\n\nItems:\n`;
     items.forEach((item) => {
         msg += `• ${item.name} x${item.quantity} — €${(item.price * item.quantity).toFixed(2)}\n`;
@@ -191,6 +193,8 @@ export function generateEmailBody(
     }
     if (orderType === "catering") {
         msg += `\n\nThis is a catering / party order. Please let me know about availability and pricing.`;
+    } else if (orderType === "delivery") {
+        msg += `\n\nDelivery address: \n\nThe total is without delivery. Please let me know the delivery cost and time.`;
     } else {
         msg += `\n\nPlease let me know when it will be ready for pickup.`;
     }
@@ -218,6 +222,8 @@ export function getEmailUrl(
 ): string {
     const subject = orderType === "catering"
         ? "Catering Order — Mama DD's African Kitchen"
+        : orderType === "delivery"
+        ? "Delivery Order — Mama DD's African Kitchen"
         : "Pickup Order — Mama DD's African Kitchen";
     const body = generateEmailBody(items, total, orderType, customerPhone, customerAllergies);
     return `mailto:ddoptimistic@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

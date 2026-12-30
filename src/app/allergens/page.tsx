@@ -46,6 +46,7 @@ export default async function AllergensPage() {
         <div className="max-w-3xl mx-auto px-6 pt-20 pb-12 space-y-16">
             {sections.map((s, i) => {
                 const Heading = i === 0 ? "h1" : "h2";
+                const SubHeading = i === 0 ? "h2" : "h3";
                 return (
                     <section key={s.lang} lang={s.lang}>
                         <Heading className="text-3xl md:text-4xl font-bold mb-4" style={{ fontFamily: "var(--font-heading)" }}>
@@ -53,7 +54,7 @@ export default async function AllergensPage() {
                         </Heading>
                         <p className="leading-relaxed mb-4" style={{ color: "var(--color-text-light)" }}>{s.intro}</p>
                         <p className="leading-relaxed mb-8" style={{ color: "var(--color-text-light)" }}>{s.kitchen}</p>
-                        <h3 className="text-xl font-bold mb-3" style={{ fontFamily: "var(--font-heading)" }}>{s.dishTitle}</h3>
+                        <SubHeading className="text-xl font-bold mb-3" style={{ fontFamily: "var(--font-heading)" }}>{s.dishTitle}</SubHeading>
                         <p className="leading-relaxed mb-5" style={{ color: "var(--color-text-light)" }}>{s.dishNote}</p>
                         <dl className="mb-10 text-sm">
                             {dishes.map(({ name }) => {
@@ -68,7 +69,7 @@ export default async function AllergensPage() {
                                 );
                             })}
                         </dl>
-                        <h3 className="text-xl font-bold mb-3" style={{ fontFamily: "var(--font-heading)" }}>{s.listTitle}</h3>
+                        <SubHeading className="text-xl font-bold mb-3" style={{ fontFamily: "var(--font-heading)" }}>{s.listTitle}</SubHeading>
                         <ul className="list-disc list-inside grid sm:grid-cols-2 gap-x-8 gap-y-1 mb-8" style={{ color: "var(--color-text-light)" }}>
                             {Object.entries(ALLERGENS).map(([key, name]) => (
                                 <li key={key}>{name[s.lang]}</li>

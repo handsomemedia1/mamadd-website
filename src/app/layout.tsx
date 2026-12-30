@@ -68,10 +68,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Dutch pages share this layout: set their language before the page is read out or translated. */}
+        {/* Dutch and German pages share this layout: set their language before the page is read out or translated. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: 'if(location.pathname==="/nl"||location.pathname.startsWith("/nl/"))document.documentElement.lang="nl"',
+            __html: 'var m=/^\\/(nl|de)(\\/|$)/.exec(location.pathname);if(m)document.documentElement.lang=m[1]',
           }}
         />
         <link rel="icon" href="/favicon.png" type="image/png" />

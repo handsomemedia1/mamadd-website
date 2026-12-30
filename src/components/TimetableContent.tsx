@@ -1,7 +1,7 @@
 "use client";
 
 import SmartImage from "@/components/SmartImage";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { ChevronLeft, ChevronRight, ShoppingBag } from "lucide-react";
 import { useTranslation } from "@/lib/i18n/useTranslation";
 
@@ -57,50 +57,52 @@ function formatDate(d: Date): string {
     return d.toISOString().split("T")[0];
 }
 
-export default function TimetableContent() {
-    const { t } = useTranslation();
-    const [weekStart, setWeekStart] = useState(() => getMonday(new Date()));
-    const [weekData, setWeekData] = useState<WeekData | null>(null);
-    const [loading, setLoading] = useState(true);
+const noUpdates = () => () => {};
 
-    const fetchWeek = useCallback(async () => {
-        setLoading(true);
-        try {
-            const res = await fetch(`/api/timetable?weekStart=${formatDate(weekStart)}`);
-            const data = await res.json();
-            setWeekData(data);
-        } catch (e) {
-            console.error("Failed to fetch timetable", e);
-        }
-        setLoading(false);
-    }, [weekStart]);
+export default function TimetableContent({ initial }: { initial: WeekData }) {
+    const { t } = useTranslation();
+    // The page is prepared ahead, so the visitor's own clock decides which day and week it is.
+    const today = useSyncExternalStore(noUpdates, () => formatDate(new Date()), () => "");
+    const thisMonday = useSyncExternalStore(noUpdates, () => formatDate(getMonday(new Date())), () => initial.weekStart.slice(0, 10));
+    const [chosenWeek, setChosenWeek] = useState<string | null>(null);
+    const [loaded, setLoaded] = useState<Record<string, WeekData | null>>({ [initial.weekStart.slice(0, 10)]: initial });
+    const week = chosenWeek ?? thisMonday;
+    const weekStart = new Date(week + "T00:00:00Z");
+    const weekData = loaded[week];
+    const loading = weekData === undefined;
 
     useEffect(() => {
-        fetchWeek();
-    }, [fetchWeek]);
+        if (!loading) return;
+        let current = true;
+        fetch(`/api/timetable?weekStart=${week}`)
+            .then((res) => (res.ok ? res.json() : null))
+            .catch(() => null)
+            .then((data: WeekData | null) => {
+                if (current) setLoaded((all) => ({ ...all, [week]: data }));
+            });
+        return () => {
+            current = false;
+        };
+    }, [week, loading]);
 
-    const prevWeek = () => {
+    const moveWeek = (days: number) => {
         const d = new Date(weekStart);
-        d.setDate(d.getDate() - 7);
-        setWeekStart(d);
+        d.setUTCDate(d.getUTCDate() + days);
+        setChosenWeek(formatDate(d));
     };
-    const nextWeek = () => {
-        const d = new Date(weekStart);
-        d.setDate(d.getDate() + 7);
-        setWeekStart(d);
-    };
-    const thisWeek = () => setWeekStart(getMonday(new Date()));
+    const prevWeek = () => moveWeek(-7);
+    const nextWeek = () => moveWeek(7);
+    const thisWeek = () => setChosenWeek(null);
 
     const weekEndDate = new Date(weekStart);
-    weekEndDate.setDate(weekEndDate.getDate() + 6);
-
-    const today = formatDate(new Date());
+    weekEndDate.setUTCDate(weekEndDate.getUTCDate() + 6);
 
     const buildWhatsAppMsg = (day: TimetableDay) => {
         const dateLabel = new Date(day.date).toLocaleDateString("en-GB", {
             weekday: "long",
             day: "numeric",
             month: "long",
+            timeZone: "UTC",
         });
         const dishes = day.items.map((i) => `• ${i.menuItem.name} (€${(i.specialPrice ?? i.menuItem.price).toFixed(2)})`).join("\n");
         return encodeURIComponent(
@@ -128,19 +130,19 @@ export default function TimetableContent() {
 
             {/* Week navigation */}
             <div className="flex items-center justify-center gap-3 mb-8 animate-fade-in-up stagger-1">
-                <button onClick={prevWeek} className="clay-button px-3 py-2">
+                <button onClick={prevWeek} aria-label="Previous week" className="clay-button px-3 py-2">
                     <ChevronLeft size={18} />
                 </button>
                 <div className="text-center min-w-[220px]">
                     <p className="font-bold text-lg">
-                        {weekStart.toLocaleDateString("en-GB", { day: "numeric", month: "long" })} –{" "}
-                        {weekEndDate.toLocaleDateString("en-GB", { day: "numeric", month: "long" })}
+                        {weekStart.toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })} –{" "}
+                        {weekEndDate.toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })}
                     </p>
                     <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
-                        {weekEndDate.getFullYear()}
+                        {weekEndDate.getUTCFullYear()}
                     </p>
                 </div>
-                <button onClick={nextWeek} className="clay-button px-3 py-2">
+                <button onClick={nextWeek} aria-label="Next week" className="clay-button px-3 py-2">
                     <ChevronRight size={18} />
                 </button>
             </div>
@@ -164,11 +166,12 @@ export default function TimetableContent() {
             ) : weekData && weekData.days.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {weekData.days.map((day, idx) => {
-                        const isToday = day.date.startsWith(today);
+                        const isToday = today !== "" && day.date.startsWith(today);
                         const displayDate = new Date(day.date).toLocaleDateString("en-GB", {
                             weekday: "short",
                             day: "numeric",
                             month: "short",
+                            timeZone: "UTC",
                         });
                         return (
                             <div
@@ -183,9 +186,9 @@ export default function TimetableContent() {
                                     <div className="flex items-center gap-2">
                                         <span className="text-2xl">{DAY_EMOJIS[day.dayOfWeek] || "📅"}</span>
                                         <div>
-                                            <h3 className="font-bold text-lg" style={{ fontFamily: "var(--font-heading)" }}>
+                                            <h2 className="font-bold text-lg" style={{ fontFamily: "var(--font-heading)" }}>
                                                 {t(`timetable.${day.dayOfWeek.toLowerCase()}`) || day.dayOfWeek}
-                                            </h3>
+                                            </h2>
                                             <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
                                                 {displayDate}
                                             </p>
@@ -271,9 +274,9 @@ export default function TimetableContent() {
             ) : (
                 <div className="clay-card-warm p-12 text-center">
                     <div className="text-5xl mb-4">📋</div>
-                    <h3 className="text-xl font-bold mb-2" style={{ fontFamily: "var(--font-heading)" }}>
+                    <h2 className="text-xl font-bold mb-2" style={{ fontFamily: "var(--font-heading)" }}>
                         {t("timetable.emptyTitle")}
-                    </h3>
+                    </h2>
                     <p className="text-sm mb-4" style={{ color: "var(--color-text-muted)" }}>
                         {t("timetable.emptyDesc")}
                     </p>

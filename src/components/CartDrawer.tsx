@@ -3,6 +3,34 @@
 import { useCart, getWhatsAppUrl, getEmailUrl, includedBtw } from "@/lib/cart";
 import { ShoppingBag, X, Plus, Minus, Trash2, MessageCircle, Mail } from "lucide-react";
 import type { OrderType } from "@/lib/cart";
+import { useTranslation } from "@/lib/i18n/useTranslation";
+
+const TEXT = {
+    en: {
+        title: "Your Order", close: "Close", empty: "Your cart is empty", emptyHint: "Add items from the menu to get started",
+        less: "One less", more: "One more", remove: "Remove", portions: "Portions", type: "Order Type",
+        pickup: ["🛍️ Pickup", "Collect from our kitchen"], delivery: ["🛵 Delivery", "Within 10 km"], catering: ["🎉 Catering", "Parties & big orders"],
+        allergyTitle: "Food Allergies?", allergyText: "Please let us know in the notes below before ordering!",
+        contact: "Your Contact (optional)", emailField: "Your email address", phoneField: "Your phone number", notesField: "Any allergies or special instructions?",
+        total: "Total", btw: (amount: string) => `Includes €${amount} btw (9%)`, withoutDelivery: "Without delivery cost",
+        whatsapp: "Send via WhatsApp", email: "Send via Email", clear: "Clear Cart", items: "items",
+        pickupNote: "Your order will be sent to Mama DD's. Pickup from our kitchen in Enschede.",
+        deliveryNote: "Add your address to the message. Mama DD replies with the delivery cost and time.",
+        cateringNote: "Your catering inquiry will be sent to Mama DD's. We'll get back to you with pricing!",
+    },
+    nl: {
+        title: "Je bestelling", close: "Sluiten", empty: "Je winkelwagen is leeg", emptyHint: "Voeg gerechten toe vanaf het menu",
+        less: "Eén minder", more: "Eén meer", remove: "Verwijderen", portions: "Porties", type: "Soort bestelling",
+        pickup: ["🛍️ Afhalen", "Ophalen bij onze keuken"], delivery: ["🛵 Bezorgen", "Binnen 10 km"], catering: ["🎉 Catering", "Feesten en grote bestellingen"],
+        allergyTitle: "Voedselallergie?", allergyText: "Laat het ons hieronder weten voordat je bestelt!",
+        contact: "Je gegevens (niet verplicht)", emailField: "Je e-mailadres", phoneField: "Je telefoonnummer", notesField: "Allergieën of andere wensen?",
+        total: "Totaal", btw: (amount: string) => `Inclusief €${amount} btw (9%)`, withoutDelivery: "Zonder bezorgkosten",
+        whatsapp: "Verstuur via WhatsApp", email: "Verstuur via e-mail", clear: "Winkelwagen legen", items: "stuks",
+        pickupNote: "Je bestelling gaat naar Mama DD. Ophalen bij onze keuken in Enschede.",
+        deliveryNote: "Zet je adres in het bericht. Mama DD antwoordt met de bezorgkosten en de tijd.",
+        cateringNote: "Je cateringaanvraag gaat naar Mama DD. Je krijgt een prijs terug!",
+    },
+};
 
 export default function CartDrawer() {
     const {
@@ -11,6 +39,8 @@ export default function CartDrawer() {
         customerEmail, setCustomerEmail, customerPhone, setCustomerPhone,
         customerAllergies, setCustomerAllergies,
     } = useCart();
+    const { language } = useTranslation();
+    const text = TEXT[language];
 
     if (!isOpen) return null;
 
@@ -32,7 +62,7 @@ export default function CartDrawer() {
                     <div className="flex items-center gap-3">
                         <ShoppingBag size={20} style={{ color: "var(--color-primary-light)" }} />
                         <h2 className="text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
-                            Your Order
+                            {text.title}
                         </h2>
                         {totalItems > 0 && (
                             <span
@@ -43,7 +73,7 @@ export default function CartDrawer() {
                             </span>
                         )}
                     </div>
-                    <button onClick={() => setIsOpen(false)} className="p-2 rounded-xl hover:bg-gray-100 transition-colors">
+                    <button onClick={() => setIsOpen(false)} aria-label={text.close} className="p-2 rounded-xl hover:bg-white/10 transition-colors">
                         <X size={20} />
                     </button>
                 </div>
@@ -54,10 +84,10 @@ export default function CartDrawer() {
                         <div className="text-center py-12">
                             <div className="text-5xl mb-4">🛒</div>
                             <h3 className="font-bold mb-1" style={{ fontFamily: "var(--font-heading)" }}>
-                                Your cart is empty
+                                {text.empty}
                             </h3>
                             <p className="text-sm" style={{ color: "var(--color-text-muted)" }}>
-                                Add items from the menu to get started
+                                {text.emptyHint}
                             </p>
                         </div>
                     ) : (
@@ -77,6 +107,7 @@ export default function CartDrawer() {
                                 {/* Quantity Controls */}
                                 <div className="flex items-center gap-1">
                                     <button
+                                        aria-label={`${text.less}: ${item.name}`}
                                         onClick={() => updateQuantity(item.id, item.quantity - 1)}
                                         className="w-8 h-8 rounded-xl flex items-center justify-center transition-colors"
                                         style={{
@@ -88,9 +119,10 @@ export default function CartDrawer() {
                                     </button>
                                     <div className="flex flex-col items-center">
                                         <span className="w-8 text-center font-bold text-sm">{item.quantity}</span>
-                                        <span className="text-[9px] text-gray-500 font-semibold uppercase leading-none mt-0.5">Portions</span>
+                                        <span className="text-[10px] text-white/70 font-semibold uppercase leading-none mt-0.5">{text.portions}</span>
                                     </div>
                                     <button
+                                        aria-label={`${text.more}: ${item.name}`}
                                         onClick={() => updateQuantity(item.id, item.quantity + 1)}
                                         className="w-8 h-8 rounded-xl flex items-center justify-center transition-colors"
                                         style={{
@@ -108,8 +140,9 @@ export default function CartDrawer() {
                                         €{(item.price * item.quantity).toFixed(2)}
                                     </p>
                                     <button
+                                        aria-label={`${text.remove}: ${item.name}`}
                                         onClick={() => removeItem(item.id)}
-                                        className="text-red-400 hover:text-red-600 transition-colors mt-0.5"
+                                        className="p-1.5 -mr-1.5 text-red-400 hover:text-red-300 transition-colors"
                                     >
                                         <Trash2 size={13} />
                                     </button>
@@ -125,17 +158,15 @@ export default function CartDrawer() {
                         {/* Order Type Toggle */}
                         <div>
                             <p className="text-xs font-semibold mb-2" style={{ color: "var(--color-text-muted)" }}>
-                                Order Type
+                                {text.type}
                             </p>
                             <div className="flex gap-2">
-                                {([
-                                    { value: "pickup" as OrderType, label: "🛍️ Pickup", desc: "Collect from our kitchen" },
-                                    { value: "catering" as OrderType, label: "🎉 Catering", desc: "Parties & big orders" },
-                                ]).map((opt) => (
+                                {(["pickup", "delivery", "catering"] as OrderType[]).map((value) => ({ value, label: text[value][0], desc: text[value][1] })).map((opt) => (
                                     <button
                                         key={opt.value}
+                                        aria-pressed={orderType === opt.value}
                                         onClick={() => setOrderType(opt.value)}
-                                        className="flex-1 p-3 rounded-xl text-left transition-all text-sm"
+                                        className="flex-1 p-2.5 rounded-xl text-left transition-all text-sm"
                                         style={{
                                             background: orderType === opt.value ? "var(--color-primary)" : "var(--color-cream)",
                                             color: orderType === opt.value ? "white" : "var(--color-text)",
@@ -155,21 +186,22 @@ export default function CartDrawer() {
                         <div className="bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-xl flex items-start gap-2 text-left mb-1">
                             <span className="text-red-500 mt-0.5">⚠️</span>
                             <div className="text-xs">
-                                <strong>Food Allergies?</strong>
-                                <p>Please let us know in the notes below before ordering!</p>
+                                <strong>{text.allergyTitle}</strong>
+                                <p>{text.allergyText}</p>
                             </div>
                         </div>
 
                         {/* Contact details */}
                         <div className="space-y-2">
                             <p className="text-xs font-semibold" style={{ color: "var(--color-text-muted)" }}>
-                                Your Contact (optional)
+                                {text.contact}
                             </p>
                             <input
                                 type="email"
                                 value={customerEmail}
                                 onChange={(e) => setCustomerEmail(e.target.value)}
-                                placeholder="Your email address"
+                                placeholder={text.emailField}
+                                aria-label={text.emailField}
                                 className="w-full px-3 py-2 rounded-xl text-sm placeholder:text-[#6B5A4E]"
                                 style={{ border: "2px solid var(--color-accent-light)", outline: "none", background: "white", color: "#2D1B0E" }}
                             />
@@ -177,14 +209,16 @@ export default function CartDrawer() {
                                 type="tel"
                                 value={customerPhone}
                                 onChange={(e) => setCustomerPhone(e.target.value)}
-                                placeholder="Your phone number"
+                                placeholder={text.phoneField}
+                                aria-label={text.phoneField}
                                 className="w-full px-3 py-2 rounded-xl text-sm placeholder:text-[#6B5A4E]"
                                 style={{ border: "2px solid var(--color-accent-light)", outline: "none", background: "white", color: "#2D1B0E" }}
                             />
                             <textarea
                                 value={customerAllergies}
                                 onChange={(e) => setCustomerAllergies(e.target.value)}
-                                placeholder="Any allergies or special instructions?"
+                                placeholder={text.notesField}
+                                aria-label={text.notesField}
                                 className="w-full px-3 py-2 rounded-xl text-sm placeholder:text-[#6B5A4E] min-h-[60px] resize-none"
                                 style={{ border: "2px solid var(--color-accent-light)", outline: "none", background: "white", color: "#2D1B0E" }}
                             />
@@ -193,10 +227,13 @@ export default function CartDrawer() {
                         {/* Total: menu prices already include btw */}
                         <div className="flex justify-between items-center mb-4">
                             <div>
-                                <span className="font-medium block">Total</span>
+                                <span className="font-medium block">{text.total}</span>
                                 <span className="text-xs" style={{ color: "var(--color-text-muted)" }}>
-                                    Includes €{includedBtw(totalPrice).toFixed(2)} btw (9%)
+                                    {text.btw(includedBtw(totalPrice).toFixed(2))}
                                 </span>
+                                {orderType === "delivery" && (
+                                    <span className="text-xs block" style={{ color: "var(--color-text-muted)" }}>{text.withoutDelivery}</span>
+                                )}
                             </div>
                             <span
                                 className="text-2xl font-bold"
@@ -220,7 +257,7 @@ export default function CartDrawer() {
                                 }}
                             >
                                 <MessageCircle size={20} />
-                                Send via WhatsApp
+                                {text.whatsapp}
                             </a>
 
                             {/* Email Button */}
@@ -246,7 +283,7 @@ export default function CartDrawer() {
                                 }}
                             >
                                 <Mail size={18} />
-                                Send via Email
+                                {text.email}
                             </a>
                         </div>
 
@@ -256,13 +293,11 @@ export default function CartDrawer() {
                             className="w-full text-center text-xs py-2 hover:underline"
                             style={{ color: "var(--color-text-muted)" }}
                         >
-                            Clear Cart
+                            {text.clear}
                         </button>
 
                         <p className="text-xs text-center" style={{ color: "var(--color-text-muted)" }}>
-                            {orderType === "catering"
-                                ? "Your catering inquiry will be sent to Mama DD's. We'll get back to you with pricing!"
-                                : "Your order will be sent to Mama DD's. Pickup from our kitchen in Enschede."}
+                            {text[`${orderType}Note`]}
                         </p>
                     </div>
                 )}
@@ -275,6 +310,7 @@ export default function CartDrawer() {
 
 export function FloatingCartButton() {
     const { totalItems, setIsOpen } = useCart();
+    const { language } = useTranslation();
 
     if (totalItems === 0) return null;
 
@@ -290,7 +326,7 @@ export function FloatingCartButton() {
         >
             <ShoppingBag size={20} />
             <span className="font-bold text-sm">{totalItems}</span>
-            <span className="text-xs opacity-80">items</span>
+            <span className="text-xs opacity-80">{TEXT[language].items}</span>
         </button>
     );
 }

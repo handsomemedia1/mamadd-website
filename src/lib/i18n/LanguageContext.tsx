@@ -54,8 +54,8 @@ export function LanguageProvider({
     const language: Locale = isDutchPath(pathname) ? "nl" : choice;
 
     useEffect(() => {
-        document.documentElement.lang = language;
-    }, [language]);
+        document.documentElement.lang = pathname?.startsWith("/de/") ? "de" : language;
+    }, [language, pathname]);
 
     const setLanguage = useCallback((lang: Locale) => {
         chosen = lang;

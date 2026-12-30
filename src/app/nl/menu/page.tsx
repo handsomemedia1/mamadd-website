@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { prisma } from "@/lib/db";
 import MenuContent from "@/components/MenuContent";
+import { menuSchema } from "@/lib/menuSchema";
 
 export const metadata: Metadata = pageMetadata(
     "/nl/menu",
@@ -36,5 +37,13 @@ export default async function DutchMenuPage() {
         })),
     }));
 
-    return <MenuContent categories={serialized} />;
+    return (
+        <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(menuSchema(serialized, "/nl/menu", "nl")).replace(/</g, "\\u003c") }}
+            />
+            <MenuContent categories={serialized} />
+        </>
+    );
 }

@@ -10,6 +10,9 @@ export const EN_TO_NL: Record<string, string> = {
     "/blog/where-to-get-jollof-rice-in-enschede": "/nl/blog/jollof-rijst-bestellen-enschede",
 };
 
+/** Pages without an English version. */
+export const ONE_LANGUAGE_PAGES = ["/nl/blog/fufu-egusi-bestellen-enschede", "/de/fufu-essen"];
+
 export const NL_TO_EN: Record<string, string> = Object.fromEntries(
     Object.entries(EN_TO_NL).map(([en, nl]) => [nl, en])
 );
